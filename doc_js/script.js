@@ -28,6 +28,18 @@ function seleccionar() {
 // =============================
 
 const proyectosData = {
+    educokrea: {
+        modalId: "modal-educokrea",
+        imagenes: [
+            `${BASE}img/proyectos/EducoKrea/inicio.jpg`,
+            `${BASE}img/proyectos/EducoKrea/modulos.jpg`
+        ],
+        descripciones: [
+            "Página principal de EducoKrea.",
+            "Algunos módulos de la plataforma."
+        ]
+    },
+
     inventario: {
         modalId: "modal-inventario",
         imagenes: [

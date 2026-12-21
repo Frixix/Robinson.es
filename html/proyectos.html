@@ -64,6 +64,41 @@
                 <!-- GRID DE PROYECTOS -->
                 <div class="grid-proyectos" id="grid-proyectos">
 
+                    <!-- EducoKrea - Proyecto principal -->
+                    <div class="card-proyecto" data-categoria="web javascript fullstack">
+                        <div class="card-img">
+                            <img 
+                                src="../img/proyectos/EducoKrea/inicio.jpg"
+                                alt="EducoKrea - Plataforma web de gestión documental escolar"
+                                onclick="abrirGaleria('educokrea')"
+                            >
+                            <div class="card-overlay">
+                                <i class="fa-solid fa-magnifying-glass-plus"></i>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <h3>EducoKrea</h3>
+                            <p>Plataforma web de gestión documental escolar para el Gimnasio Martín Galeano (Bogotá), desplegada en producción, para radicar, organizar y custodiar documentos institucionales.</p>
+
+                            <div class="tecnologias">
+                                <span class="tech-pill tech-css"><i class="fa-brands fa-react"></i> React</span>
+                                <span class="tech-pill tech-tkinter"><i class="fa-solid fa-database"></i> Supabase (PostgreSQL)</span>
+                                <span class="tech-pill tech-html"><i class="fa-brands fa-cloudflare"></i> Cloudflare R2</span>
+                            </div>
+
+                            <div class="caracteristicas-proyecto">
+                                <span><i class="fa-solid fa-check-circle"></i> En producción</span>
+                                <span><i class="fa-solid fa-check-circle"></i> Roles y permisos</span>
+                                <span><i class="fa-solid fa-check-circle"></i> Seguridad RLS</span>
+                            </div>
+
+                            <div class="acciones">
+                                <a href="https://www.educokrea.com/" class="btn-demo" target="_blank" rel="noopener"><i class="fa-solid fa-eye"></i> Ver proyecto</a>
+                                <a href="https://gimnasiomartingaleano.educokrea.com/" class="btn-code" target="_blank" rel="noopener"><i class="fa-solid fa-school"></i> Ver colegio</a>
+                            </div>
+                        </div>
+                    </div>
+
                     <!-- PROYECTO 1 - El que vamos a dejar con el modal  -->
                     <div class="card-proyecto" data-categoria="python">
                         <div class="card-img">
@@ -181,8 +216,8 @@
                             </div>
                             
                             <div class="acciones">
-                                <a href="https://github.com/Frixix/Solven" class="btn-demo" target="_blank"><i class="fa-solid fa-eye"></i> Ver proyecto</a>
-                                <a href="https://frixix.github.io/Solven/" class="btn-code" target="_blank"><i class="fa-brands fa-github"></i> Código</a>
+                                <a href="https://frixix.github.io/Solven/" class="btn-demo" target="_blank"><i class="fa-solid fa-eye"></i> Ver proyecto</a>
+                                <a href="https://github.com/Frixix/Solven" class="btn-code" target="_blank"><i class="fa-brands fa-github"></i> Código</a>
                             </div>
                         </div>
                     </div>
@@ -333,6 +368,35 @@
             <a href="#"><i class="fa-solid fa-chevron-up"></i></a>
         </div>
     </footer>
+
+    <!-- MODAL EducoKrea -->
+    <div id="modal-educokrea" class="modal">
+        <div class="modal-contenido">
+            <span class="cerrar" onclick="cerrarModal('educokrea')">×</span>
+
+            <h2>EducoKrea</h2>
+
+            <p>
+                Plataforma web de gestión documental escolar para el Gimnasio Martín Galeano (Bogotá),
+                desplegada en producción. Octubre de 2026 – Actualidad.
+            </p>
+
+            <h3>Mi trabajo en el proyecto</h3>
+            <ul>
+                <li>Desarrollo de la plataforma para radicar, organizar y custodiar documentos institucionales</li>
+                <li>Roles y permisos para rectoría, administración y docentes, con seguridad a nivel de fila (RLS) en PostgreSQL</li>
+                <li>Almacenamiento de archivos en Cloudflare R2 mediante funciones serverless de Supabase</li>
+                <li>Soporte técnico a los usuarios de la plataforma</li>
+            </ul>
+
+            <h3>Tecnologías</h3>
+            <ul>
+                <li>React</li>
+                <li>Supabase (PostgreSQL)</li>
+                <li>Cloudflare R2</li>
+            </ul>
+        </div>
+    </div>
 
     <!-- MODAL Inventario -->
     <div id="modal-inventario" class="modal">
