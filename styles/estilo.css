@@ -3223,3 +3223,225 @@ body {
         align-items: flex-start;
     }
 }
+
+
+/* ============================= */
+/* ANIMACIONES SUTILES Y MICRO-INTERACCIONES */
+/* ============================= */
+
+/* Curva suave reutilizable para todo el sitio */
+:root {
+    --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Header al hacer scroll: transición fluida y borde sutil */
+.contenedor-header {
+    transition: background-color 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease, backdrop-filter 0.35s ease;
+    border-bottom: 1px solid transparent;
+}
+
+.contenedor-header.is-scrolled {
+    background-color: rgba(20, 26, 31, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom-color: rgba(68, 164, 194, 0.16);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+
+/* Subrayado sutil animado en los enlaces del menú */
+.contenedor-header header nav ul li a {
+    position: relative;
+    padding: 5px 2px;
+    transition: color 0.3s ease;
+}
+
+.contenedor-header header nav ul li a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+    border-radius: 999px;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.32s var(--ease-smooth);
+}
+
+.contenedor-header header nav ul li a:hover::after,
+.contenedor-header header nav ul li a.active::after {
+    transform: scaleX(1);
+}
+
+/* Entrada suave del banner inicial */
+.inicio .contenido-banner {
+    animation: heroSoftIn 0.75s var(--ease-smooth) both;
+    box-shadow: 0 24px 54px rgba(0, 0, 0, 0.42);
+    border: 1px solid rgba(68, 164, 194, 0.16);
+}
+
+.inicio .contenido-banner img {
+    transition: transform 0.5s var(--ease-smooth), box-shadow 0.5s ease;
+}
+
+.inicio .contenido-banner:hover img {
+    transform: scale(1.025);
+    box-shadow: 0 0 28px rgba(28, 182, 152, 0.2);
+}
+
+.inicio .contenido-banner .redes a,
+.contacto .redes a {
+    transition: transform 0.28s var(--ease-smooth), background-color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.inicio .contenido-banner .redes a:hover,
+.contacto .redes a:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-primary);
+    box-shadow: 0 8px 18px rgba(28, 182, 152, 0.24);
+}
+
+/* Micro-interacciones suaves en tarjetas de Skills e Intereses */
+.skills .skill-card {
+    transition: transform 0.32s var(--ease-smooth), border-color 0.32s ease, box-shadow 0.32s ease;
+}
+
+.skills .skill-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(28, 182, 152, 0.38);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22);
+}
+
+.sobremi .fila .contenedor-intereses .interes {
+    border: 1px solid rgba(173, 216, 230, 0.1);
+    transition: transform 0.28s var(--ease-smooth), background-color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.sobremi .fila .contenedor-intereses .interes:hover {
+    transform: translateY(-4px);
+    border-color: rgba(173, 216, 230, 0.35);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.26);
+}
+
+/* Punto de estado sutil en el badge "En producción" de EducoKrea */
+.destacado-badge:first-child i {
+    animation: softPulse 2.8s ease-in-out infinite;
+}
+
+/* Botón volver arriba del footer */
+footer .arriba {
+    transition: transform 0.3s var(--ease-smooth), box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+footer .arriba:hover {
+    transform: translateX(-50%) translateY(-4px);
+    box-shadow: 0 10px 22px rgba(28, 182, 152, 0.38);
+}
+
+/* Modales con aparición suave en vez de golpe seco */
+.modal.modal-open {
+    animation: modalBackdropIn 0.22s ease-out forwards;
+}
+
+.modal.modal-open .modal-contenido,
+.modal.modal-open .modal-contenido-galeria {
+    animation: modalPanelIn 0.28s var(--ease-smooth) forwards;
+}
+
+/* Transición sutil al cambiar imágenes en la galería */
+#imagen-galeria {
+    transition: opacity 0.2s ease, transform 0.24s var(--ease-smooth);
+}
+
+#imagen-galeria.is-switching {
+    opacity: 0.25;
+    transform: scale(0.985);
+}
+
+/* Scroll-reveal universal: sutil y elegante */
+.reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.58s var(--ease-smooth), transform 0.58s var(--ease-smooth);
+    will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* En tarjetas de proyecto preservamos su hover suave tras revelarse */
+.card-proyecto {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.52s var(--ease-smooth), transform 0.38s var(--ease-smooth), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.card-proyecto.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.card-proyecto.is-visible:hover {
+    transform: translateY(-7px);
+}
+
+/* Keyframes discretos */
+@keyframes heroSoftIn {
+    from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.985);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes softPulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.62;
+        transform: scale(0.92);
+    }
+}
+
+@keyframes modalBackdropIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes modalPanelIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.975);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Accesibilidad: respeta la preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .reveal,
+    .card-proyecto,
+    .inicio .contenido-banner,
+    .destacado-badge:first-child i,
+    .modal.modal-open,
+    .modal.modal-open .modal-contenido,
+    .modal.modal-open .modal-contenido-galeria {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
