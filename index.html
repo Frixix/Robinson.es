@@ -4,13 +4,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portafolio de Robinson Rodríguez — Estudiante de Ingeniería de Sistemas y desarrollador web con experiencia en React, JavaScript, Python y Supabase.">
+    <meta name="author" content="Robinson Rodríguez">
+    <meta property="og:title" content="Robinson Rodríguez | Portafolio Web">
+    <meta property="og:description" content="Proyectos reales de desarrollo web y software en React, JavaScript, Python y Supabase.">
+    <meta property="og:type" content="website">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
         integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
 
     <link rel="stylesheet" href="./styles/estilo.css">
-    <link rel="icon" type="image/jpg" href="./img/logo.2.png">
-    <title>Robinson Rodriguez | Portafolio Web</title>
+    <link rel="icon" type="image/png" href="./img/logo.2.png">
+    <title>Robinson Rodríguez | Portafolio Web</title>
 </head>
 
 <body>
@@ -18,7 +23,7 @@
     <div class="contenedor-header">
         <header>
             <div class="logo">
-                <a href="#">Robinson</a>
+                <a href="#inicio">Robinson</a>
             </div>
             <nav id="nav">
                 <ul>
@@ -30,7 +35,7 @@
                     <li><a href="#contacto" onclick="seleccionar()">Contacto</a></li>
                 </ul>
             </nav>
-            <div class="nav-responsive" onclick="mostrarOcultarMenu()">
+            <div class="nav-responsive" onclick="mostrarOcultarMenu()" role="button" aria-label="Abrir menú de navegación" tabindex="0">
                 <i class="fa-solid fa-bars"></i>
             </div>
         </header>
@@ -40,15 +45,15 @@
     <section id="inicio" class="inicio">
         <div class="contenido-banner">
             <div class="contenedor-img">
-                <img src="img/perfil.jpg" alt="Robinson Rodriguez">
+                <img src="img/perfil.jpg" alt="Robinson Rodríguez">
             </div>
-            <h1>Robinson Rodriguez</h1>
-            <h2>Estudiante de Ingeniería en Sistemas</h2>
+            <h1>Robinson Rodríguez</h1>
+            <h2>Estudiante de Ingeniería de Sistemas · Desarrollador Web</h2>
             <div class="redes">
-                <a href="https://github.com/Frixix" target="_blank"><i class="fa-brands fa-github"></i> </a>
+                <a href="https://github.com/Frixix" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
                 <a href="https://www.linkedin.com/in/robinson-estiben-rodriguez-albarracin-9b970530a/"
-                    target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
-                <a href="https://wa.me/573104932777" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+                    target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="https://wa.me/573104932777" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
             </div>
         </div>
     </section>
@@ -57,11 +62,8 @@
     <section id="sobremi" class="sobremi">
         <div class="contenido-section">
             <h2>Sobre mí</h2>
-            <p><span> Hola, soy Robinson Rodriguez</span>.
-                Mi entusiasmo por la tecnología me lleva a explorar constantemente nuevas herramientas y lenguajes de
-                programación. Me encanta resolver problemas y crear soluciones creativas. Además, siempre estoy al tanto
-                de las últimas tendencias en el mundo de la informática. La programación es mi pasión y mi forma de dar
-                vida a ideas innovadoras. 🚀💻</p>
+            <p><span>Hola, soy Robinson Rodríguez</span>.
+                Soy estudiante de Ingeniería de Sistemas enfocado en el desarrollo web y de software práctico. Construyo aplicaciones reales con <strong>React, JavaScript, Python y Supabase</strong>, cuidando tanto la experiencia del usuario como la arquitectura y seguridad de los datos. Combino mi formación técnica con experiencia en soporte TI y docencia para transformar necesidades concretas en soluciones claras y funcionales.</p>
 
             <div class="fila">
                 <!-- Datos personales -->
@@ -130,12 +132,14 @@
                     <h3>Habilidades técnicas</h3>
                     <div class="skill-card">
                         <div class="skill-head">
-                            <span>JavaScript</span>
-                            <span class="skill-level level-learning">En aprendizaje activo</span>
+                            <span>React & JavaScript</span>
+                            <span class="skill-level level-strong">Proyectos en producción</span>
                         </div>
-                        <p>Lo utilizo para lógica en el navegador, interacción y mejoras progresivas en mis proyectos web.</p>
+                        <p>Desarrollo interfaces modernas, SPAs y lógica interactiva con JavaScript modular y React, aplicados en plataformas reales como EducoKrea y proyectos personales.</p>
                         <div class="skill-tags">
-                            <span class="tech-pill tech-javascript">JavaScript <i class="fa-brands fa-js"></i></span>
+                            <span class="tech-pill tech-react"><i class="fa-brands fa-react"></i> React</span>
+                            <span class="tech-pill tech-javascript"><i class="fa-brands fa-js"></i> JavaScript</span>
+                            <span class="tech-pill tech-css"><i class="fa-solid fa-bolt"></i> Vite</span>
                         </div>
                     </div>
                     <div class="skill-card">
@@ -143,32 +147,34 @@
                             <span>HTML & CSS</span>
                             <span class="skill-level level-strong">Base sólida</span>
                         </div>
-                        <p>Construyo estructuras semánticas, estilos responsivos y componentes visuales para interfaces web.</p>
+                        <p>Construyo estructuras semánticas, estilos responsivos y componentes visuales limpios adaptados a escritorio y móvil.</p>
                         <div class="skill-tags">
-                            <span class="tech-pill tech-html">HTML <i class="fa-brands fa-html5"></i></span>
-                            <span class="tech-pill tech-css">CSS <i class="fa-brands fa-css3-alt"></i></span>
+                            <span class="tech-pill tech-html"><i class="fa-brands fa-html5"></i> HTML5</span>
+                            <span class="tech-pill tech-css"><i class="fa-brands fa-css3-alt"></i> CSS3</span>
                         </div>
                     </div>
                     <div class="skill-card">
                         <div class="skill-head">
-                            <span>Python</span>
+                            <span>Bases de datos & Cloud</span>
+                            <span class="skill-level level-steady">Uso en producción</span>
+                        </div>
+                        <p>Diseño modelos relacionales, políticas de seguridad RLS, almacenamiento en la nube y despliegue de aplicaciones web.</p>
+                        <div class="skill-tags">
+                            <span class="tech-pill tech-supabase"><i class="fa-solid fa-database"></i> Supabase (PostgreSQL)</span>
+                            <span class="tech-pill tech-cloudflare"><i class="fa-brands fa-cloudflare"></i> Cloudflare R2</span>
+                            <span class="tech-pill tech-sqlite"><i class="fa-solid fa-table"></i> SQLite</span>
+                        </div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-head">
+                            <span>Python & Control de versiones</span>
                             <span class="skill-level level-steady">Práctica constante</span>
                         </div>
-                        <p>Lo uso en aplicaciones de escritorio, automatización y lógica de negocio para proyectos personales.</p>
+                        <p>Desarrollo aplicaciones de escritorio, automatización y gestión de versiones con Git y GitHub para mantener flujos ordenados.</p>
                         <div class="skill-tags">
-                            <span class="tech-pill tech-python">Python <i class="fa-brands fa-python"></i></span>
-                            <span class="tech-pill tech-tkinter">Tkinter <i class="fa-regular fa-window-maximize"></i></span>
-                            <span class="tech-pill tech-sqlite">SQLite <i class="fa-solid fa-database"></i></span>
-                        </div>
-                    </div>
-                    <div class="skill-card">
-                        <div class="skill-head">
-                            <span>Photoshop</span>
-                            <span class="skill-level level-support">Uso complementario</span>
-                        </div>
-                        <p>Lo aplico para editar recursos visuales y preparar elementos gráficos para presentaciones o interfaces.</p>
-                        <div class="skill-tags">
-                            <span class="tech-pill tech-photoshop">Photoshop <i class="fa-solid fa-image"></i></span>
+                            <span class="tech-pill tech-python"><i class="fa-brands fa-python"></i> Python</span>
+                            <span class="tech-pill tech-tkinter"><i class="fa-regular fa-window-maximize"></i> Tkinter</span>
+                            <span class="tech-pill tech-git"><i class="fa-brands fa-git-alt"></i> Git & GitHub</span>
                         </div>
                     </div>
                 </div>
@@ -458,7 +464,7 @@
     <!-- Section portfolio -->
     <section id="portfolio" class="portfolio">
         <div class="contenido-section">
-            <h1>Proyectos</h1>
+            <h2>Proyectos</h2>
             <div class="galeria">
 
 
@@ -479,9 +485,9 @@
                             <p>Plataforma web de gestión documental escolar para el Gimnasio Martín Galeano (Bogotá), desplegada en producción, para radicar, organizar y custodiar documentos institucionales.</p>
 
                             <div class="tecnologias">
-                                <span class="tech-pill tech-css"><i class="fa-brands fa-react"></i> React</span>
-                                <span class="tech-pill tech-tkinter"><i class="fa-solid fa-database"></i> Supabase (PostgreSQL)</span>
-                                <span class="tech-pill tech-html"><i class="fa-brands fa-cloudflare"></i> Cloudflare R2</span>
+                                <span class="tech-pill tech-react"><i class="fa-brands fa-react"></i> React</span>
+                                <span class="tech-pill tech-supabase"><i class="fa-solid fa-database"></i> Supabase (PostgreSQL)</span>
+                                <span class="tech-pill tech-cloudflare"><i class="fa-brands fa-cloudflare"></i> Cloudflare R2</span>
                             </div>
 
                             <div class="caracteristicas-proyecto">
@@ -491,13 +497,13 @@
                             </div>
 
                             <div class="acciones">
-                                <a href="https://www.educokrea.com/" class="btn-demo" target="_blank" rel="noopener"><i class="fa-solid fa-eye"></i> Ver proyecto</a>
-                                <a href="https://gimnasiomartingaleano.educokrea.com/" class="btn-code" target="_blank" rel="noopener"><i class="fa-solid fa-school"></i> Ver colegio</a>
+                                <a href="https://www.educokrea.com/" class="btn-demo" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-eye"></i> Ver proyecto</a>
+                                <a href="https://gimnasiomartingaleano.educokrea.com/" class="btn-code" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-school"></i> Ver colegio</a>
                             </div>
                         </div>
                     </div>
 
-                    <!-- PROYECTO 1 - El que vamos a dejar con el modal  -->
+                    <!-- PROYECTO 1 - Sistema de Inventario 2.0 -->
                     <div class="card-proyecto" data-categoria="python">
                         <div class="card-img">
                             <img 
@@ -548,13 +554,10 @@
                         <div class="card-content">
                             <h3>NoteStack</h3>
                         <p>
-                            Es una aplicación web tipo SPA desarrollada con HTML, 
-                            CSS y JavaScript puro que permite organizar información mediante cuadernos y notas, 
-                            ofreciendo funcionalidades como creación, edición, eliminación, 
-                            búsqueda y guardado automático en LocalStorage; 
-                            su arquitectura sigue un patrón modular 
-                            (UI → Controller → Services → Storage), 
-                            lo que la hace ligera y escalable.
+                            Aplicación web tipo SPA desarrollada con HTML, 
+                            CSS y JavaScript puro para organizar información mediante cuadernos y notas, 
+                            con búsqueda y guardado automático en LocalStorage bajo una arquitectura modular 
+                            (UI → Controller → Services → Storage).
                         </p>
                             <!-- REUTILIZANDO LAS CLASES DE TECNOLOGÍAS EXISTENTES -->
                             <div class="tecnologias">
@@ -565,24 +568,24 @@
                             
                             <div class="caracteristicas-proyecto">
                                 <span><i class="fa-solid fa-check-circle"></i> LocalStorage</span>
+                                <span><i class="fa-solid fa-check-circle"></i> Arquitectura modular</span>
                                 <span><i class="fa-solid fa-check-circle"></i> Responsive 100%</span>
                             </div>
                             
                             <div class="acciones">
-                                <a href="https://frixix.github.io/NoteStack/" class="btn-demo" target="_blank"><i class="fa-solid fa-eye"></i> Ver proyecto</a>
-                                <a href="https://github.com/Frixix/NoteStack" class="btn-code" target="_blank"><i class="fa-brands fa-github"></i> Código</a>
+                                <a href="https://frixix.github.io/NoteStack/" class="btn-demo" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-eye"></i> Ver proyecto</a>
+                                <a href="https://github.com/Frixix/NoteStack" class="btn-code" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Código</a>
                             </div>
                         </div>
                     </div>
 
-                                        <!-- PROYECTO 3 - TaskFlow App -->
-                    <div class="card-proyecto" data-categoria="javascript fullstack">
+                    <!-- PROYECTO 3 - Solven -->
+                    <div class="card-proyecto" data-categoria="web javascript fullstack">
                         <div class="card-img">
                             <img 
                                 src="./img/proyectos/Solven/solven.jpg"
                                 alt="Solven - App de finanzas personales"
                                 onclick="abrirGaleria('solven')"
-                                style="cursor:pointer;"
                             >
                             <div class="card-overlay">
                                 <i class="fa-solid fa-magnifying-glass-plus"></i>
@@ -591,66 +594,29 @@
                         <div class="card-content">
                             <h3>Solven</h3>
                         <p>
-                            Este proyecto se desarrolla por fases como parte de mi aprendizaje en desarrollo web.
-                            Actualmente cuenta con un MVP funcional construido con JavaScript puro.
-                            Próximamente será migrado a React y conectado a una base de datos en la nube con Supabase.
+                            Aplicación web de finanzas personales para llevar control de ingresos, gastos,
+                            balance histórico, categorías y metas mensuales en pesos colombianos (COP), con sincronización en la nube usando Supabase.
                         </p>
                             <!-- REUTILIZANDO LAS CLASES DE TECNOLOGÍAS EXISTENTES -->
                             <div class="tecnologias">
-
-                                <span class="tech-pill tech-html">HTML <i class="fa-brands fa-html5"></i></span>
-                                <span class="tech-pill tech-css">CSS <i class="fa-brands fa-css3-alt"></i></span>
-                                <span class="tech-pill tech-javascript">JavaScript <i class="fa-brands fa-js"></i></span>
-
+                                <span class="tech-pill tech-html"><i class="fa-brands fa-html5"></i> HTML5</span>
+                                <span class="tech-pill tech-css"><i class="fa-brands fa-css3-alt"></i> CSS3</span>
+                                <span class="tech-pill tech-javascript"><i class="fa-brands fa-js"></i> JavaScript</span>
+                                <span class="tech-pill tech-supabase"><i class="fa-solid fa-database"></i> Supabase</span>
                             </div>
                             
                             <div class="caracteristicas-proyecto">
-                                <span><i class="fa-solid fa-check-circle"></i> Drag & Drop</span>
-                                <span><i class="fa-solid fa-check-circle"></i> Modo oscuro</span>
-                                <span><i class="fa-solid fa-check-circle"></i> Exportar datos</span>
+                                <span><i class="fa-solid fa-check-circle"></i> Sincronización en la nube</span>
+                                <span><i class="fa-solid fa-check-circle"></i> Formato COP en vivo</span>
+                                <span><i class="fa-solid fa-check-circle"></i> Balance y meta mensual</span>
                             </div>
                             
                             <div class="acciones">
-                                <a href="https://frixix.github.io/Solven/" class="btn-demo" target="_blank"><i class="fa-solid fa-eye"></i> Ver proyecto</a>
-                                <a href="https://github.com/Frixix/Solven" class="btn-code" target="_blank"><i class="fa-brands fa-github"></i> Código</a>
+                                <a href="https://frixix.github.io/Solven/" class="btn-demo" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-eye"></i> Ver proyecto</a>
+                                <a href="https://github.com/Frixix/Solven" class="btn-code" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Código</a>
                             </div>
                         </div>
                     </div>
-
-                <!-- Proyecto 3  Se cambia por completo las card para implementar el nuevo diseño, por lo que este código queda como referencia pero no se utiliza en esta versión final 
-                <div class="proyecto">
-                    <div class="proyecto-img">
-                        <img 
-                            src="./img/proyectos/Solven/solven.jpg"
-                            alt="Solven - App de finanzas personales"
-                            onclick="abrirGaleria('solven')"
-                            style="cursor:pointer;"
-                        >
-                    </div>
-
-                    <div class="proyecto-info">
-                        <h3>Solven</h3>
-
-                        <p>
-                            Este proyecto se desarrolla por fases como parte de mi aprendizaje en desarrollo web.
-                            Actualmente cuenta con un MVP funcional construido con JavaScript puro.
-                            Próximamente será migrado a React y conectado a una base de datos en la nube con Supabase.
-                        </p>
-
-                        <div class="tecnologias">
-                            <span class="tech-pill tech-html">HTML <i class="fa-brands fa-html5"></i></span>
-                            <span class="tech-pill tech-css">CSS <i class="fa-brands fa-css3-alt"></i></span>
-                            <span class="tech-pill tech-javascript">JavaScript <i class="fa-brands fa-js"></i></span>
-                        </div>
-
-                        <div class="proyecto-links">
-                            <a href="https://github.com/Frixix/Solven" target="_blank">Código</a>
-                            <a href="https://frixix.github.io/Solven/" target="_blank">Demo</a>
-                            <a href="javascript:void(0)" onclick="abrirModal('solven')">Ver detalles</a>
-                        </div>
-                    </div>
-                </div>
-                -->
 
             </div>
         <div class="proyectos-cta">
@@ -712,10 +678,10 @@
 
                     <div class="red-social">
                         <div class="redes">
-                            <a href="https://github.com/Frixix" target="_blank"><i class="fa-brands fa-github"></i> </a>
-                            <a href="https://www.linkedin.com/in/robinson-estiben-rodriguez-albarracin-9b970530a/"><i
+                            <a href="https://github.com/Frixix" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                            <a href="https://www.linkedin.com/in/robinson-estiben-rodriguez-albarracin-9b970530a/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i
                                     class="fa-brands fa-linkedin-in"></i></a>
-                            <a href="https://wa.me/573104932777" target="_blank"><i
+                            <a href="https://wa.me/573104932777" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i
                                     class="fa-brands fa-whatsapp"></i></a>
                         </div>
                     </div>
@@ -886,36 +852,24 @@
 
             <p>
                 Aplicación web personal para llevar el control de ingresos, gastos,
-                balance, categorías y resúmenes financieros. Desarrollada por fases
-                como parte de mi aprendizaje en desarrollo web.
+                balance histórico, categorías y metas financieras mensuales, con
+                sincronización en la nube usando Supabase.
             </p>
 
-            <h3>Funcionalidades actuales (MVP)</h3>
+            <h3>Funcionalidades actuales</h3>
             <ul>
-                <li>Registro de ingresos y gastos con categorías dinámicas</li>
-                <li>Eliminación y edición de transacciones</li>
-                <li>Cálculo automático de ingresos, gastos y balance general</li>
-                <li>Persistencia de datos con LocalStorage</li>
-                <li>Formato de moneda en pesos colombianos (COP)</li>
-                <li>Fecha y hora automática con orden por más reciente</li>
-                <li>Filtros por tipo, categoría y descripción</li>
+                <li>Registro, edición y eliminación de ingresos y gastos con categorías dinámicas</li>
+                <li>Sincronización de datos en la nube con Supabase</li>
+                <li>Formato de moneda en pesos colombianos (COP) con formateo en vivo</li>
+                <li>Resumen mensual, balance histórico y comparación contra el mes anterior</li>
+                <li>Meta financiera mensual con barra de progreso y mayor gasto del mes</li>
+                <li>Filtros por tipo, categoría y búsqueda por descripción</li>
             </ul>
 
-            <h3>Hoja de ruta</h3>
-            <pre>
-                Fase 1 · Actual  →  HTML + CSS + JavaScript + LocalStorage
-                Fase 2           →  IndexedDB
-                Fase 3           →  React
-                Fase 4           →  Supabase + Autenticación + Nube
-            </pre>
-
-            <h3>Próximas mejoras</h3>
+            <h3>Tecnologías</h3>
             <ul>
-                <li>Dashboard con gráficas</li>
-                <li>Presupuesto mensual y metas de ahorro</li>
-                <li>Exportación de datos</li>
-                <li>Modo oscuro</li>
-                <li>Sincronización entre dispositivos</li>
+                <li>HTML5, CSS3 y JavaScript modular</li>
+                <li>Supabase (base de datos y sincronización en la nube)</li>
             </ul>
         </div>
     </div>

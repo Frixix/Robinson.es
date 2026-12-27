@@ -81,9 +81,9 @@
                             <p>Plataforma web de gestión documental escolar para el Gimnasio Martín Galeano (Bogotá), desplegada en producción, para radicar, organizar y custodiar documentos institucionales.</p>
 
                             <div class="tecnologias">
-                                <span class="tech-pill tech-css"><i class="fa-brands fa-react"></i> React</span>
-                                <span class="tech-pill tech-tkinter"><i class="fa-solid fa-database"></i> Supabase (PostgreSQL)</span>
-                                <span class="tech-pill tech-html"><i class="fa-brands fa-cloudflare"></i> Cloudflare R2</span>
+                                <span class="tech-pill tech-react"><i class="fa-brands fa-react"></i> React</span>
+                                <span class="tech-pill tech-supabase"><i class="fa-solid fa-database"></i> Supabase (PostgreSQL)</span>
+                                <span class="tech-pill tech-cloudflare"><i class="fa-brands fa-cloudflare"></i> Cloudflare R2</span>
                             </div>
 
                             <div class="caracteristicas-proyecto">
@@ -93,8 +93,8 @@
                             </div>
 
                             <div class="acciones">
-                                <a href="https://www.educokrea.com/" class="btn-demo" target="_blank" rel="noopener"><i class="fa-solid fa-eye"></i> Ver proyecto</a>
-                                <a href="https://gimnasiomartingaleano.educokrea.com/" class="btn-code" target="_blank" rel="noopener"><i class="fa-solid fa-school"></i> Ver colegio</a>
+                                <a href="https://www.educokrea.com/" class="btn-demo" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-eye"></i> Ver proyecto</a>
+                                <a href="https://gimnasiomartingaleano.educokrea.com/" class="btn-code" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-school"></i> Ver colegio</a>
                             </div>
                         </div>
                     </div>
@@ -178,7 +178,7 @@
                     </div>
 
                 <!-- Solven -->
-                    <div class="card-proyecto" data-categoria="javascript fullstack">
+                    <div class="card-proyecto" data-categoria="web javascript fullstack">
                         <div class="card-img">
                             <img 
                                 src="../img/proyectos/Solven/solven.jpg"
@@ -192,23 +192,21 @@
                         <div class="card-content">
                             <h3>Solven</h3>
                         <p>
-                            Este proyecto se desarrolla por fases como parte de mi aprendizaje en desarrollo web.
-                            Actualmente cuenta con un MVP funcional construido con JavaScript puro.
-                            Próximamente será migrado a React y conectado a una base de datos en la nube con Supabase.
+                            Aplicación web de finanzas personales para controlar ingresos, gastos, balance histórico,
+                            categorías y metas mensuales en pesos colombianos (COP), con sincronización en la nube usando Supabase.
                         </p>
                             <!-- REUTILIZANDO LAS CLASES DE TECNOLOGÍAS EXISTENTES -->
                             <div class="tecnologias">
-
-                                <span class="tech-pill tech-html">HTML <i class="fa-brands fa-html5"></i></span>
-                                <span class="tech-pill tech-css">CSS <i class="fa-brands fa-css3-alt"></i></span>
-                                <span class="tech-pill tech-javascript">JavaScript <i class="fa-brands fa-js"></i></span>
-
+                                <span class="tech-pill tech-html"><i class="fa-brands fa-html5"></i> HTML5</span>
+                                <span class="tech-pill tech-css"><i class="fa-brands fa-css3-alt"></i> CSS3</span>
+                                <span class="tech-pill tech-javascript"><i class="fa-brands fa-js"></i> JavaScript</span>
+                                <span class="tech-pill tech-supabase"><i class="fa-solid fa-database"></i> Supabase</span>
                             </div>
                             
                             <div class="caracteristicas-proyecto">
-                                <span><i class="fa-solid fa-check-circle"></i> Drag & Drop</span>
-                                <span><i class="fa-solid fa-check-circle"></i> Modo oscuro</span>
-                                <span><i class="fa-solid fa-check-circle"></i> Exportar datos</span>
+                                <span><i class="fa-solid fa-check-circle"></i> Sincronización en la nube</span>
+                                <span><i class="fa-solid fa-check-circle"></i> Formato COP en vivo</span>
+                                <span><i class="fa-solid fa-check-circle"></i> Balance y meta mensual</span>
                             </div>
                             
                             <div class="acciones">
@@ -473,38 +471,25 @@
             <h2>Solven</h2>
             <p>
                 Aplicación web personal para llevar el control de ingresos, gastos,
-                balance, categorías y resúmenes financieros. Desarrollada por fases
-                como parte de mi aprendizaje en desarrollo web.
+                balance histórico, categorías y metas financieras mensuales, con
+                sincronización en la nube usando Supabase.
             </p>
 
-            <h3>Funcionalidades actuales (MVP)</h3>
+            <h3>Funcionalidades actuales</h3>
             <ul>
-                <li>Registro de ingresos y gastos con categorías dinámicas</li>
-                <li>Eliminación y edición de transacciones</li>
-                <li>Cálculo automático de ingresos, gastos y balance general</li>
-                <li>Persistencia de datos con LocalStorage</li>
-                <li>Formato de moneda en pesos colombianos (COP)</li>
-                <li>Fecha y hora automática con orden por más reciente</li>
-                <li>Filtros por tipo, categoría y descripción</li>
+                <li>Registro, edición y eliminación de ingresos y gastos con categorías dinámicas</li>
+                <li>Sincronización de datos en la nube con Supabase</li>
+                <li>Formato de moneda en pesos colombianos (COP) con formateo en vivo</li>
+                <li>Resumen mensual, balance histórico y comparación contra el mes anterior</li>
+                <li>Meta financiera mensual con barra de progreso y mayor gasto del mes</li>
+                <li>Filtros por tipo, categoría y búsqueda por descripción</li>
             </ul>
 
-            <h3>Hoja de ruta</h3>
-            <pre>
-                Fase 1 · Actual  →  HTML + CSS + JavaScript + LocalStorage
-                Fase 2           →  IndexedDB
-                Fase 3           →  React
-                Fase 4           →  Supabase + Autenticación + Nube
-            </pre>
-
-            <h3>Próximas mejoras</h3>
+            <h3>Tecnologías</h3>
             <ul>
-                <li>Dashboard con gráficas</li>
-                <li>Presupuesto mensual y metas de ahorro</li>
-                <li>Exportación de datos</li>
-                <li>Modo oscuro</li>
-                <li>Sincronización entre dispositivos</li>
+                <li>HTML5, CSS3 y JavaScript modular</li>
+                <li>Supabase (base de datos y sincronización en la nube)</li>
             </ul>
-
         </div>
     </div>
 
