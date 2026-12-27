@@ -166,6 +166,36 @@ const proyectosData = {
         descripciones: [
             "Interfaz principal de Predictor de Ruleta 2026 con estadísticas, historial y análisis de patrones."
         ]
+    },
+
+    factura: {
+        modalId: "modal-factura",
+        imagenes: [
+            `${BASE}img/proyectos/Factura/portada.png`
+        ],
+        descripciones: [
+            "Sistema de Facturación Electrónica — Generación de facturas PDF en COP con IVA 19% automático, clientes y modo oscuro."
+        ]
+    },
+
+    masterwash: {
+        modalId: "modal-masterwash",
+        imagenes: [
+            `${BASE}img/proyectos/MasterWash/portada.png`
+        ],
+        descripciones: [
+            "Master-Wash — Sitio web para centro de lavado de autos y motos con modo oscuro/claro, galería horizontal y reservas."
+        ]
+    },
+
+    telegramdev: {
+        modalId: "modal-telegramdev",
+        imagenes: [
+            `${BASE}img/proyectos/TelegramDev/portada.png`
+        ],
+        descripciones: [
+            "Telegram Dev Agent — Flujo de desarrollo y despliegue asistido por IA controlado desde Telegram sin PC."
+        ]
     }
 
 };
@@ -310,6 +340,29 @@ window.addEventListener("click", (e) => {
 });
 
 // =============================
+// PESTAÑAS CONTEXTUALES EDUCOKREA
+// =============================
+
+document.querySelectorAll('.educokrea-extra').forEach(bloque => {
+    const tabs = bloque.querySelectorAll('.educokrea-tab');
+    const panels = bloque.querySelectorAll('.educokrea-panel');
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            const target = tab.getAttribute('data-panel');
+            tabs.forEach(t => {
+                const active = t === tab;
+                t.classList.toggle('activo', active);
+                t.setAttribute('aria-selected', String(active));
+            });
+            panels.forEach(panel => {
+                panel.classList.toggle('activo', panel.getAttribute('data-panel') === target);
+            });
+        });
+    });
+});
+
+// =============================
 // MENU RESPONSIVE (EVENTOS)
 // =============================
 
@@ -343,6 +396,7 @@ const filtroBtns = document.querySelectorAll('.filtro-btn');
 const proyectosCards = document.querySelectorAll('.card-proyecto');
 const noProyectos = document.getElementById('no-proyectos');
 const gridProyectos = document.getElementById('grid-proyectos');
+const contadorProyectos = document.getElementById('contador-proyectos');
 
 function filtrarProyectos(categoria) {
     let visibles = 0;
@@ -359,6 +413,13 @@ function filtrarProyectos(categoria) {
             card.style.display = 'none';
         }
     });
+
+    if (contadorProyectos) {
+        const total = proyectosCards.length;
+        contadorProyectos.textContent = categoria === 'todos'
+            ? `Mostrando ${visibles} proyectos (+ EducoKrea destacado)`
+            : `Mostrando ${visibles} de ${total} proyectos`;
+    }
 
     if (noProyectos) {
         if (visibles === 0) {

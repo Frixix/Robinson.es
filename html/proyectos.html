@@ -78,14 +78,15 @@
                     <div class="destacado-info">
                         <div class="destacado-badges">
                             <span class="destacado-badge"><i class="fa-solid fa-star"></i> Proyecto destacado · En producción</span>
-                            <span class="destacado-badge destacado-badge-alt">SaaS Multi-Tenant · v2.1</span>
+                            <span class="destacado-badge destacado-badge-alt"><i class="fa-solid fa-lock"></i> Repo privado · SaaS Multi-Tenant</span>
                         </div>
                         <h3>EducoKrea</h3>
-                        <div class="destacado-subtitulo">Plataforma Integral de Gestión Educativa para colegios privados en Colombia</div>
+                        <div class="destacado-subtitulo">Ecosistema Integral de Gestión Educativa para colegios privados en Colombia</div>
                         <p>
-                            Ecosistema web en producción activo en el <strong>Gimnasio Martín Galeano (Bogotá)</strong>. Centraliza gestión documental,
-                            planeación académica, observador estudiantil (Ley 1620), inclusión PIAR (Decreto 1421), bóveda con doble factor y escala SIEE del MEN,
-                            todo bajo arquitectura multi-tenant con seguridad a nivel de fila (RLS).
+                            Plataforma SaaS multi-tenant en producción diseñada para implementarse de distintas maneras según cada institución:
+                            desde entorno demo interactivo hasta colegios activos como el <strong>Gimnasio Martín Galeano (Bogotá)</strong>
+                            y extensiones conectadas como rutas escolares. Integra 15 módulos operativos bajo normatividad SED/MEN
+                            (Ley 1620, PIAR Dec. 1421, SIEE y bóveda 2FA).
                         </p>
 
                         <div class="destacado-metricas">
@@ -98,8 +99,8 @@
                                 <span>Aislamiento Multi-Tenant</span>
                             </div>
                             <div class="destacado-metrica">
-                                <strong>SED / MEN</strong>
-                                <span>Ley 1620 · Dec. 1421 · SIEE</span>
+                                <strong>Multi-despliegue</strong>
+                                <span>Demo · Colegios · Rutas</span>
                             </div>
                         </div>
 
@@ -107,14 +108,121 @@
                             <span class="tech-pill tech-react"><i class="fa-brands fa-react"></i> React 19</span>
                             <span class="tech-pill tech-css"><i class="fa-solid fa-bolt"></i> Vite</span>
                             <span class="tech-pill tech-tailwind"><i class="fa-solid fa-wind"></i> Tailwind CSS</span>
-                            <span class="tech-pill tech-supabase"><i class="fa-solid fa-database"></i> Supabase (PostgreSQL)</span>
+                            <span class="tech-pill tech-supabase"><i class="fa-solid fa-database"></i> Supabase (PostgreSQL RLS)</span>
                         </div>
 
                         <div class="destacado-acciones">
                             <a href="https://www.educokrea.com/" class="destacado-btn-principal" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-globe"></i> Web oficial</a>
                             <a href="https://demo.educokrea.com/" class="destacado-btn-secundario" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-play"></i> Probar demo</a>
                             <a href="https://gimnasiomartingaleano.educokrea.com/" class="destacado-btn-secundario" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-school"></i> Colegio activo</a>
-                            <button type="button" class="destacado-btn-secundario" onclick="abrirModal('educokrea')"><i class="fa-solid fa-circle-info"></i> Detalles</button>
+                            <button type="button" class="destacado-btn-secundario" onclick="abrirModal('educokrea')"><i class="fa-solid fa-circle-info"></i> Arquitectura</button>
+                        </div>
+                    </div>
+
+                    <!-- PESTAÑAS CONTEXTUALES DE EDUCOKREA -->
+                    <div class="educokrea-extra">
+                        <div class="educokrea-tabs" role="tablist" aria-label="Detalles de EducoKrea">
+                            <button type="button" class="educokrea-tab activo" role="tab" aria-selected="true" data-panel="implementaciones">
+                                <i class="fa-solid fa-layer-group"></i> Implementaciones del ecosistema
+                            </button>
+                            <button type="button" class="educokrea-tab" role="tab" aria-selected="false" data-panel="concepto-bd">
+                                <i class="fa-solid fa-database"></i> Concepto de Base de Datos &amp; RLS
+                            </button>
+                        </div>
+
+                        <div class="educokrea-panel activo" data-panel="implementaciones">
+                            <div class="implementaciones-grid">
+                                <div class="impl-card">
+                                    <div class="impl-head">
+                                        <span class="impl-tag">Producción</span>
+                                        <i class="fa-solid fa-school" style="color: var(--color-primary);"></i>
+                                    </div>
+                                    <h4>Gimnasio Martín Galeano</h4>
+                                    <div class="impl-domain">gimnasiomartingaleano.educokrea.com</div>
+                                    <p>Instancia institucional activa operando sobre su propio espacio aislado (tenant) para rectoría, docentes y administración.</p>
+                                    <a class="impl-link" href="https://gimnasiomartingaleano.educokrea.com/" target="_blank" rel="noopener noreferrer">Visitar colegio <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                                </div>
+
+                                <div class="impl-card">
+                                    <div class="impl-head">
+                                        <span class="impl-tag tag-blue">Sandbox</span>
+                                        <i class="fa-solid fa-play" style="color: var(--color-accent-soft);"></i>
+                                    </div>
+                                    <h4>Entorno Demo Interactivo</h4>
+                                    <div class="impl-domain">demo.educokrea.com</div>
+                                    <p>Implementación pública con datos simulados para explorar los 15 módulos y probar flujos directivos sin tocar producción.</p>
+                                    <a class="impl-link" href="https://demo.educokrea.com/" target="_blank" rel="noopener noreferrer">Abrir demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                                </div>
+
+                                <div class="impl-card">
+                                    <div class="impl-head">
+                                        <span class="impl-tag">Web Oficial</span>
+                                        <i class="fa-solid fa-globe" style="color: var(--color-primary);"></i>
+                                    </div>
+                                    <h4>Portal Institucional</h4>
+                                    <div class="impl-domain">educokrea.com</div>
+                                    <p>Sitio corporativo en React 19 + Vite + Tailwind que presenta arquitectura, módulos, escala SIEE y hoja de ruta.</p>
+                                    <a class="impl-link" href="https://www.educokrea.com/" target="_blank" rel="noopener noreferrer">Ir al portal <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                                </div>
+
+                                <div class="impl-card">
+                                    <div class="impl-head">
+                                        <span class="impl-tag tag-blue">Ecosistema</span>
+                                        <i class="fa-solid fa-bus" style="color: var(--color-accent-soft);"></i>
+                                    </div>
+                                    <h4>Rutas Escolares (Ruvi-Kairu)</h4>
+                                    <div class="impl-domain">ruta.educokrea.com</div>
+                                    <p>Módulo complementario de monitoreo de rutas en tiempo real conectado al ecosistema, preparado para nuevas sedes bajo <code>&lt;colegio&gt;.educokrea.com</code>.</p>
+                                    <a class="impl-link" href="https://ruvikairu.vercel.app" target="_blank" rel="noopener noreferrer">Ver Ruvi-Kairu <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="educokrea-panel" data-panel="concepto-bd">
+                            <div class="db-concepto-wrap">
+                                <div class="db-capas">
+                                    <div class="db-capa">
+                                        <h4><i class="fa-solid fa-building-shield"></i> 1. Aislamiento Multi-Tenant</h4>
+                                        <p>Cada institución opera bajo un identificador lógico independiente (<code>tenant_id</code>), permitiendo múltiples colegios sobre una misma infraestructura sin mezcla de datos.</p>
+                                    </div>
+                                    <div class="db-capa">
+                                        <h4><i class="fa-solid fa-user-lock"></i> 2. Seguridad por Fila (PostgreSQL RLS)</h4>
+                                        <p>Los permisos (Rectoría, Administración, Docentes y Acudientes) se validan directamente en el motor de base de datos en cada consulta, blindando el acceso más allá del frontend.</p>
+                                    </div>
+                                    <div class="db-capa">
+                                        <h4><i class="fa-solid fa-shield-halved"></i> 3. Custodia &amp; Trazabilidad</h4>
+                                        <p>Registro ordenado de radicaciones, historial de actuaciones institucionales y capa adicional de verificación para documentos sensibles.</p>
+                                    </div>
+                                </div>
+
+                                <div class="db-dominios">
+                                    <div class="db-dominio">
+                                        <strong>Tenants &amp; Perfiles</strong>
+                                        Colegios, roles, sesiones y alcance de permisos.
+                                    </div>
+                                    <div class="db-dominio">
+                                        <strong>Académico &amp; SIEE</strong>
+                                        Grados, áreas, ponderaciones y escala valorativa MEN.
+                                    </div>
+                                    <div class="db-dominio">
+                                        <strong>Convivencia &amp; PIAR</strong>
+                                        Observador (Ley 1620) y ajustes razonables (Dec. 1421).
+                                    </div>
+                                    <div class="db-dominio">
+                                        <strong>Gestión Documental</strong>
+                                        Planeaciones, circulares, acuses y bóveda institucional.
+                                    </div>
+                                    <div class="db-dominio">
+                                        <strong>Extensión Logística</strong>
+                                        Integración modular con rutas escolares y avisos.
+                                    </div>
+                                </div>
+
+                                <div class="privacidad-nota">
+                                    <i class="fa-solid fa-lock"></i>
+                                    <span><strong>Repositorio privado:</strong> se muestra únicamente la arquitectura conceptual y los despliegues públicos, sin exponer tablas internas, credenciales ni datos de la institución.</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </article>
@@ -499,6 +607,111 @@
                             <div class="acciones">
                                 <a href="https://frixix.github.io/Rullet-2026/" class="btn-demo" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-eye"></i> Ver proyecto</a>
                                 <a href="https://github.com/Frixix/Rullet-2026" class="btn-code" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Código</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FACTURACIÓN ELECTRÓNICA -->
+                    <div class="card-proyecto" data-categoria="web javascript">
+                        <div class="card-img">
+                            <img 
+                                src="../img/proyectos/Factura/portada.png"
+                                alt="Sistema de Facturación Electrónica — Generador de facturas PDF en COP"
+                                onclick="abrirGaleria('factura')"
+                            >
+                            <div class="card-overlay">
+                                <i class="fa-solid fa-magnifying-glass-plus"></i>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <h3>Facturación Electrónica</h3>
+                            <p>Aplicación web para pequeños negocios y emprendedores que genera facturas descargables en PDF con datos de emisor/NIT, clientes, IVA 19% automático y pagos en COP.</p>
+
+                            <div class="tecnologias">
+                                <span class="tech-pill tech-html"><i class="fa-brands fa-html5"></i> HTML5</span>
+                                <span class="tech-pill tech-css"><i class="fa-brands fa-css3-alt"></i> CSS3</span>
+                                <span class="tech-pill tech-javascript"><i class="fa-brands fa-js"></i> JavaScript</span>
+                                <span class="tech-pill tech-sqlite"><i class="fa-solid fa-file-pdf"></i> jsPDF</span>
+                            </div>
+
+                            <div class="caracteristicas-proyecto">
+                                <span><i class="fa-solid fa-check-circle"></i> Facturas PDF en vivo</span>
+                                <span><i class="fa-solid fa-check-circle"></i> IVA 19% y formato COP</span>
+                                <span><i class="fa-solid fa-check-circle"></i> Nequi / Daviplata</span>
+                            </div>
+
+                            <div class="acciones">
+                                <a href="https://frixix.github.io/Factura/" class="btn-demo" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-eye"></i> Ver proyecto</a>
+                                <a href="https://github.com/Frixix/Factura" class="btn-code" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Código</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MASTER-WASH -->
+                    <div class="card-proyecto" data-categoria="web javascript">
+                        <div class="card-img">
+                            <img 
+                                src="../img/proyectos/MasterWash/portada.png"
+                                alt="Master-Wash — Sitio web para centro de lavado de autos y motos"
+                                onclick="abrirGaleria('masterwash')"
+                            >
+                            <div class="card-overlay">
+                                <i class="fa-solid fa-magnifying-glass-plus"></i>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <h3>Master-Wash</h3>
+                            <p>Landing page con diseño agresivo y moderno para centro de lavado de motos y autos, con cambio entre modo oscuro (autos) y modo claro (motos), galería horizontal y reservas.</p>
+
+                            <div class="tecnologias">
+                                <span class="tech-pill tech-html"><i class="fa-brands fa-html5"></i> HTML5</span>
+                                <span class="tech-pill tech-css"><i class="fa-brands fa-css3-alt"></i> CSS3</span>
+                                <span class="tech-pill tech-javascript"><i class="fa-brands fa-js"></i> JavaScript</span>
+                            </div>
+
+                            <div class="caracteristicas-proyecto">
+                                <span><i class="fa-solid fa-check-circle"></i> Toggle Autos / Motos</span>
+                                <span><i class="fa-solid fa-check-circle"></i> Galería horizontal suave</span>
+                                <span><i class="fa-solid fa-check-circle"></i> Formulario de reserva</span>
+                            </div>
+
+                            <div class="acciones">
+                                <a href="https://github.com/Frixix/Master-Wash" class="btn-code" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Código</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TELEGRAM DEV AGENT -->
+                    <div class="card-proyecto" data-categoria="web javascript">
+                        <div class="card-img">
+                            <img 
+                                src="../img/proyectos/TelegramDev/portada.png"
+                                alt="Telegram Dev Agent — Automatización de desarrollo desde el celular"
+                                onclick="abrirGaleria('telegramdev')"
+                            >
+                            <div class="card-overlay">
+                                <i class="fa-solid fa-magnifying-glass-plus"></i>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <h3>Telegram Dev Agent</h3>
+                            <p>Proyecto de automatización y desarrollo asistido por IA orientado a enviar comandos desde Telegram para modificar, supervisar y desplegar proyectos web sin necesidad de PC.</p>
+
+                            <div class="tecnologias">
+                                <span class="tech-pill tech-javascript"><i class="fa-brands fa-js"></i> JavaScript</span>
+                                <span class="tech-pill tech-css"><i class="fa-brands fa-telegram"></i> Telegram Bot</span>
+                                <span class="tech-pill tech-git"><i class="fa-brands fa-github"></i> GitHub Flow</span>
+                            </div>
+
+                            <div class="caracteristicas-proyecto">
+                                <span><i class="fa-solid fa-check-circle"></i> Flujo desde el celular</span>
+                                <span><i class="fa-solid fa-check-circle"></i> Arquitectura con IA</span>
+                                <span><i class="fa-solid fa-check-circle"></i> Demo en Vercel</span>
+                            </div>
+
+                            <div class="acciones">
+                                <a href="https://telegram-dev.vercel.app" class="btn-demo" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-eye"></i> Ver proyecto</a>
+                                <a href="https://github.com/Frixix/telegram-dev" class="btn-code" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Código</a>
                             </div>
                         </div>
                     </div>
@@ -911,6 +1124,68 @@
                 <li>HTML5 y CSS3 modular</li>
                 <li>JavaScript Vanilla (clase <code>RuletaPredictor</code>)</li>
                 <li>LocalStorage para persistencia local</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- MODAL Facturación Electrónica -->
+    <div id="modal-factura" class="modal">
+        <div class="modal-contenido">
+            <span class="cerrar" onclick="cerrarModal('factura')">×</span>
+            <h2>Sistema de Facturación Electrónica</h2>
+            <p>
+                Solución web para pequeños negocios y emprendedores que genera facturas profesionales descargables en PDF
+                sin necesidad de servidor externo.
+            </p>
+            <h3>Características principales</h3>
+            <ul>
+                <li>Generación instantánea de facturas en PDF con jsPDF</li>
+                <li>Gestión de datos de emisor (NIT, régimen fiscal) y clientes reutilizables</li>
+                <li>Cálculo automático de IVA (19%), formato en pesos colombianos (COP) y medios de pago locales (Nequi, Daviplata, transferencia)</li>
+                <li>Modo oscuro adaptable y persistencia en LocalStorage</li>
+            </ul>
+            <h3>Tecnologías</h3>
+            <ul>
+                <li>HTML5 · CSS3 · JavaScript ES6 · jsPDF · LocalStorage</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- MODAL Master-Wash -->
+    <div id="modal-masterwash" class="modal">
+        <div class="modal-contenido">
+            <span class="cerrar" onclick="cerrarModal('masterwash')">×</span>
+            <h2>Master-Wash</h2>
+            <p>
+                Sitio web con estética moderna e inmersiva para un centro de lavado especializado en motos y vehículos.
+            </p>
+            <h3>Características principales</h3>
+            <ul>
+                <li>Selector interactivo entre modo oscuro (autos) y modo claro (motos)</li>
+                <li>Custom cursor con seguimiento suave, galería horizontal y contador animado</li>
+                <li>Formulario de reserva de servicios de lavado</li>
+            </ul>
+            <h3>Tecnologías</h3>
+            <ul>
+                <li>HTML5 · CSS3 · JavaScript puro</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- MODAL Telegram Dev Agent -->
+    <div id="modal-telegramdev" class="modal">
+        <div class="modal-contenido">
+            <span class="cerrar" onclick="cerrarModal('telegramdev')">×</span>
+            <h2>Telegram Dev Agent</h2>
+            <p>
+                Sistema de automatización y desarrollo asistido por IA diseñado para enviar comandos desde Telegram
+                y gestionar proyectos web directamente desde el celular sin necesidad de PC.
+            </p>
+            <h3>Flujo arquitectónico</h3>
+            <pre>Telegram  →  Agente IA  →  Repositorio GitHub  →  Despliegue Web</pre>
+            <h3>Tecnologías</h3>
+            <ul>
+                <li>JavaScript · Bot de Telegram · Flujo GitHub Pages / Vercel</li>
             </ul>
         </div>
     </div>

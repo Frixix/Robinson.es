@@ -2976,3 +2976,250 @@ body {
         width: 100%;
     }
 }
+
+/* ============================= */
+/* EDUCOKREA · PESTAÑAS CONTEXTUALES (IMPLEMENTACIONES & CONCEPTO BD) */
+/* ============================= */
+
+.educokrea-extra {
+    grid-column: 1 / -1;
+    margin-top: 8px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(173, 216, 230, 0.16);
+}
+
+.educokrea-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.educokrea-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(173, 216, 230, 0.24);
+    background: rgba(255, 255, 255, 0.05);
+    color: #d6e4ee;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.25s ease;
+}
+
+.educokrea-tab:hover {
+    border-color: var(--color-primary);
+    color: #ffffff;
+}
+
+.educokrea-tab.activo {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+    color: #03131d;
+    border-color: transparent;
+}
+
+.educokrea-panel {
+    display: none;
+    animation: fadeInUp 0.35s ease;
+}
+
+.educokrea-panel.activo {
+    display: block;
+}
+
+/* Grid de implementaciones del ecosistema */
+.implementaciones-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+}
+
+.impl-card {
+    background: rgba(4, 19, 32, 0.78);
+    border: 1px solid rgba(68, 164, 194, 0.22);
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.impl-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(28, 182, 152, 0.5);
+}
+
+.impl-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.impl-tag {
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(28, 182, 152, 0.16);
+    color: #8ff3dd;
+    border: 1px solid rgba(143, 243, 221, 0.28);
+}
+
+.impl-tag.tag-blue {
+    background: rgba(68, 164, 194, 0.18);
+    color: var(--color-accent-soft);
+    border-color: rgba(173, 216, 230, 0.28);
+}
+
+.impl-card h4 {
+    font-size: 16px;
+    color: #ffffff;
+}
+
+.impl-domain {
+    font-size: 12px;
+    color: var(--color-primary);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    word-break: break-all;
+}
+
+.impl-card p {
+    font-size: 13px;
+    color: #c2d7e6;
+    line-height: 1.55;
+    margin: 0;
+}
+
+.impl-link {
+    margin-top: auto;
+    padding-top: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--color-accent-soft);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.impl-link:hover {
+    color: var(--color-primary);
+}
+
+/* Concepto de base de datos & seguridad RLS */
+.db-concepto-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.db-capas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+}
+
+.db-capa {
+    background: rgba(4, 19, 32, 0.8);
+    border: 1px solid rgba(68, 164, 194, 0.22);
+    border-left: 3px solid var(--color-primary);
+    border-radius: 14px;
+    padding: 14px 16px;
+}
+
+.db-capa h4 {
+    font-size: 14.5px;
+    color: #8ff3dd;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.db-capa p {
+    font-size: 13px;
+    color: #c9dce9;
+    line-height: 1.55;
+    margin: 0;
+}
+
+.db-dominios {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.db-dominio {
+    background: rgba(15, 52, 84, 0.6);
+    border: 1px solid rgba(173, 216, 230, 0.2);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 12.5px;
+    color: #e6f2fa;
+    flex: 1 1 190px;
+}
+
+.db-dominio strong {
+    display: block;
+    color: var(--color-accent-soft);
+    font-size: 13px;
+    margin-bottom: 3px;
+}
+
+.privacidad-nota {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 15px;
+    border-radius: 12px;
+    background: rgba(245, 158, 11, 0.1);
+    border: 1px solid rgba(252, 211, 77, 0.26);
+    color: #fde68a;
+    font-size: 12.5px;
+    line-height: 1.5;
+}
+
+.portfolio .filtros {
+    margin-top: 10px;
+    margin-bottom: 32px;
+}
+
+.proyectos-header-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.proyectos-contador {
+    font-size: 13px;
+    color: #b7d3e6;
+    background: rgba(4, 19, 32, 0.65);
+    border: 1px solid rgba(173, 216, 230, 0.18);
+    padding: 6px 14px;
+    border-radius: 999px;
+}
+
+@media screen and (max-width: 576px) {
+    .educokrea-tab {
+        flex: 1 1 auto;
+        justify-content: center;
+        font-size: 12px;
+        padding: 8px 12px;
+    }
+
+    .proyectos-header-bar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
