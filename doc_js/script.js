@@ -35,8 +35,58 @@ const proyectosData = {
             `${BASE}img/proyectos/EducoKrea/modulos.jpg`
         ],
         descripciones: [
-            "Página principal de EducoKrea.",
-            "Algunos módulos de la plataforma."
+            "Portal oficial de EducoKrea v2.1 — Plataforma SaaS Multi-Tenant para colegios privados en Colombia.",
+            "Módulos operativos en producción: Recursos de aula, Observador Ley 1620 e Inclusión PIAR (Decreto 1421)."
+        ]
+    },
+
+    ruvikairu: {
+        modalId: "modal-ruvikairu",
+        imagenes: [
+            `${BASE}img/proyectos/RuviKairu/portada.png`
+        ],
+        descripciones: [
+            "Ruvi-Kairu — App móvil en Flutter y panel web en React para monitoreo de rutas escolares (18 tablas y 60 políticas RLS)."
+        ]
+    },
+
+    evalix: {
+        modalId: "modal-evalix",
+        imagenes: [
+            `${BASE}img/proyectos/Evalix/portada.png`
+        ],
+        descripciones: [
+            "Evalix — Sistema web de ingreso y gestión de notas académicas construido con React 19, Vite y Supabase."
+        ]
+    },
+
+    football: {
+        modalId: "modal-football",
+        imagenes: [
+            `${BASE}img/proyectos/FootballProbabilistico/portada.png`
+        ],
+        descripciones: [
+            "Football Probabilístico PRO — Motor estadístico Poisson/Dixon-Coles en Python con interfaz interactiva en React 19."
+        ]
+    },
+
+    almavida: {
+        modalId: "modal-almavida",
+        imagenes: [
+            `${BASE}img/proyectos/AlmaVida/portada.png`
+        ],
+        descripciones: [
+            "IPS Alma Vida — Sistema de gestión de pacientes en PHP nativo bajo patrón MVC, MySQL (PDO) y AJAX."
+        ]
+    },
+
+    taskquest: {
+        modalId: "modal-taskquest",
+        imagenes: [
+            `${BASE}img/proyectos/TaskQuest/portada.png`
+        ],
+        descripciones: [
+            "TaskQuest — Aplicación web gamificada en React 19 que convierte tareas diarias en misiones RPG con XP y logros."
         ]
     },
 

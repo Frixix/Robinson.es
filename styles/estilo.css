@@ -1085,6 +1085,30 @@ section[id] {
     border-color: rgba(240, 80, 50, 0.32);
 }
 
+.tech-typescript {
+    background-color: rgba(49, 120, 198, 0.2);     /* Azul TypeScript */
+    color: #93c5fd;
+    border-color: rgba(147, 197, 253, 0.35);
+}
+
+.tech-tailwind {
+    background-color: rgba(56, 189, 248, 0.16);    /* Celeste Tailwind */
+    color: #7dd3fc;
+    border-color: rgba(125, 211, 252, 0.35);
+}
+
+.tech-flutter {
+    background-color: rgba(66, 165, 245, 0.18);    /* Azul Flutter */
+    color: #7dd3fc;
+    border-color: rgba(66, 165, 245, 0.38);
+}
+
+.tech-php {
+    background-color: rgba(119, 123, 180, 0.2);    /* Violeta PHP */
+    color: #c4b5fd;
+    border-color: rgba(196, 181, 253, 0.35);
+}
+
 /* Botones de links del proyecto (GitHub, demo...) */
 .proyecto-links {
     margin-top: 12px;
@@ -2696,4 +2720,259 @@ body {
 /* Efecto de elevación al pasar el mouse sobre la etiqueta */
 .tech-pill:hover {
     transform: translateY(-2px);
+}
+
+
+/* ============================= */
+/* PROYECTO DESTACADO (EDUCOKREA) */
+/* ============================= */
+
+.proyecto-destacado {
+    background: linear-gradient(135deg, rgba(15, 52, 84, 0.96) 0%, rgba(8, 29, 48, 0.98) 100%);
+    border: 1px solid rgba(28, 182, 152, 0.36);
+    border-radius: 22px;
+    padding: 28px;
+    margin-bottom: 42px;
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.34);
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
+    gap: 30px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    text-align: left;
+}
+
+.proyecto-destacado::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+}
+
+.destacado-media {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.destacado-img-wrap {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(173, 216, 230, 0.2);
+    cursor: pointer;
+    background-color: #061524;
+}
+
+.destacado-img-wrap img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.45s ease;
+}
+
+.destacado-img-wrap:hover img {
+    transform: scale(1.04);
+}
+
+.destacado-img-wrap:hover .card-overlay {
+    opacity: 1;
+}
+
+.destacado-img-wrap:hover .card-overlay i {
+    transform: scale(1);
+}
+
+.destacado-thumbs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.destacado-thumb {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(173, 216, 230, 0.2);
+    cursor: pointer;
+    position: relative;
+    background: rgba(2, 12, 24, 0.7);
+}
+
+.destacado-thumb img {
+    width: 100%;
+    height: 82px;
+    object-fit: cover;
+    display: block;
+    opacity: 0.9;
+    transition: opacity 0.25s ease, transform 0.35s ease;
+}
+
+.destacado-thumb:hover img {
+    opacity: 1;
+    transform: scale(1.04);
+}
+
+.destacado-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.destacado-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background-color: rgba(28, 182, 152, 0.18);
+    border: 1px solid rgba(143, 243, 221, 0.34);
+    color: #8ff3dd;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.destacado-badge-alt {
+    background-color: rgba(68, 164, 194, 0.16);
+    border-color: rgba(173, 216, 230, 0.28);
+    color: var(--color-accent-soft);
+}
+
+.destacado-info h3 {
+    font-size: 32px;
+    color: var(--color-text);
+    margin-bottom: 8px;
+}
+
+.destacado-subtitulo {
+    font-size: 15px;
+    color: var(--color-accent-soft);
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+
+.destacado-info p {
+    color: #d6e4ee;
+    line-height: 1.7;
+    font-size: 15px;
+    margin-bottom: 16px;
+}
+
+.destacado-metricas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 16px 0;
+}
+
+.destacado-metrica {
+    background: rgba(4, 19, 32, 0.72);
+    border: 1px solid rgba(68, 164, 194, 0.2);
+    border-radius: 14px;
+    padding: 12px 14px;
+}
+
+.destacado-metrica strong {
+    display: block;
+    color: var(--color-primary);
+    font-size: 18px;
+    margin-bottom: 3px;
+}
+
+.destacado-metrica span {
+    font-size: 12px;
+    color: #c2d7e6;
+}
+
+.destacado-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.destacado-acciones a,
+.destacado-acciones button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+.destacado-btn-principal {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+    color: #03131d;
+    border: 1px solid transparent;
+}
+
+.destacado-btn-principal:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(28, 182, 152, 0.35);
+}
+
+.destacado-btn-secundario {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--color-text);
+    border: 1px solid rgba(173, 216, 230, 0.24);
+}
+
+.destacado-btn-secundario:hover {
+    border-color: var(--color-primary);
+    color: #8ff3dd;
+    transform: translateY(-2px);
+}
+
+.proyectos-subtitulo {
+    font-size: 20px;
+    color: var(--color-accent-soft);
+    margin-bottom: 24px;
+    text-align: left;
+    font-weight: 600;
+}
+
+@media screen and (max-width: 900px) {
+    .proyecto-destacado {
+        grid-template-columns: 1fr;
+        padding: 22px;
+        gap: 22px;
+    }
+
+    .destacado-info h3 {
+        font-size: 26px;
+    }
+}
+
+@media screen and (max-width: 576px) {
+    .proyecto-destacado {
+        padding: 18px;
+    }
+
+    .destacado-img-wrap img {
+        height: 200px;
+    }
+
+    .destacado-metricas {
+        grid-template-columns: 1fr;
+    }
+
+    .destacado-acciones a,
+    .destacado-acciones button {
+        width: 100%;
+    }
 }
