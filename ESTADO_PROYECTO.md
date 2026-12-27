@@ -33,63 +33,41 @@ Construir y mejorar un portafolio web personal que sirva para presentar el perfi
 
 ### Limpieza y mejoras recientes
 
-- Cambio del titulo de la pagina a uno mas profesional
-- Correccion del enlace de descarga del CV para usar HTML valido
-- Unificacion del numero de telefono en el sitio
-- Eliminacion de datos personales sensibles innecesarios
-- Correccion del footer y actualizacion del copyright
-- Correccion de un error en `font-size` dentro del CSS
-- Mejora del comportamiento responsive en la seccion "Sobre mi"
-- Eliminacion de una regla duplicada para `.cerrar`
-- Introduccion de variables CSS para colores principales
+- Cambio del título de la página y metadatos SEO / Open Graph
+- Corrección del enlace de descarga del CV para usar HTML válido
+- Unificación del número de teléfono y enlaces externos seguros (`rel="noopener noreferrer"`)
+- Actualización de perfil profesional y sección Skills (React, JavaScript, Vite, Supabase, Cloudflare R2, Python, Git/GitHub)
+- Actualización de la ficha y modal de Solven (sincronización en la nube con Supabase)
+- Corrección de la tarjeta, galería y modal de `Rullet-2026` en `html/proyectos.html`
+- Unificación del footer de `html/proyectos.html` con el de `index.html` (redes reales y copyright corregido)
+- Eliminación de overlays duplicados, imágenes repetidas y errores de sintaxis en `styles/estilo.css`
+- Alineación uniforme de botones en tarjetas de proyectos y modales con scroll adaptable en móvil
+- Navegación por teclado (flechas izquierda/derecha y Escape) en el visor de galería
 
 ## Lo que falta por hacer
 
 ### Prioridad alta
 
-- Corregir las imagenes rotas de los proyectos 2 y 3
-- Reemplazar enlaces vacios `#` en proyectos y redes sociales
-- Completar o depurar la seccion de proyectos para que solo muestre trabajos reales
-- Revisar el texto de presentacion para hacerlo mas profesional y orientado al perfil tecnico
+- Evaluar la incorporación de nuevos proyectos reales de GitHub (por ejemplo `Ruvi-Kairu`, `Evalix`, `TaskQuest` o `Alma-Vida`) con sus respectivas capturas
 
 ### Prioridad media
 
-- Unificar mejor el sistema visual entre `skills`, `curriculum`, `portfolio` y `contacto`
 - Reemplazar colores repetidos restantes por variables CSS
-- Mejorar la semantica general del HTML
-- Revisar accesibilidad basica: `alt`, foco, enlaces externos y botones
-- Mejorar la documentacion interna del proyecto
+- Limpiar imágenes antiguas sin uso en `img/` e `Imagenes/`
 
 ### Prioridad baja
 
-- Refinar animaciones
-- Agregar mas metadatos SEO
-- Agregar favicon y metadatos sociales mas completos
-- Considerar separar componentes o secciones si el proyecto crece
-
-## Problemas detectados actualmente
-
-- Los proyectos "Convertidor de unidades" y "Sudoku" usan rutas de imagen que no existen en el repositorio actual
-- Hay enlaces de demo y codigo que aun no apuntan a recursos reales
-- Algunas secciones del CSS todavia tienen estilos repetidos o mezclados
-- El contenido del portafolio puede vender mejor el perfil profesional con una redaccion mas enfocada
-
-## Siguiente fase recomendada
-
-La siguiente etapa sugerida para el proyecto es:
-
-1. Mejorar la seccion de proyectos
-2. Reescribir textos principales del portafolio
-3. Terminar la limpieza visual del CSS
-4. Revisar accesibilidad y detalles finales
+- Refinar animaciones y transiciones
+- Considerar migración a un framework (como React/Vite) o componentes reutilizables si el portafolio sigue creciendo
 
 ## Archivos principales involucrados
 
 - `index.html`
+- `html/proyectos.html`
 - `styles/estilo.css`
 - `doc_js/script.js`
 - `README.md`
 
 ## Fecha de actualizacion
 
-19 de marzo de 2026
+27 de diciembre de 2026

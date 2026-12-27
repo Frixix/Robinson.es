@@ -57,20 +57,18 @@ Robinson.es
 
 ## Mejoras recientes
 
-En la última ronda de trabajo se realizaron ajustes de base para dejar el proyecto más limpio y mantenible:
+En la última ronda de trabajo se realizaron ajustes funcionales, visuales y de contenido:
 
-- Actualización del título del documento HTML
-- Corrección del enlace de descarga del CV con una estructura HTML válida
-- Unificación del número de contacto
-- Reducción de datos personales sensibles visibles en el portafolio
-- Corrección del footer y actualización del año de copyright
-- Limpieza inicial del CSS
-- Creación de variables de color para facilitar mantenimiento
-- Corrección de errores menores de tipografía y responsive
+- Corrección completa de la tarjeta, galería y modal de **Predictor de Ruleta 2026**
+- Actualización de **Skills** y presentación con React, JavaScript, Vite, Supabase, Cloudflare R2, Python y Git/GitHub
+- Actualización de la descripción y modal de **Solven** (sincronización en la nube con Supabase)
+- Unificación del footer en `html/proyectos.html` con enlaces reales y estructura coherente
+- Corrección de errores de CSS, alineación uniforme de tarjetas, modales con scroll en móvil y navegación con teclado en la galería
+- Mejoras de semántica HTML, accesibilidad (`aria-label`, `focus-visible`, `rel="noopener noreferrer"`) y metadatos SEO
 
 ## Estado actual
 
-El proyecto ya cuenta con una base visual funcional y una estructura clara, pero todavía hay mejoras pendientes en la sección de proyectos, en la consistencia visual general y en parte del contenido textual.
+El portafolio está funcional, actualizado y desplegado en GitHub Pages con todos los proyectos, galerías y modales verificados.
 
 Para ver el detalle completo de avances y pendientes, consulta:
 [ESTADO_PROYECTO.md](./ESTADO_PROYECTO.md)
@@ -93,4 +91,4 @@ npx serve .
 
 ---
 
-Ultima actualizacion: 19 de marzo de 2026
+Última actualización: 27 de diciembre de 2026
