@@ -547,22 +547,40 @@ cardEls.forEach((card, idx) => {
 const todosAnimables = [...revealEls, ...cardEls];
 const prefiereMenosMovimiento = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+function revelarElemento(target) {
+    if (target.classList.contains('is-visible')) return;
+    target.classList.add('is-visible');
+    setTimeout(() => {
+        target.style.transitionDelay = '0ms';
+    }, 650);
+}
+
+function revelarEnOPorEncimaDelViewport() {
+    const limite = window.innerHeight * 0.98;
+    todosAnimables.forEach(el => {
+        if (!el.classList.contains('is-visible')) {
+            const rect = el.getBoundingClientRect();
+            if (rect.top <= limite) {
+                revelarElemento(el);
+            }
+        }
+    });
+}
+
 if ('IntersectionObserver' in window && !prefiereMenosMovimiento) {
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
-                const target = entry.target;
-                target.classList.add('is-visible');
-                // Limpia el delay tras entrar para que el hover responda al instante
-                setTimeout(() => {
-                    target.style.transitionDelay = '0ms';
-                }, 650);
-                observer.unobserve(target);
+                revelarElemento(entry.target);
+                observer.unobserve(entry.target);
             }
         });
-    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+    }, { threshold: 0.01, rootMargin: '0px 0px -10px 0px' });
 
     todosAnimables.forEach(el => observer.observe(el));
+    window.addEventListener('scroll', revelarEnOPorEncimaDelViewport, { passive: true });
+    window.addEventListener('resize', revelarEnOPorEncimaDelViewport, { passive: true });
+    revelarEnOPorEncimaDelViewport();
 } else {
     todosAnimables.forEach(el => el.classList.add('is-visible'));
 }
