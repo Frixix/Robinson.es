@@ -273,7 +273,7 @@ section[id] {
     font-size: 48px;
     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
     text-align: center;
-    padding: 20px, 0px; /* Nota: la coma aquí hace que CSS ignore este valor */
+    padding: 20px 0;
 }
 
 /* Párrafos con tamaño legible y separación entre líneas cómoda */
@@ -382,7 +382,7 @@ section[id] {
     font-size: 48px;
     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
     text-align: center;
-    padding: 20px, 0px;
+    padding: 20px 0;
 }
 
 /* Dos columnas iguales para las skills */
@@ -817,9 +817,10 @@ section[id] {
 }
 
 .portfolio h2 {
-    font-size: 42px;
+    font-size: 48px;
     text-align: center;
     margin-bottom: 50px;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
 }
 
 /* Etiqueta pequeña en mayúsculas sobre el título principal */
@@ -1060,6 +1061,30 @@ section[id] {
     border-color: rgba(127, 208, 255, 0.3);
 }
 
+.tech-react {
+    background-color: rgba(97, 218, 251, 0.16);    /* Cian React */
+    color: #61dafb;
+    border-color: rgba(97, 218, 251, 0.35);
+}
+
+.tech-supabase {
+    background-color: rgba(62, 207, 142, 0.16);    /* Verde Supabase */
+    color: #5eead4;
+    border-color: rgba(62, 207, 142, 0.35);
+}
+
+.tech-cloudflare {
+    background-color: rgba(243, 128, 32, 0.18);    /* Naranja Cloudflare */
+    color: #fdba74;
+    border-color: rgba(243, 128, 32, 0.35);
+}
+
+.tech-git {
+    background-color: rgba(240, 80, 50, 0.16);     /* Rojo/Naranja Git */
+    color: #fda4af;
+    border-color: rgba(240, 80, 50, 0.32);
+}
+
 /* Botones de links del proyecto (GitHub, demo...) */
 .proyecto-links {
     margin-top: 12px;
@@ -1129,10 +1154,11 @@ section[id] {
     display: none;
     position: fixed;
     inset: 0;                       /* Cubre top, right, bottom, left: 0 */
-    background: rgba(0, 0, 0, 0.55);
+    background: rgba(0, 0, 0, 0.65);
     backdrop-filter: blur(5px);
     justify-content: center;
     align-items: center;
+    padding: 16px;
     z-index: 1000;                  /* Por encima de todo el contenido */
 }
 
@@ -1142,19 +1168,47 @@ section[id] {
     color: #fff;
     width: 90%;
     max-width: 700px;
+    max-height: 88vh;
+    overflow-y: auto;
     padding: 30px;
-    border-radius: 12px;
+    border-radius: 14px;
+    border: 1px solid rgba(173, 216, 230, 0.18);
     position: relative;             /* Para el botón cerrar absoluto */
     box-shadow: 0px 10px 40px rgba(0, 0, 0, 0.6);
+}
+
+.modal-contenido h2 {
+    color: var(--color-accent-soft);
+    margin-bottom: 12px;
+}
+
+.modal-contenido h3 {
+    margin-top: 18px;
+    margin-bottom: 8px;
+    color: var(--color-primary);
+    font-size: 17px;
+}
+
+.modal-contenido p,
+.modal-contenido li {
+    line-height: 1.65;
+    color: #d8e8f2;
+}
+
+.modal-contenido ul {
+    padding-left: 20px;
 }
 
 /* Variante del modal para la galería de imágenes (más ancha) */
 .modal-contenido-galeria {
     background-color: #081b29;
     padding: 30px;
-    border-radius: 12px;
+    border-radius: 14px;
+    border: 1px solid rgba(173, 216, 230, 0.18);
     width: 90%;
     max-width: 800px;
+    max-height: 90vh;
+    overflow-y: auto;
     text-align: center;
     position: relative;
 }
@@ -1413,10 +1467,12 @@ section[id] {
     background: linear-gradient(180deg, rgba(15, 52, 84, 0.95), rgba(8, 29, 48, 0.98));
     border-radius: 20px;
     overflow: hidden;
-    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Easing elástico */
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease, border-color 0.4s ease, opacity 0.55s ease;
     border: 1px solid rgba(255, 255, 255, 0.1);
     position: relative;
     cursor: pointer;
+    display: flex;
+    flex-direction: column;
 }
 
 /* Línea de acento en la parte superior de la tarjeta (oculta por defecto) */
@@ -1452,6 +1508,7 @@ section[id] {
     width: 100%;
     height: 220px;
     object-fit: cover;
+    display: block;
     transition: transform 0.5s ease;
 }
 
@@ -1466,6 +1523,9 @@ section[id] {
 .card-content {
     padding: 24px;
     text-align: left;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
 }
 
 .card-content h3 {
@@ -1523,6 +1583,8 @@ section[id] {
 .acciones {
     display: flex;
     gap: 12px;
+    margin-top: auto;
+    padding-top: 8px;
 }
 
 /* Cada botón ocupa el mismo espacio disponible */
@@ -1669,19 +1731,27 @@ section[id] {
 
 /* EFECTO DE CARGA PARA LAS CARDS */
 
-/* Las tarjetas empiezan invisibles y aparecen en secuencia escalonada */
 .card-proyecto {
     opacity: 0;
-    animation: fadeInUp 0.6s ease forwards; /* "forwards" mantiene el estado final */
+    transform: translateY(24px);
 }
 
-/* Cada tarjeta tiene un retraso mayor para crear efecto en cascada */
-.card-proyecto:nth-child(1) { animation-delay: 0.1s; }
-.card-proyecto:nth-child(2) { animation-delay: 0.2s; }
-.card-proyecto:nth-child(3) { animation-delay: 0.3s; }
-.card-proyecto:nth-child(4) { animation-delay: 0.4s; }
-.card-proyecto:nth-child(5) { animation-delay: 0.5s; }
-.card-proyecto:nth-child(6) { animation-delay: 0.6s; }
+.card-proyecto.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.card-proyecto.is-visible:hover {
+    transform: translateY(-12px);
+}
+
+/* Accesibilidad: foco visible con teclado */
+a:focus-visible,
+button:focus-visible,
+.nav-responsive:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
 
 
 /* ============================= */
