@@ -43,20 +43,24 @@ const proyectosData = {
     ruvikairu: {
         modalId: "modal-ruvikairu",
         imagenes: [
+            `${BASE}img/proyectos/RuviKairu/captura_vivo.png`,
             `${BASE}img/proyectos/RuviKairu/portada.png`
         ],
         descripciones: [
-            "Ruvi-Kairu — App móvil en Flutter y panel web en React para monitoreo de rutas escolares (18 tablas y 60 políticas RLS)."
+            "Interfaz real en vivo de Ruvi-Kairu (acceso para familias, colegio y monitoras).",
+            "Resumen arquitectónico de Ruvi-Kairu: Flutter, React + Vite y Supabase con 18 tablas y 60 políticas RLS."
         ]
     },
 
     evalix: {
         modalId: "modal-evalix",
         imagenes: [
+            `${BASE}img/proyectos/Evalix/captura_vivo.png`,
             `${BASE}img/proyectos/Evalix/portada.png`
         ],
         descripciones: [
-            "Evalix — Sistema web de ingreso y gestión de notas académicas construido con React 19, Vite y Supabase."
+            "Interfaz real en vivo de Evalix: tabla de notas, actividades, estudiantes e importación CSV.",
+            "Resumen técnico de Evalix construido con React 19, Vite y Supabase."
         ]
     },
 
@@ -94,15 +98,17 @@ const proyectosData = {
         modalId: "modal-inventario",
         imagenes: [
             `${BASE}img/proyectos/Inventario_2.0/inventario_inicio.jpg`,
+            `${BASE}img/proyectos/Inventario_2.0/registro_producto.jpg`,
             `${BASE}img/proyectos/Inventario_2.0/entrada_inventario.jpg`,
             `${BASE}img/proyectos/Inventario_2.0/salida_inventario.jpg`,
             `${BASE}img/proyectos/Inventario_2.0/historial_salidas.jpg`
         ],
         descripciones: [
             "Pantalla principal del sistema de inventario.",
-            "Gestión y registro de productos.",
+            "Formulario de registro de nuevos productos.",
+            "Gestión y registro de entradas de inventario.",
             "Control de salidas de inventario.",
-            "Historial de operaciones."
+            "Historial completo de operaciones."
         ]
     },
 
@@ -127,14 +133,16 @@ const proyectosData = {
         imagenes: [
             `${BASE}img/proyectos/Solven/solven.jpg`,
             `${BASE}img/proyectos/Solven/pantalla-principal.jpg`,
-            `${BASE}img/proyectos/Solven/area-de-transacción.jpg`,
-            `${BASE}img/proyectos/Solven/filtro-categoria.jpg`
+            `${BASE}img/proyectos/Solven/area-de-transaccion.jpg`,
+            `${BASE}img/proyectos/Solven/filtro-categoria.jpg`,
+            `${BASE}img/proyectos/Solven/historial-transacciones.jpg`
         ],
         descripciones: [
             "Vista general de Solven.",
             "Resumen de ingresos y gastos.",
             "Gestión de transacciones.",
-            "Filtros por categoría."
+            "Filtros por categoría.",
+            "Historial detallado de transacciones."
         ]
     },
 
@@ -145,7 +153,7 @@ const proyectosData = {
             `${BASE}img/proyectos/blackblade/servicios.jpg`,
             `${BASE}img/proyectos/blackblade/agendar-cita.jpg`,
             `${BASE}img/proyectos/blackblade/galeria.jpg`,
-            `${BASE}img/proyectos/blackblade/ubicación.jpg`,
+            `${BASE}img/proyectos/blackblade/ubicacion.jpg`,
             `${BASE}img/proyectos/blackblade/footer.jpg`
         ],
         descripciones: [
@@ -171,10 +179,12 @@ const proyectosData = {
     factura: {
         modalId: "modal-factura",
         imagenes: [
+            `${BASE}img/proyectos/Factura/captura_vivo.png`,
             `${BASE}img/proyectos/Factura/portada.png`
         ],
         descripciones: [
-            "Sistema de Facturación Electrónica — Generación de facturas PDF en COP con IVA 19% automático, clientes y modo oscuro."
+            "Interfaz real en vivo de Factura Online: datos del emisor, cliente, modo oscuro y generación de PDF.",
+            "Resumen de funcionalidades: IVA 19%, formato COP y persistencia en LocalStorage."
         ]
     },
 
