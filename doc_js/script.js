@@ -96,7 +96,6 @@ const proyectosData = {
             `${BASE}img/proyectos/blackblade/agendar-cita.jpg`,
             `${BASE}img/proyectos/blackblade/galeria.jpg`,
             `${BASE}img/proyectos/blackblade/ubicación.jpg`,
-            `${BASE}img/proyectos/blackblade/agendar-cita.jpg`,
             `${BASE}img/proyectos/blackblade/footer.jpg`
         ],
         descripciones: [
@@ -105,8 +104,17 @@ const proyectosData = {
             "Formulario para agendar citas de manera rápida y sencilla.",
             "Galería de trabajos realizados que muestra resultados y estilos.",
             "Sección de ubicación con mapa y datos del local.",
-            "Sistema de reserva de citas con interfaz amigable para el usuario.",
             "Pie de página con información adicional, redes sociales y contacto."
+        ]
+    },
+
+    "rullet-2026": {
+        modalId: "modal-rullet-2026",
+        imagenes: [
+            `${BASE}img/proyectos/5_rullet-2026/Inicio_rulleta.jpg`
+        ],
+        descripciones: [
+            "Interfaz principal de Predictor de Ruleta 2026 con estadísticas, historial y análisis de patrones."
         ]
     }
 
@@ -198,8 +206,13 @@ function actualizarGaleria() {
 
     if (!imagen || !descripcion) return;
 
+    const total = proyecto.imagenes.length;
+    const texto = proyecto.descripciones[estado.indiceImagen] || "";
+
     imagen.src = proyecto.imagenes[estado.indiceImagen];
-    descripcion.textContent = proyecto.descripciones[estado.indiceImagen];
+    descripcion.textContent = total > 1
+        ? `${texto} (${estado.indiceImagen + 1}/${total})`
+        : texto;
 }
 
 function cambiarImagen(direccion) {
@@ -207,6 +220,7 @@ function cambiarImagen(direccion) {
     if (!proyecto) return;
 
     const total = proyecto.imagenes.length;
+    if (total <= 1) return;
 
     estado.indiceImagen =
         (estado.indiceImagen + direccion + total) % total;
@@ -221,11 +235,18 @@ const imagenAnterior = () => cambiarImagen(-1);
 // EVENTOS GLOBALES
 // =============================
 
-// ESC para cerrar
+// Teclado: ESC para cerrar, flechas para navegar en galería
 document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
         cerrarGaleria();
         cerrarTodosLosModales();
+        return;
+    }
+
+    const modalGaleria = getElemento("modal-galeria");
+    if (modalGaleria && modalGaleria.style.display === "flex") {
+        if (e.key === "ArrowRight") imagenSiguiente();
+        if (e.key === "ArrowLeft") imagenAnterior();
     }
 });
 
@@ -247,7 +268,8 @@ const nav = document.getElementById('nav');
 
 if (navResponsive && nav) {
     navResponsive.addEventListener('click', () => {
-        nav.classList.toggle('responsive');
+        menuVisible = !menuVisible;
+        nav.classList.toggle('responsive', menuVisible);
     });
 }
 
@@ -258,12 +280,13 @@ navLinks.forEach(link => {
     link.addEventListener('click', () => {
         if (nav && nav.classList.contains('responsive')) {
             nav.classList.remove('responsive');
+            menuVisible = false;
         }
     });
 });
 
 // =============================
-// FILTROS DE PROYECTOS (FIX)
+// FILTROS DE PROYECTOS
 // =============================
 
 const filtroBtns = document.querySelectorAll('.filtro-btn');
@@ -275,22 +298,26 @@ function filtrarProyectos(categoria) {
     let visibles = 0;
 
     proyectosCards.forEach(card => {
-        const categorias = card.getAttribute('data-categoria');
+        const categorias = (card.getAttribute('data-categoria') || '').split(/\s+/);
 
         if (categoria === 'todos' || categorias.includes(categoria)) {
-            card.style.display = 'block';
+            card.style.display = 'flex';
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0)';
             visibles++;
         } else {
             card.style.display = 'none';
         }
     });
 
-    if (visibles === 0) {
-        noProyectos.style.display = 'block';
-        if (gridProyectos) gridProyectos.style.minHeight = '300px';
-    } else {
-        noProyectos.style.display = 'none';
-        if (gridProyectos) gridProyectos.style.minHeight = 'auto';
+    if (noProyectos) {
+        if (visibles === 0) {
+            noProyectos.style.display = 'block';
+            if (gridProyectos) gridProyectos.style.minHeight = '300px';
+        } else {
+            noProyectos.style.display = 'none';
+            if (gridProyectos) gridProyectos.style.minHeight = 'auto';
+        }
     }
 }
 
@@ -325,20 +352,21 @@ window.addEventListener('scroll', () => {
 // ANIMACIONES
 // =============================
 
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.style.opacity = '1';
-            entry.target.style.transform = 'translateY(0)';
-            observer.unobserve(entry.target);
-        }
+if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.card-proyecto').forEach(card => {
+        observer.observe(card);
     });
-});
-
-document.querySelectorAll('.card-proyecto').forEach(card => {
-    card.style.opacity = '0';
-    card.style.transform = 'translateY(30px)';
-    card.style.transition = '0.6s';
-
-    observer.observe(card);
-});
+} else {
+    document.querySelectorAll('.card-proyecto').forEach(card => {
+        card.classList.add('is-visible');
+    });
+}
