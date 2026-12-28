@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Detalle técnico y galería del proyecto — Portafolio de Robinson Rodríguez.">
+    <meta name="author" content="Robinson Rodríguez">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="./styles/estilo.css">
+    <link rel="icon" type="image/png" href="./img/logo.2.png">
+    <title>Proyecto | Robinson Rodríguez</title>
+</head>
+<body>
+    <!-- HEADER -->
+    <div class="contenedor-header">
+        <header>
+            <div class="logo">
+                <a href="./index.html">Robinson</a>
+            </div>
+            <nav id="nav">
+                <ul>
+                    <li><a href="./index.html#inicio" onclick="seleccionar()">Inicio</a></li>
+                    <li><a href="./index.html#sobremi" onclick="seleccionar()">Sobre mí</a></li>
+                    <li><a href="./index.html#skills" onclick="seleccionar()">Skills</a></li>
+                    <li><a href="./index.html#curriculum" onclick="seleccionar()">Currículum</a></li>
+                    <li><a href="./index.html#portfolio" class="active" onclick="seleccionar()">Proyectos</a></li>
+                    <li><a href="./index.html#contacto" onclick="seleccionar()">Contacto</a></li>
+                </ul>
+            </nav>
+            <div class="nav-responsive" onclick="mostrarOcultarMenu()" role="button" aria-label="Abrir menú de navegación" tabindex="0">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </header>
+    </div>
+
+    <main class="detalle-page">
+        <div class="detalle-container" id="detalle-root">
+            <!-- Renderizado dinámicamente desde doc_js/proyecto-detalle.js -->
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="pie-pagina">
+        <a href="#" class="arriba" aria-label="Volver arriba">
+            <i class="fa-solid fa-angles-up"></i>
+        </a>
+
+        <div class="grupo-1">
+            <div class="box box-brand">
+                <figure>
+                    <a href="./index.html">
+                        <img src="./img/logo.2.png" alt="Logo Robinson Rodríguez">
+                    </a>
+                </figure>
+                <h2>Robinson Rodríguez</h2>
+                <p>Estudiante de Ingeniería de Sistemas enfocado en desarrollo web, software y soluciones prácticas.</p>
+            </div>
+            <div class="box">
+                <h2>Navegación</h2>
+                <ul class="footer-links">
+                    <li><a href="./index.html#inicio">Inicio</a></li>
+                    <li><a href="./index.html#sobremi">Sobre mí</a></li>
+                    <li><a href="./index.html#skills">Skills</a></li>
+                    <li><a href="./index.html#curriculum">Currículum</a></li>
+                    <li><a href="./index.html#portfolio">Proyectos</a></li>
+                    <li><a href="./index.html#contacto">Contacto</a></li>
+                </ul>
+            </div>
+            <div class="box">
+                <h2>Contacto y redes</h2>
+                <p>Bosa, Bogotá</p>
+                <p>
+                    <a href="mailto:robinsonestibenrodriguez1234@gmail.com">robinsonestibenrodriguez1234@gmail.com</a>
+                </p>
+                <div class="red-social">
+                    <div class="redes">
+                        <a href="https://github.com/Frixix" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                        <a href="https://www.linkedin.com/in/robinson-estiben-rodriguez-albarracin-9b970530a/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="https://wa.me/573104932777" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="grupo-2">
+            <small>&copy; 2026 <b>Robinson Rodríguez</b> - Todos los derechos reservados.</small>
+        </div>
+    </footer>
+
+    <script src="./doc_js/proyectos-data.js"></script>
+    <script src="./doc_js/script.js"></script>
+    <script src="./doc_js/proyecto-detalle.js"></script>
+</body>
+</html>
