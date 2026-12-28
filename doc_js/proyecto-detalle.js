@@ -53,17 +53,6 @@
     const prevProj = catalogo[prevId];
     const nextProj = catalogo[nextId];
 
-    const metricasHTML = (proyecto.metricas && proyecto.metricas.length)
-        ? `<div class="destacado-metricas detalle-metricas">
-            ${proyecto.metricas.map(m => `
-                <div class="destacado-metrica">
-                    <strong>${esc(m.valor)}</strong>
-                    <span>${esc(m.etiqueta)}</span>
-                </div>
-            `).join("")}
-           </div>`
-        : "";
-
     const techsHTML = (proyecto.tecnologias || []).map(t => `
         <span class="tech-pill ${esc(t.clase)}"><i class="${esc(t.icono)}"></i> ${esc(t.nombre)}</span>
     `).join("");
@@ -170,16 +159,15 @@
         </div>
 
         <header class="detalle-hero">
-            <div class="destacado-badges">
-                <span class="destacado-badge"><i class="fa-solid fa-star"></i> ${esc(proyecto.badge)}</span>
-                ${proyecto.fecha ? `<span class="destacado-badge destacado-badge-alt"><i class="fa-regular fa-calendar"></i> ${esc(proyecto.fecha)}</span>` : ""}
-                ${proyecto.privado ? `<span class="destacado-badge destacado-badge-alt"><i class="fa-solid fa-lock"></i> Repositorio privado</span>` : ""}
+            <div class="detalle-kicker">
+                <span>${esc(proyecto.badge)}</span>
+                ${proyecto.fecha ? `<span class="kicker-sep">/</span><span class="kicker-muted">${esc(proyecto.fecha)}</span>` : ""}
+                ${proyecto.privado ? `<span class="kicker-sep">/</span><span class="kicker-muted"><i class="fa-solid fa-lock"></i> Repositorio privado</span>` : ""}
             </div>
             <h1>${esc(proyecto.titulo)}</h1>
             <p class="detalle-subtitulo">${esc(proyecto.subtitulo)}</p>
             <div class="tecnologias">${techsHTML}</div>
             <div class="destacado-acciones detalle-acciones">${accionesHTML}</div>
-            ${metricasHTML}
         </header>
 
         ${galeriaHTML}

@@ -76,33 +76,20 @@
                     </div>
 
                     <div class="destacado-info">
-                        <div class="destacado-badges">
-                            <span class="destacado-badge"><i class="fa-solid fa-star"></i> Proyecto destacado · En producción</span>
-                            <span class="destacado-badge destacado-badge-alt"><i class="fa-solid fa-lock"></i> Repo privado · SaaS Multi-Tenant</span>
+                        <div class="destacado-kicker">
+                            <span>Proyecto principal</span>
+                            <span class="kicker-sep">/</span>
+                            <span class="kicker-muted">En producción</span>
+                            <span class="kicker-sep">/</span>
+                            <span class="kicker-muted"><i class="fa-solid fa-lock"></i> Repositorio privado</span>
                         </div>
                         <h3><a class="card-title-link" href="../proyecto.html?id=educokrea">EducoKrea</a></h3>
-                        <div class="destacado-subtitulo">Ecosistema Integral de Gestión Educativa para colegios privados en Colombia</div>
+                        <div class="destacado-subtitulo">Plataforma web de gestión educativa para colegios privados en Colombia</div>
                         <p>
-                            Plataforma SaaS multi-tenant en producción diseñada para implementarse de distintas maneras según cada institución:
-                            desde entorno demo interactivo hasta colegios activos como el <strong>Gimnasio Martín Galeano (Bogotá)</strong>
-                            y extensiones conectadas como rutas escolares. Integra 15 módulos operativos bajo normatividad SED/MEN
-                            (Ley 1620, PIAR Dec. 1421, SIEE y bóveda 2FA).
+                            Plataforma web multi-colegio que hoy opera en producción en el <strong>Gimnasio Martín Galeano (Bogotá)</strong>.
+                            Está diseñada para desplegarse por institución —desde un entorno demo abierto hasta sedes independientes y su módulo de rutas escolares—
+                            reuniendo 15 módulos operativos: gestión documental, planeación, observador (Ley 1620), inclusión PIAR (Decreto 1421), bóveda 2FA y escala SIEE.
                         </p>
-
-                        <div class="destacado-metricas">
-                            <div class="destacado-metrica">
-                                <strong>15 módulos</strong>
-                                <span>Operativos en producción</span>
-                            </div>
-                            <div class="destacado-metrica">
-                                <strong>PostgreSQL RLS</strong>
-                                <span>Aislamiento Multi-Tenant</span>
-                            </div>
-                            <div class="destacado-metrica">
-                                <strong>Multi-despliegue</strong>
-                                <span>Demo · Colegios · Rutas</span>
-                            </div>
-                        </div>
 
                         <div class="tecnologias">
                             <span class="tech-pill tech-react"><i class="fa-brands fa-react"></i> React 19</span>
@@ -139,40 +126,40 @@
                                     </div>
                                     <h4>Gimnasio Martín Galeano</h4>
                                     <div class="impl-domain">gimnasiomartingaleano.educokrea.com</div>
-                                    <p>Instancia institucional activa operando sobre su propio espacio aislado (tenant) para rectoría, docentes y administración.</p>
+                                    <p>Instancia institucional activa operando en su espacio aislado para rectoría, docentes y administración.</p>
                                     <a class="impl-link" href="https://gimnasiomartingaleano.educokrea.com/" target="_blank" rel="noopener noreferrer">Visitar colegio <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                                 </div>
 
                                 <div class="impl-card">
                                     <div class="impl-head">
-                                        <span class="impl-tag tag-blue">Sandbox</span>
+                                        <span class="impl-tag tag-blue">Demo</span>
                                         <i class="fa-solid fa-play" style="color: var(--color-accent-soft);"></i>
                                     </div>
-                                    <h4>Entorno Demo Interactivo</h4>
+                                    <h4>Entorno Demo</h4>
                                     <div class="impl-domain">demo.educokrea.com</div>
-                                    <p>Implementación pública con datos simulados para explorar los 15 módulos y probar flujos directivos sin tocar producción.</p>
+                                    <p>Versión pública con datos de prueba para recorrer los 15 módulos sin tocar información real.</p>
                                     <a class="impl-link" href="https://demo.educokrea.com/" target="_blank" rel="noopener noreferrer">Abrir demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                                 </div>
 
                                 <div class="impl-card">
                                     <div class="impl-head">
-                                        <span class="impl-tag">Web Oficial</span>
+                                        <span class="impl-tag">Web</span>
                                         <i class="fa-solid fa-globe" style="color: var(--color-primary);"></i>
                                     </div>
                                     <h4>Portal Institucional</h4>
                                     <div class="impl-domain">educokrea.com</div>
-                                    <p>Sitio corporativo en React 19 + Vite + Tailwind que presenta arquitectura, módulos, escala SIEE y hoja de ruta.</p>
+                                    <p>Sitio informativo en React 19 y Vite donde se presentan los módulos, la escala SIEE y la arquitectura.</p>
                                     <a class="impl-link" href="https://www.educokrea.com/" target="_blank" rel="noopener noreferrer">Ir al portal <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                                 </div>
 
                                 <div class="impl-card">
                                     <div class="impl-head">
-                                        <span class="impl-tag tag-blue">Ecosistema</span>
+                                        <span class="impl-tag tag-blue">Rutas</span>
                                         <i class="fa-solid fa-bus" style="color: var(--color-accent-soft);"></i>
                                     </div>
-                                    <h4>Rutas Escolares (Ruvi-Kairu)</h4>
+                                    <h4>Ruvi-Kairu (Rutas Escolares)</h4>
                                     <div class="impl-domain">ruta.educokrea.com</div>
-                                    <p>Módulo complementario de monitoreo de rutas en tiempo real conectado al ecosistema, preparado para nuevas sedes bajo <code>&lt;colegio&gt;.educokrea.com</code>.</p>
+                                    <p>Aplicación de seguimiento en vivo de rutas escolares conectada al proyecto y lista para cada sede.</p>
                                     <a class="impl-link" href="https://ruvikairu.vercel.app" target="_blank" rel="noopener noreferrer">Ver Ruvi-Kairu <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                                 </div>
                             </div>
@@ -182,45 +169,45 @@
                             <div class="db-concepto-wrap">
                                 <div class="db-capas">
                                     <div class="db-capa">
-                                        <h4><i class="fa-solid fa-building-shield"></i> 1. Aislamiento Multi-Tenant</h4>
-                                        <p>Cada institución opera bajo un identificador lógico independiente (<code>tenant_id</code>), permitiendo múltiples colegios sobre una misma infraestructura sin mezcla de datos.</p>
+                                        <h4><i class="fa-solid fa-building-shield"></i> 1. Aislamiento por colegio</h4>
+                                        <p>Cada institución trabaja bajo su propio <code>tenant_id</code> sobre la misma base, evitando cualquier mezcla de información.</p>
                                     </div>
                                     <div class="db-capa">
-                                        <h4><i class="fa-solid fa-user-lock"></i> 2. Seguridad por Fila (PostgreSQL RLS)</h4>
-                                        <p>Los permisos (Rectoría, Administración, Docentes y Acudientes) se validan directamente en el motor de base de datos en cada consulta, blindando el acceso más allá del frontend.</p>
+                                        <h4><i class="fa-solid fa-user-lock"></i> 2. Reglas por fila (PostgreSQL RLS)</h4>
+                                        <p>Los permisos de rectoría, administración, docentes y acudientes se validan directo en PostgreSQL en cada consulta.</p>
                                     </div>
                                     <div class="db-capa">
-                                        <h4><i class="fa-solid fa-shield-halved"></i> 3. Custodia &amp; Trazabilidad</h4>
-                                        <p>Registro ordenado de radicaciones, historial de actuaciones institucionales y capa adicional de verificación para documentos sensibles.</p>
+                                        <h4><i class="fa-solid fa-shield-halved"></i> 3. Trazabilidad documental</h4>
+                                        <p>Historial ordenado de radicaciones, actuaciones y verificación adicional para documentos sensibles.</p>
                                     </div>
                                 </div>
 
                                 <div class="db-dominios">
                                     <div class="db-dominio">
-                                        <strong>Tenants &amp; Perfiles</strong>
-                                        Colegios, roles, sesiones y alcance de permisos.
+                                        <strong>Colegios y perfiles</strong>
+                                        Roles, sesiones y alcance por sede.
                                     </div>
                                     <div class="db-dominio">
-                                        <strong>Académico &amp; SIEE</strong>
-                                        Grados, áreas, ponderaciones y escala valorativa MEN.
+                                        <strong>Académico y SIEE</strong>
+                                        Grados, áreas, ponderaciones y escala MEN.
                                     </div>
                                     <div class="db-dominio">
-                                        <strong>Convivencia &amp; PIAR</strong>
+                                        <strong>Convivencia y PIAR</strong>
                                         Observador (Ley 1620) y ajustes razonables (Dec. 1421).
                                     </div>
                                     <div class="db-dominio">
-                                        <strong>Gestión Documental</strong>
-                                        Planeaciones, circulares, acuses y bóveda institucional.
+                                        <strong>Documental</strong>
+                                        Planeaciones, circulares, acuses y bóveda.
                                     </div>
                                     <div class="db-dominio">
-                                        <strong>Extensión Logística</strong>
-                                        Integración modular con rutas escolares y avisos.
+                                        <strong>Rutas escolares</strong>
+                                        Integración con seguimiento en vivo y avisos.
                                     </div>
                                 </div>
 
                                 <div class="privacidad-nota">
                                     <i class="fa-solid fa-lock"></i>
-                                    <span><strong>Repositorio privado:</strong> se muestra únicamente la arquitectura conceptual y los despliegues públicos, sin exponer tablas internas, credenciales ni datos de la institución.</span>
+                                    <span><strong>Repositorio privado:</strong> solo se muestra el concepto general de la base de datos y los enlaces públicos, sin tablas internas ni información de la institución.</span>
                                 </div>
                             </div>
                         </div>
@@ -245,7 +232,7 @@
                         <div class="card-img"><a class="card-img-link" href="../proyecto.html?id=ruvikairu" aria-label="Ver detalles del proyecto">
                             <img 
                                 src="../img/proyectos/RuviKairu/captura_vivo.png"
-                                alt="Ruvi-Kairu — App de monitoreo de rutas escolares"
+                                alt="Ruvi-Kairu — Seguimiento de rutas escolares estilo app de movilidad"
                             >
                             <div class="card-overlay">
                                 <i class="fa-solid fa-arrow-up-right-from-square"></i>
@@ -253,19 +240,19 @@
                         </a></div>
                         <div class="card-content">
                             <h3><a class="card-title-link" href="../proyecto.html?id=ruvikairu">Ruvi-Kairu</a></h3>
-                            <p>Plataforma de monitoreo de rutas escolares del ecosistema EducoKrea con app móvil, panel web para colegios y familias, tiempos de llegada y seguridad en tiempo real.</p>
+                            <p>Seguimiento en vivo de rutas escolares pensado para celular: vista Familia con mapa a pantalla completa y ruta real por calles, modo Conductor/Monitora (Kairu) con GPS real, escáner QR con cámara y check-in en un toque.</p>
 
                             <div class="tecnologias">
-                                <span class="tech-pill tech-flutter"><i class="fa-solid fa-mobile-screen"></i> Flutter</span>
                                 <span class="tech-pill tech-react"><i class="fa-brands fa-react"></i> React + Vite</span>
                                 <span class="tech-pill tech-typescript"><i class="fa-solid fa-code"></i> TypeScript</span>
+                                <span class="tech-pill tech-flutter"><i class="fa-solid fa-mobile-screen"></i> Flutter</span>
                                 <span class="tech-pill tech-supabase"><i class="fa-solid fa-database"></i> Supabase RLS</span>
                             </div>
 
                             <div class="caracteristicas-proyecto">
-                                <span><i class="fa-solid fa-check-circle"></i> 18 tablas · 60 políticas RLS</span>
-                                <span><i class="fa-solid fa-check-circle"></i> Realtime + FCM</span>
-                                <span><i class="fa-solid fa-check-circle"></i> Google Routes API</span>
+                                <span><i class="fa-solid fa-check-circle"></i> Mapa en vivo tipo Uber/DiDi</span>
+                                <span><i class="fa-solid fa-check-circle"></i> GPS real + Escáner QR</span>
+                                <span><i class="fa-solid fa-check-circle"></i> 100% móvil en SVG</span>
                             </div>
 
                             <div class="acciones">
@@ -651,7 +638,7 @@
                     <div class="card-proyecto" data-categoria="web javascript">
                         <div class="card-img"><a class="card-img-link" href="../proyecto.html?id=masterwash" aria-label="Ver detalles del proyecto">
                             <img 
-                                src="../img/proyectos/MasterWash/portada.png"
+                                src="../img/proyectos/MasterWash/captura_vivo.png"
                                 alt="Master-Wash — Sitio web para centro de lavado de autos y motos"
                             >
                             <div class="card-overlay">
@@ -660,7 +647,7 @@
                         </a></div>
                         <div class="card-content">
                             <h3><a class="card-title-link" href="../proyecto.html?id=masterwash">Master-Wash</a></h3>
-                            <p>Landing page con diseño agresivo y moderno para centro de lavado de motos y autos, con cambio entre modo oscuro (autos) y modo claro (motos), galería horizontal y reservas.</p>
+                            <p>Sitio web para centro de lavado de autos y motos con cambio de modo visual entre Autos (oscuro) y Motos (claro), galería de trabajos y formulario de reserva.</p>
 
                             <div class="tecnologias">
                                 <span class="tech-pill tech-html"><i class="fa-brands fa-html5"></i> HTML5</span>
@@ -669,8 +656,8 @@
                             </div>
 
                             <div class="caracteristicas-proyecto">
-                                <span><i class="fa-solid fa-check-circle"></i> Toggle Autos / Motos</span>
-                                <span><i class="fa-solid fa-check-circle"></i> Galería horizontal suave</span>
+                                <span><i class="fa-solid fa-check-circle"></i> Cambio Autos / Motos</span>
+                                <span><i class="fa-solid fa-check-circle"></i> Galería horizontal</span>
                                 <span><i class="fa-solid fa-check-circle"></i> Formulario de reserva</span>
                             </div>
 
@@ -694,7 +681,7 @@
                         </a></div>
                         <div class="card-content">
                             <h3><a class="card-title-link" href="../proyecto.html?id=telegramdev">Telegram Dev Agent</a></h3>
-                            <p>Proyecto de automatización y desarrollo asistido por IA orientado a enviar comandos desde Telegram para modificar, supervisar y desplegar proyectos web sin necesidad de PC.</p>
+                            <p>Flujo pensado para enviar comandos desde Telegram y gestionar cambios, revisiones y despliegues de repositorios desde el celular sin depender de un PC encendido.</p>
 
                             <div class="tecnologias">
                                 <span class="tech-pill tech-javascript"><i class="fa-brands fa-js"></i> JavaScript</span>

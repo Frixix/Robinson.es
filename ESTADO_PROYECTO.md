@@ -42,32 +42,22 @@ Construir y mejorar un portafolio web personal que sirva para presentar el perfi
 - Unificación del footer de `html/proyectos.html` con el de `index.html` (redes reales y copyright corregido)
 - Eliminación de overlays duplicados, imágenes repetidas y errores de sintaxis en `styles/estilo.css`
 - Alineación uniforme de botones en tarjetas de proyectos y modales con scroll adaptable en móvil
-- Navegación por teclado (flechas izquierda/derecha y Escape) en el visor de galería
-
-## Lo que falta por hacer
-
-### Prioridad alta
-
-- Evaluar la incorporación de nuevos proyectos reales de GitHub (por ejemplo `Ruvi-Kairu`, `Evalix`, `TaskQuest` o `Alma-Vida`) con sus respectivas capturas
-
-### Prioridad media
-
-- Reemplazar colores repetidos restantes por variables CSS
-- Limpiar imágenes antiguas sin uso en `img/` e `Imagenes/`
-
-### Prioridad baja
-
-- Refinar animaciones y transiciones
-- Considerar migración a un framework (como React/Vite) o componentes reutilizables si el portafolio sigue creciendo
+- Integración completa del ecosistema `EducoKrea` (implementaciones y concepto de base de datos sin exponer datos privados) y todos los repositorios públicos recientes en la pantalla principal (`index.html`) y `html/proyectos.html`
+- Reemplazo de los modales flotantes por páginas individuales compartibles (`proyecto.html?id=<slug>`) con catálogo centralizado en `doc_js/proyectos-data.js`
+- Limpieza visual de la sección de proyectos para mantener el estilo original sobrio de `Robinson.es` (eliminación de franjas neón, badges apilados, cajas KPI anidadas y portadas sintéticas repetitivas)
+- Capturas reales de `Ruvi-Kairu` (nuevo mapa estilo app de movilidad y modo Kairu con GPS real, escáner QR y diseño móvil 100% SVG), `Master-Wash`, `Evalix` y `Factura`
 
 ## Archivos principales involucrados
 
 - `index.html`
+- `proyecto.html`
 - `html/proyectos.html`
 - `styles/estilo.css`
 - `doc_js/script.js`
+- `doc_js/proyectos-data.js`
+- `doc_js/proyecto-detalle.js`
 - `README.md`
 
 ## Fecha de actualizacion
 
-27 de diciembre de 2026
+28 de diciembre de 2026

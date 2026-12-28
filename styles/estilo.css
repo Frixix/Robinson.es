@@ -3907,3 +3907,228 @@ footer .arriba:hover {
         padding: 20px 16px;
     }
 }
+
+
+/* ============================= */
+/* ESTILO PROPIO ROBINSON.ES (LIMPIO Y SOBRIO) */
+/* ============================= */
+
+/* Quita franjas neón superiores y brillos artificiales */
+.proyecto-destacado::before,
+.card-proyecto::before,
+.detalle-hero::before,
+.acciones a::before {
+    display: none !important;
+}
+
+/* Superficies sobrias fieles a la paleta original (#081d30 / #0f3454) */
+.proyecto-destacado {
+    background: #0b243b;
+    border: 1px solid rgba(173, 216, 230, 0.16);
+    border-radius: 16px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+}
+
+.destacado-kicker,
+.detalle-kicker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+    margin-bottom: 10px;
+}
+
+.destacado-kicker .kicker-sep,
+.detalle-kicker .kicker-sep {
+    color: rgba(173, 216, 230, 0.4);
+}
+
+.destacado-kicker .kicker-muted,
+.detalle-kicker .kicker-muted {
+    color: var(--color-accent-soft);
+    font-weight: 500;
+}
+
+/* Botones limpios sin degradados llamativos */
+.destacado-btn-principal {
+    background: var(--color-primary);
+    color: #03131d;
+    border: 1px solid var(--color-primary);
+}
+
+.destacado-btn-principal:hover {
+    background: #17a589;
+    border-color: #17a589;
+    box-shadow: none;
+    transform: translateY(-2px);
+}
+
+.destacado-btn-secundario {
+    background: transparent;
+    color: #e6f2fa;
+    border: 1px solid rgba(173, 216, 230, 0.28);
+}
+
+.destacado-btn-secundario:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: var(--color-primary);
+    color: #ffffff;
+}
+
+/* Pestañas de EducoKrea estilo subrayado (como el menú principal) */
+.educokrea-tabs {
+    gap: 22px;
+    border-bottom: 1px solid rgba(173, 216, 230, 0.14);
+    padding-bottom: 0;
+    margin-bottom: 20px;
+}
+
+.educokrea-tab {
+    border-radius: 0;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    padding: 10px 4px;
+    color: #b4cde0;
+    font-size: 14px;
+}
+
+.educokrea-tab:hover {
+    color: #ffffff;
+    border-bottom-color: rgba(28, 182, 152, 0.45);
+}
+
+.educokrea-tab.activo {
+    background: transparent;
+    color: var(--color-primary);
+    border-bottom-color: var(--color-primary);
+}
+
+.impl-card {
+    background: #081d30;
+    border: 1px solid rgba(173, 216, 230, 0.14);
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.impl-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(28, 182, 152, 0.45);
+}
+
+.impl-tag {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    color: var(--color-primary);
+    font-size: 11px;
+}
+
+.impl-tag.tag-blue {
+    background: transparent;
+    border: 0;
+    color: var(--color-accent-soft);
+}
+
+/* Filtros sobrios */
+.filtros button {
+    border-radius: 8px;
+    padding: 8px 18px;
+    background: rgba(8, 29, 48, 0.7);
+    border: 1px solid rgba(173, 216, 230, 0.18);
+    backdrop-filter: none;
+}
+
+.filtros button:hover {
+    background: rgba(28, 182, 152, 0.14);
+    border-color: var(--color-primary);
+}
+
+.filtros .activo {
+    background: var(--color-primary);
+    color: #03131d;
+    border-color: var(--color-primary);
+    box-shadow: none;
+    font-weight: 700;
+}
+
+.filtros .activo:hover {
+    background: #17a589;
+    box-shadow: none;
+}
+
+/* Tarjetas del catálogo más fieles a tu diseño original */
+.card-proyecto {
+    background: #0b243b;
+    border-radius: 14px;
+    border: 1px solid rgba(173, 216, 230, 0.14);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+}
+
+.card-proyecto.is-visible:hover,
+.card-proyecto:hover {
+    transform: translateY(-5px);
+    border-color: rgba(28, 182, 152, 0.45);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.32);
+}
+
+.card-proyecto img {
+    height: 215px;
+    border-bottom: 1px solid rgba(173, 216, 230, 0.1);
+}
+
+.acciones a {
+    border-radius: 8px;
+    background: transparent;
+    border: 1px solid rgba(173, 216, 230, 0.22);
+}
+
+.acciones a:hover {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #03131d;
+}
+
+.btn-detalle {
+    background: rgba(28, 182, 152, 0.1) !important;
+    border-color: rgba(28, 182, 152, 0.42) !important;
+    color: #a6f2df !important;
+}
+
+.btn-detalle:hover {
+    background: var(--color-primary) !important;
+    border-color: var(--color-primary) !important;
+    color: #03131d !important;
+}
+
+/* Página individual proyecto.html: mismo lenguaje sobrio y limpio */
+.detalle-hero {
+    background: #0b243b;
+    border: 1px solid rgba(173, 216, 230, 0.16);
+    border-radius: 16px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+}
+
+.detalle-galeria-wrap,
+.detalle-bloque {
+    background: #0b243b;
+    border: 1px solid rgba(173, 216, 230, 0.14);
+    border-radius: 16px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+}
+
+.pag-card {
+    background: #0b243b;
+    border: 1px solid rgba(173, 216, 230, 0.16);
+    border-radius: 12px;
+}
+
+.pag-card:hover {
+    background: #0f3454;
+    border-color: var(--color-primary);
+}

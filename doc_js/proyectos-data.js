@@ -6,18 +6,13 @@
 window.PROYECTOS_CATALOGO = {
     educokrea: {
         id: "educokrea",
-        titulo: "EducoKrea · v2.1",
-        subtitulo: "Ecosistema Integral de Gestión Educativa SaaS Multi-Tenant para colegios privados en Colombia",
-        badge: "En producción · SaaS Multi-Tenant",
+        titulo: "EducoKrea",
+        subtitulo: "Plataforma web de gestión educativa para colegios privados en Colombia",
+        badge: "En producción",
         privado: true,
         fecha: "Oct. 2026 – Actualidad",
         resumen:
-            "Plataforma web SaaS multi-tenant en producción activa en el Gimnasio Martín Galeano (Bogotá). Diseñada para implementarse en distintos entornos —desde un demo interactivo hasta instancias aisladas por colegio y extensiones de rutas escolares— centraliza gestión documental, planeación académica, observador estudiantil (Ley 1620), inclusión PIAR (Decreto 1421), bóveda 2FA y escala SIEE del MEN.",
-        metricas: [
-            { valor: "15 módulos", etiqueta: "Operativos en producción" },
-            { valor: "PostgreSQL RLS", etiqueta: "Aislamiento Multi-Tenant" },
-            { valor: "Multi-despliegue", etiqueta: "Demo · Colegios · Rutas" }
-        ],
+            "Plataforma web multi-colegio que hoy opera en producción en el Gimnasio Martín Galeano (Bogotá). Está pensada para desplegarse por institución —desde un entorno demo abierto hasta sedes independientes y su módulo de rutas escolares— reuniendo 15 módulos operativos: gestión documental, planeación, observador (Ley 1620), inclusión PIAR (Decreto 1421), bóveda 2FA y escala SIEE.",
         tecnologias: [
             { nombre: "React 19", clase: "tech-react", icono: "fa-brands fa-react" },
             { nombre: "Vite", clase: "tech-css", icono: "fa-solid fa-bolt" },
@@ -25,10 +20,10 @@ window.PROYECTOS_CATALOGO = {
             { nombre: "Supabase (PostgreSQL RLS)", clase: "tech-supabase", icono: "fa-solid fa-database" }
         ],
         caracteristicas: [
-            "Desarrollo de 15 módulos operativos: gestión documental, recursos de aula, observador estudiantil (Ley 1620), inclusión PIAR (Decreto 1421), bóveda con doble factor y escala SIEE del MEN.",
-            "Arquitectura multi-tenant con roles para rectoría, administración y docentes protegida con políticas de seguridad a nivel de fila (RLS) en PostgreSQL/Supabase.",
-            "Migración del portal institucional a React 19, Vite, Tailwind CSS y React Router con diseño responsive optimizado.",
-            "Soporte técnico continuo y evolución iterativa directa junto al equipo del colegio."
+            "15 módulos en uso real: gestión documental, recursos de aula, observador estudiantil (Ley 1620), inclusión PIAR (Decreto 1421), bóveda con doble factor y escala SIEE.",
+            "Arquitectura multi-tenant con roles para rectoría, administración y docentes protegida con seguridad a nivel de fila (RLS) en PostgreSQL.",
+            "Portal institucional construido en React 19, Vite, Tailwind CSS y React Router con diseño responsive.",
+            "Mantenimiento directo y mejoras continuas junto al equipo administrativo y docente del colegio."
         ],
         enlaces: [
             { label: "Web oficial", url: "https://www.educokrea.com/", icono: "fa-solid fa-globe", tipo: "principal" },
@@ -38,11 +33,11 @@ window.PROYECTOS_CATALOGO = {
         imagenes: [
             {
                 src: "img/proyectos/EducoKrea/inicio.jpg",
-                descripcion: "Portal oficial de EducoKrea v2.1 — Plataforma SaaS Multi-Tenant para colegios privados en Colombia."
+                descripcion: "Portal principal de EducoKrea para colegios privados en Colombia."
             },
             {
                 src: "img/proyectos/EducoKrea/modulos.jpg",
-                descripcion: "Módulos operativos en producción: Recursos de aula, Observador Ley 1620 e Inclusión PIAR (Decreto 1421)."
+                descripcion: "Módulos en producción: recursos de aula, observador Ley 1620 e inclusión PIAR (Decreto 1421)."
             }
         ],
         implementaciones: [
@@ -52,37 +47,37 @@ window.PROYECTOS_CATALOGO = {
                 icono: "fa-solid fa-school",
                 titulo: "Gimnasio Martín Galeano",
                 dominio: "gimnasiomartingaleano.educokrea.com",
-                descripcion: "Instancia institucional activa operando sobre su propio espacio aislado (tenant) para rectoría, docentes y administración.",
+                descripcion: "Instancia institucional activa operando en su espacio aislado para rectoría, docentes y administración.",
                 url: "https://gimnasiomartingaleano.educokrea.com/",
                 cta: "Visitar colegio"
             },
             {
-                etiqueta: "Sandbox",
+                etiqueta: "Demo",
                 estiloTag: "tag-blue",
                 icono: "fa-solid fa-play",
-                titulo: "Entorno Demo Interactivo",
+                titulo: "Entorno Demo",
                 dominio: "demo.educokrea.com",
-                descripcion: "Implementación pública con datos simulados para explorar los 15 módulos y probar flujos directivos sin tocar producción.",
+                descripcion: "Versión pública con datos de prueba para recorrer los 15 módulos sin tocar información real.",
                 url: "https://demo.educokrea.com/",
                 cta: "Abrir demo"
             },
             {
-                etiqueta: "Web Oficial",
+                etiqueta: "Web",
                 estiloTag: "",
                 icono: "fa-solid fa-globe",
                 titulo: "Portal Institucional",
                 dominio: "educokrea.com",
-                descripcion: "Sitio corporativo en React 19 + Vite + Tailwind que presenta arquitectura, módulos, escala SIEE y hoja de ruta.",
+                descripcion: "Sitio informativo en React 19 y Vite donde se presentan los módulos, la escala SIEE y la arquitectura.",
                 url: "https://www.educokrea.com/",
                 cta: "Ir al portal"
             },
             {
-                etiqueta: "Ecosistema",
+                etiqueta: "Rutas",
                 estiloTag: "tag-blue",
                 icono: "fa-solid fa-bus",
-                titulo: "Rutas Escolares (Ruvi-Kairu)",
+                titulo: "Ruvi-Kairu (Rutas Escolares)",
                 dominio: "ruta.educokrea.com",
-                descripcion: "Módulo complementario de monitoreo de rutas en tiempo real conectado al ecosistema y listo para nuevas sedes bajo <colegio>.educokrea.com.",
+                descripcion: "Aplicación de seguimiento en vivo de rutas escolares conectada al proyecto y lista para cada sede.",
                 url: "https://ruvikairu.vercel.app",
                 cta: "Ver Ruvi-Kairu"
             }
@@ -91,56 +86,51 @@ window.PROYECTOS_CATALOGO = {
             capas: [
                 {
                     icono: "fa-solid fa-building-shield",
-                    titulo: "1. Aislamiento Multi-Tenant",
-                    descripcion: "Cada institución opera bajo un identificador lógico independiente (tenant_id), permitiendo múltiples colegios sobre la misma infraestructura sin mezcla de datos."
+                    titulo: "1. Aislamiento por colegio",
+                    descripcion: "Cada institución trabaja bajo su propio tenant_id sobre la misma base, evitando cualquier mezcla de información."
                 },
                 {
                     icono: "fa-solid fa-user-lock",
-                    titulo: "2. Seguridad por Fila (PostgreSQL RLS)",
-                    descripcion: "Los permisos (Rectoría, Administración, Docentes y Acudientes) se validan directamente en el motor de base de datos en cada consulta, blindando el acceso más allá del frontend."
+                    titulo: "2. Reglas por fila (PostgreSQL RLS)",
+                    descripcion: "Los permisos de rectoría, administración, docentes y acudientes se validan directo en PostgreSQL en cada consulta."
                 },
                 {
                     icono: "fa-solid fa-shield-halved",
-                    titulo: "3. Custodia & Trazabilidad",
-                    descripcion: "Registro ordenado de radicaciones, historial de actuaciones institucionales y verificación adicional para documentos sensibles."
+                    titulo: "3. Trazabilidad documental",
+                    descripcion: "Historial ordenado de radicaciones, actuaciones y verificación adicional para documentos sensibles."
                 }
             ],
             dominios: [
-                { titulo: "Tenants & Perfiles", detalle: "Colegios, roles, sesiones y alcance de permisos." },
-                { titulo: "Académico & SIEE", detalle: "Grados, áreas, ponderaciones y escala valorativa MEN." },
-                { titulo: "Convivencia & PIAR", detalle: "Observador (Ley 1620) y ajustes razonables (Dec. 1421)." },
-                { titulo: "Gestión Documental", detalle: "Planeaciones, circulares, acuses y bóveda institucional." },
-                { titulo: "Extensión Logística", detalle: "Integración modular con rutas escolares y avisos." }
+                { titulo: "Colegios y perfiles", detalle: "Roles, sesiones y alcance por sede." },
+                { titulo: "Académico y SIEE", detalle: "Grados, áreas, ponderaciones y escala MEN." },
+                { titulo: "Convivencia y PIAR", detalle: "Observador (Ley 1620) y ajustes razonables (Dec. 1421)." },
+                { titulo: "Documental", detalle: "Planeaciones, circulares, acuses y bóveda." },
+                { titulo: "Rutas escolares", detalle: "Integración con seguimiento en vivo y avisos." }
             ],
             notaPrivacidad:
-                "Repositorio privado: se presenta únicamente la arquitectura conceptual y los despliegues públicos, sin exponer tablas internas, credenciales ni datos de la institución."
+                "Repositorio privado: solo se muestra el concepto general de la base de datos y los enlaces públicos, sin tablas internas ni información de la institución."
         }
     },
 
     ruvikairu: {
         id: "ruvikairu",
         titulo: "Ruvi-Kairu",
-        subtitulo: "Plataforma de monitoreo de rutas escolares en tiempo real (Ecosistema EducoKrea)",
-        badge: "En vivo · Full Stack & Móvil",
+        subtitulo: "Seguimiento en vivo de rutas escolares con mapa tipo app de movilidad y GPS real",
+        badge: "En vivo · Web & Móvil",
         fecha: "Dic. 2026",
         resumen:
-            "Sistema de seguimiento y seguridad para rutas escolares integrado al ecosistema EducoKrea. Construido en tres capas (app móvil en Flutter, panel web en React para colegios/familias y núcleo compartido) sobre una base de datos PostgreSQL en Supabase con estricto control de acceso por fila.",
-        metricas: [
-            { valor: "18 tablas", etiqueta: "Esquema PostgreSQL 16" },
-            { valor: "60 reglas", etiqueta: "Políticas de seguridad RLS" },
-            { valor: "3 capas", etiqueta: "Móvil · Web · Core compartido" }
-        ],
+            "Aplicación de monitoreo de rutas escolares pensada primero para celular, con dos perfiles integrados: Ruvi para familias (mapa a pantalla completa con trazado real por calles, tiempo estimado de llegada, progreso parada por parada y placa del vehículo) y Kairu para monitoras/conductores (GPS real del dispositivo, escáner de carnet QR con cámara, check-in en un toque y reporte de novedades), además del panel del colegio sobre PostgreSQL con 18 tablas y 60 reglas RLS.",
         tecnologias: [
-            { nombre: "Flutter", clase: "tech-flutter", icono: "fa-solid fa-mobile-screen" },
             { nombre: "React + Vite", clase: "tech-react", icono: "fa-brands fa-react" },
             { nombre: "TypeScript", clase: "tech-typescript", icono: "fa-solid fa-code" },
+            { nombre: "Flutter", clase: "tech-flutter", icono: "fa-solid fa-mobile-screen" },
             { nombre: "Supabase RLS", clase: "tech-supabase", icono: "fa-solid fa-database" }
         ],
         caracteristicas: [
-            "App móvil en Flutter (Android/iOS) y panel web en React + Vite conectado directo a Supabase.",
-            "Base de datos PostgreSQL con 18 tablas y 60 políticas de seguridad por fila (RLS) probadas para aislar familias, monitoras y colegios.",
-            "Seguimiento en tiempo real (Realtime), notificaciones push con Firebase Cloud Messaging y cálculo de llegada con Google Routes API.",
-            "Compilación automatizada de APK y despliegue web mediante GitHub Actions."
+            "Vista Familia estilo app de movilidad: mapa a pantalla completa en modo claro/nocturno, trazado real por calles (OSRM), panel inferior deslizable, ETA en vivo y ficha del conductor.",
+            "Modo Conductor / Monitora (Kairu): transmisión de GPS real del celular (Geolocation), escáner QR con cámara trasera, registro de subida/bajada en un toque y reporte de novedades.",
+            "Panel Colegio pensado para celular y escritorio con barra de navegación móvil, tablas adaptadas a tarjetas, carnets QR y seguimiento de rutas activas.",
+            "Base de datos PostgreSQL en Supabase con 18 tablas y 60 políticas RLS, más app Flutter y despliegue continuo en Vercel."
         ],
         enlaces: [
             { label: "Abrir app en vivo", url: "https://ruvikairu.vercel.app", icono: "fa-solid fa-eye", tipo: "principal" },
@@ -149,30 +139,30 @@ window.PROYECTOS_CATALOGO = {
         imagenes: [
             {
                 src: "img/proyectos/RuviKairu/captura_vivo.png",
-                descripcion: "Interfaz real en vivo de Ruvi-Kairu con acceso demo para familia, colegio y monitora."
+                descripcion: "Vista Familia de Ruvi-Kairu: mapa a pantalla completa, trazado por calles, tiempo estimado, paradas y datos del vehículo."
             },
             {
-                src: "img/proyectos/RuviKairu/portada.png",
-                descripcion: "Resumen arquitectónico de Ruvi-Kairu: Flutter, React + Vite y Supabase con 18 tablas y 60 políticas RLS."
+                src: "img/proyectos/RuviKairu/kairu_conductor.png",
+                descripcion: "Modo Conductor/Monitora (Kairu): mapa nocturno con GPS real activo, check-in de estudiantes, escáner QR y reporte de novedades."
             }
         ],
         arquitecturaTitulo: "Estructura de capas",
         arquitecturaCodigo:
-`apps/movil/          → App móvil Flutter (Android / iOS)
-apps/web/            → Panel web React + Vite (colegios y familias)
-packages/ruvi_core/  → Lógica compartida, perfiles y acceso a Supabase
+`apps/web/            → Web React + TypeScript (Familia, Kairu GPS real y Colegio)
+apps/movil/          → App móvil Flutter (Android / iOS)
+packages/ruvi_core/  → Perfiles, utilidades y acceso compartido a Supabase
 supabase/migrations/ → 18 tablas + 60 políticas RLS (PostgreSQL 16)
-.github/workflows/   → CI/CD automatizado para APK y web`
+.github/workflows/   → Compilación automática de APK y despliegue web`
     },
 
     evalix: {
         id: "evalix",
         titulo: "Evalix",
-        subtitulo: "Sistema web de ingreso y gestión de notas académicas",
+        subtitulo: "Aplicación web para registro y gestión de notas académicas",
         badge: "En vivo · React 19 + Supabase",
         fecha: "May. 2026",
         resumen:
-            "Aplicación web enfocada en facilitar el registro y cálculo de notas escolares para docentes. Permite gestionar estudiantes, actividades evaluativas, promedios automáticos e importación de datos bajo una arquitectura frontend limpia separada en componentes, custom hooks y servicios.",
+            "Aplicación web para llevar el control de estudiantes, actividades y calificaciones de forma rápida. Calcula promedios automáticamente, permite importar listas en CSV y está organizada por componentes, custom hooks y servicios.",
         tecnologias: [
             { nombre: "React 19", clase: "tech-react", icono: "fa-brands fa-react" },
             { nombre: "Vite", clase: "tech-css", icono: "fa-solid fa-bolt" },
@@ -182,8 +172,8 @@ supabase/migrations/ → 18 tablas + 60 políticas RLS (PostgreSQL 16)
         caracteristicas: [
             "Gestión de estudiantes, actividades académicas, fechas y registro ágil de calificaciones.",
             "Cálculo automático de promedios, estados y soporte para importación CSV.",
-            "Arquitectura modular con componentes reutilizables, hooks y capa de services.",
-            "Persistencia local combinada con integración en la nube usando Supabase y despliegue en Vercel."
+            "Estructura modular con componentes reutilizables, hooks y servicios.",
+            "Integración con Supabase y despliegue público en Vercel."
         ],
         enlaces: [
             { label: "Abrir app en vivo", url: "https://evalix-iota.vercel.app/", icono: "fa-solid fa-eye", tipo: "principal" },
@@ -192,11 +182,7 @@ supabase/migrations/ → 18 tablas + 60 políticas RLS (PostgreSQL 16)
         imagenes: [
             {
                 src: "img/proyectos/Evalix/captura_vivo.png",
-                descripcion: "Interfaz real en vivo de Evalix: tabla de notas, actividades, estudiantes e importación CSV."
-            },
-            {
-                src: "img/proyectos/Evalix/portada.png",
-                descripcion: "Resumen técnico de Evalix construido con React 19, Vite y Supabase."
+                descripcion: "Interfaz en vivo de Evalix: tabla de notas, actividades, estudiantes e importación CSV."
             }
         ]
     },
@@ -204,11 +190,11 @@ supabase/migrations/ → 18 tablas + 60 políticas RLS (PostgreSQL 16)
     football: {
         id: "football",
         titulo: "Football Probabilístico PRO",
-        subtitulo: "Sistema cuantitativo de modelado estadístico Poisson & Dixon-Coles con interfaz en React",
-        badge: "Data Science · Python + React",
+        subtitulo: "Modelo estadístico de fútbol (Poisson y Dixon-Coles) en Python con interfaz en React",
+        badge: "Python + React",
         fecha: "Oct. 2026",
         resumen:
-            "Sistema cuantitativo de análisis probabilístico para fútbol profesional. Combina modelos estadísticos bivariados calibrados con datos históricos reales, backtesting automatizado y una interfaz web moderna en React 19 para simular probabilidades frente a cuotas del mercado.",
+            "Herramienta de análisis estadístico para partidos de fútbol. Combina modelos de Poisson con corrección de Dixon-Coles calibrados con resultados históricos, pruebas automatizadas con Pytest y una interfaz en React para revisar probabilidades y marcadores.",
         tecnologias: [
             { nombre: "Python 3.12", clase: "tech-python", icono: "fa-brands fa-python" },
             { nombre: "React 19", clase: "tech-react", icono: "fa-brands fa-react" },
@@ -216,10 +202,10 @@ supabase/migrations/ → 18 tablas + 60 políticas RLS (PostgreSQL 16)
             { nombre: "Pytest", clase: "tech-tkinter", icono: "fa-solid fa-vial" }
         ],
         caracteristicas: [
-            "Motor estadístico basado en distribución de Poisson con corrección bivariada de Dixon-Coles.",
-            "Cálculo automatizado de fuerzas ofensivas/defensivas, backtesting histórico y proceso nocturno de pronósticos.",
-            "Suite de pruebas unitarias con Pytest para validar el motor estadístico y el procesamiento de datos.",
-            "Frontend moderno en React 19 + Vite con cartelera de ligas y simulador de riesgo en tiempo real."
+            "Motor de cálculo basado en distribución de Poisson con corrección bivariada de Dixon-Coles.",
+            "Cálculo de fuerzas ofensivas/defensivas y backtesting sobre históricos de partidos.",
+            "Pruebas unitarias con Pytest para validar el modelo y el manejo de datos.",
+            "Interfaz web en React 19 + Vite para consultar ligas y simular resultados."
         ],
         enlaces: [
             { label: "Ver código en GitHub", url: "https://github.com/Frixix/football-probabilistico", icono: "fa-brands fa-github", tipo: "principal" }
@@ -227,7 +213,7 @@ supabase/migrations/ → 18 tablas + 60 políticas RLS (PostgreSQL 16)
         imagenes: [
             {
                 src: "img/proyectos/FootballProbabilistico/portada.png",
-                descripcion: "Arquitectura de Football Probabilístico PRO: Python 3.12, Dixon-Coles, Pytest y React 19."
+                descripcion: "Vista del simulador probabilístico con probabilidades 1X2 y marcadores más probables."
             }
         ],
         arquitecturaTitulo: "Arquitectura del sistema",
@@ -235,18 +221,18 @@ supabase/migrations/ → 18 tablas + 60 políticas RLS (PostgreSQL 16)
 `src/data/gestor_estadisticas.py → Extracción, caché y fuerzas ofensivas/defensivas
 src/models/poisson.py           → Motor Poisson + corrección bivariada Dixon-Coles
 tests/                          → Pruebas unitarias con Pytest
-bodega.py + main.py             → Pipeline nocturno y servidor API
-frontend/ (React 19 + Vite)     → Cartelera de ligas y simulador de riesgo`
+bodega.py + main.py             → Pipeline de datos y servidor API
+frontend/ (React 19 + Vite)     → Cartelera de ligas y simulador`
     },
 
     factura: {
         id: "factura",
         titulo: "Facturación Electrónica",
-        subtitulo: "Generador web de facturas descargables en PDF para pequeños negocios en Colombia",
-        badge: "En vivo · Herramienta de Negocio",
+        subtitulo: "Generador web de facturas descargables en PDF para negocios pequeños",
+        badge: "En vivo · JavaScript",
         fecha: "Feb. 2026",
         resumen:
-            "Aplicación web ligera diseñada para emprendedores y comercios locales que necesitan emitir facturas limpias en PDF sin complicaciones ni servidores externos. Incluye gestión de datos del emisor (NIT y régimen fiscal), clientes reutilizables, cálculo automático del IVA (19%) y medios de pago colombianos.",
+            "Aplicación web pensada para negocios y emprendedores que necesitan generar facturas limpias en PDF directo desde el navegador. Guarda datos del emisor (NIT y régimen), clientes frecuentes, calcula IVA del 19% en pesos colombianos y soporta modo oscuro.",
         tecnologias: [
             { nombre: "HTML5", clase: "tech-html", icono: "fa-brands fa-html5" },
             { nombre: "CSS3", clase: "tech-css", icono: "fa-brands fa-css3-alt" },
@@ -254,10 +240,10 @@ frontend/ (React 19 + Vite)     → Cartelera de ligas y simulador de riesgo`
             { nombre: "jsPDF", clase: "tech-sqlite", icono: "fa-solid fa-file-pdf" }
         ],
         caracteristicas: [
-            "Generación y descarga instantánea de facturas profesionales en formato PDF con jsPDF.",
-            "Almacenamiento local de información del emisor (NIT, dirección, régimen) y base de clientes reutilizable.",
-            "Cálculo automático de IVA al 19%, formato de moneda en pesos colombianos (COP) y medios de pago (Nequi, Daviplata, transferencia, efectivo).",
-            "Modo oscuro integrado y persistencia en LocalStorage 100% desde el navegador."
+            "Descarga inmediata de facturas en PDF con jsPDF sin depender de servidores.",
+            "Guardado local del emisor (NIT, dirección, régimen) y base de clientes en LocalStorage.",
+            "Cálculo automático de IVA (19%), formato en pesos colombianos (COP) y medios de pago (Nequi, Daviplata, transferencia, efectivo).",
+            "Modo oscuro integrado y diseño responsive."
         ],
         enlaces: [
             { label: "Usar app en vivo", url: "https://frixix.github.io/Factura/", icono: "fa-solid fa-eye", tipo: "principal" },
@@ -266,11 +252,7 @@ frontend/ (React 19 + Vite)     → Cartelera de ligas y simulador de riesgo`
         imagenes: [
             {
                 src: "img/proyectos/Factura/captura_vivo.png",
-                descripcion: "Interfaz real en vivo de Factura Online con datos de emisor, cliente, pago y modo oscuro."
-            },
-            {
-                src: "img/proyectos/Factura/portada.png",
-                descripcion: "Resumen de funcionalidades: PDF instantáneo, IVA 19% y formato COP."
+                descripcion: "Interfaz en vivo de Factura Online con datos de emisor, cliente, pago y modo oscuro."
             }
         ]
     },
@@ -279,7 +261,7 @@ frontend/ (React 19 + Vite)     → Cartelera de ligas y simulador de riesgo`
         id: "solven",
         titulo: "Solven",
         subtitulo: "Aplicación web de finanzas personales con sincronización en la nube",
-        badge: "En vivo · Finanzas Personales",
+        badge: "En vivo · Finanzas",
         fecha: "Jun. 2026",
         resumen:
             "Aplicación web personal para controlar ingresos, gastos, balance histórico, categorías y metas mensuales en pesos colombianos (COP), con sincronización en la nube usando Supabase.",
@@ -313,10 +295,10 @@ frontend/ (React 19 + Vite)     → Cartelera de ligas y simulador de riesgo`
         id: "almavida",
         titulo: "IPS Alma Vida",
         subtitulo: "Módulo web de gestión de pacientes en PHP nativo bajo patrón MVC y MySQL",
-        badge: "Full Stack · PHP MVC + MySQL",
+        badge: "PHP MVC + MySQL",
         fecha: "Sep. 2026",
         resumen:
-            "Sistema web para el registro, consulta, edición y eliminación de pacientes desarrollado para la gestión de citas de exámenes laborales en la IPS Alma Vida, implementado sin frameworks para dominar a fondo el patrón MVC y la seguridad SQL.",
+            "Sistema web para el registro, consulta, edición y eliminación de pacientes desarrollado para la gestión de citas de exámenes laborales en la IPS Alma Vida, implementado en PHP puro sin frameworks para dominar el patrón MVC y las consultas seguras con PDO.",
         tecnologias: [
             { nombre: "PHP (MVC)", clase: "tech-php", icono: "fa-brands fa-php" },
             { nombre: "MySQL (PDO)", clase: "tech-sqlite", icono: "fa-solid fa-database" },
@@ -335,7 +317,7 @@ frontend/ (React 19 + Vite)     → Cartelera de ligas y simulador de riesgo`
         imagenes: [
             {
                 src: "img/proyectos/AlmaVida/portada.png",
-                descripcion: "IPS Alma Vida — Sistema de gestión de pacientes en PHP nativo MVC, MySQL (PDO) y AJAX."
+                descripcion: "Vista del módulo de registro y seguimiento de pacientes de IPS Alma Vida."
             }
         ],
         arquitecturaTitulo: "Estructura MVC",
@@ -351,11 +333,11 @@ index.php               → Front Controller (enrutador único)`
     taskquest: {
         id: "taskquest",
         titulo: "TaskQuest",
-        subtitulo: "Gestor de tareas gamificado tipo videojuego RPG en React 19",
-        badge: "React 19 · Productividad RPG",
+        subtitulo: "Gestor de tareas estilo RPG con niveles y experiencia en React 19",
+        badge: "React 19",
         fecha: "Abr. 2026",
         resumen:
-            "Aplicación web que transforma tus tareas diarias en misiones estilo RPG. Cada tarea tiene dificultad y otorga puntos de experiencia (XP) para subir de nivel y desbloquear logros automáticos, con efectos de sonido y estética gamer minimalista.",
+            "Aplicación web que convierte las tareas diarias en misiones. Cada tarea tiene dificultad, suma puntos de experiencia (XP) para subir de nivel y desbloquea logros guardando el progreso en LocalStorage.",
         tecnologias: [
             { nombre: "React 19", clase: "tech-react", icono: "fa-brands fa-react" },
             { nombre: "Vite", clase: "tech-css", icono: "fa-solid fa-bolt" },
@@ -363,10 +345,10 @@ index.php               → Front Controller (enrutador único)`
             { nombre: "LocalStorage", clase: "tech-sqlite", icono: "fa-solid fa-hard-drive" }
         ],
         caracteristicas: [
-            "Creación, edición y eliminación de misiones con dificultad, fechas límite y recompensas extra.",
-            "Sistema de experiencia (XP), subida de nivel progresiva con sonido de level up y logros desbloqueables.",
-            "Sistema de penalizaciones al editar o cancelar misiones para incentivar constancia.",
-            "Interfaz RPG minimalista construida con CSS Variables y persistencia en LocalStorage."
+            "Creación, edición y eliminación de tareas con dificultad y recompensas de experiencia.",
+            "Sistema de niveles progresivos, sonido al subir de nivel y logros desbloqueables.",
+            "Penalizaciones al cancelar tareas para fomentar disciplina diaria.",
+            "Estilos construidos con variables CSS y persistencia directa en LocalStorage."
         ],
         enlaces: [
             { label: "Ver código en GitHub", url: "https://github.com/Frixix/TaskQuest", icono: "fa-brands fa-github", tipo: "principal" }
@@ -374,7 +356,7 @@ index.php               → Front Controller (enrutador único)`
         imagenes: [
             {
                 src: "img/proyectos/TaskQuest/portada.png",
-                descripcion: "TaskQuest — Convierte tareas diarias en misiones RPG con XP, niveles y logros."
+                descripcion: "Vista de misiones, barra de experiencia y progreso por nivel en TaskQuest."
             }
         ]
     },
@@ -382,28 +364,28 @@ index.php               → Front Controller (enrutador único)`
     masterwash: {
         id: "masterwash",
         titulo: "Master-Wash",
-        subtitulo: "Landing page interactiva con doble tema (Autos / Motos) para centro de lavado",
-        badge: "Frontend · Diseño Interactivo",
+        subtitulo: "Sitio web con doble tema (Autos / Motos) para centro de lavado",
+        badge: "Frontend · HTML/CSS/JS",
         fecha: "Abr. 2026",
         resumen:
-            "Sitio web con enfoque visual agresivo e inmersivo diseñado para un centro de lavado especializado en motos y vehículos. Destaca por su cambio dinámico entre modo oscuro (autos) y modo claro (motos), galería horizontal y flujo de reservas.",
+            "Sitio web para un centro de lavado especializado en autos y motos. Permite cambiar dinámicamente entre tema oscuro (autos) y claro (motos), incluye galería horizontal, contadores y formulario de reservas sin usar frameworks.",
         tecnologias: [
             { nombre: "HTML5", clase: "tech-html", icono: "fa-brands fa-html5" },
             { nombre: "CSS3", clase: "tech-css", icono: "fa-brands fa-css3-alt" },
             { nombre: "JavaScript Puro", clase: "tech-javascript", icono: "fa-brands fa-js" }
         ],
         caracteristicas: [
-            "Toggle interactivo que alterna identidad visual entre modo oscuro (autos) y modo claro (motos).",
-            "Custom cursor con efecto de seguimiento, galería horizontal con scroll suave y contador animado de estadísticas.",
-            "Formulario de reserva funcional y diseño completamente sin frameworks."
+            "Cambio de tema visual entre modo oscuro (autos) y modo claro (motos).",
+            "Cursor personalizado, galería horizontal con desplazamiento suave y estadísticas animadas.",
+            "Formulario de reservas construido con HTML, CSS y JavaScript puro."
         ],
         enlaces: [
             { label: "Ver código en GitHub", url: "https://github.com/Frixix/Master-Wash", icono: "fa-brands fa-github", tipo: "principal" }
         ],
         imagenes: [
             {
-                src: "img/proyectos/MasterWash/portada.png",
-                descripcion: "Master-Wash — Sitio interactivo para centro de lavado con doble tema y reservas."
+                src: "img/proyectos/MasterWash/captura_vivo.png",
+                descripcion: "Captura real de la portada de Master-Wash en modo oscuro para autos."
             }
         ]
     },
