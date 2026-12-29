@@ -148,6 +148,15 @@
         </section>
     ` : "";
 
+    const ui = window.AVANCES_UI;
+    const avances = window.PROYECTOS_AVANCE?.[proyecto.id]?.avances || [];
+    const avancesHTML = ui && avances.length ? `
+        <section class="detalle-bloque avances avances--detalle">
+            <h2><i class="fa-solid fa-code-commit"></i> Últimos avances ${ui.estado(proyecto.id)}</h2>
+            <ol>${avances.map(a => `<li><time datetime="${esc(a.fecha)}">${esc(ui.dia(a.fecha))}</time> <span>${esc(a.texto)}</span></li>`).join("")}</ol>
+        </section>
+    ` : "";
+
     root.innerHTML = `
         <div class="detalle-topbar">
             <a href="./index.html#portfolio" class="detalle-back">
@@ -171,6 +180,7 @@
         </header>
 
         ${galeriaHTML}
+        ${avancesHTML}
 
         <div class="detalle-grid-info">
             <section class="detalle-bloque">

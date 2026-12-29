@@ -9,6 +9,7 @@ function mostrarOcultarMenu() {
 
     menuVisible = !menuVisible;
     nav.classList.toggle("responsive", menuVisible);
+    document.querySelector(".nav-responsive")?.setAttribute("aria-expanded", String(menuVisible));
 }
 
 function seleccionar() {
@@ -17,7 +18,10 @@ function seleccionar() {
 
     nav.classList.remove("responsive");
     menuVisible = false;
+    document.querySelector(".nav-responsive")?.setAttribute("aria-expanded", "false");
 }
+
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") seleccionar(); });
 
 // =============================
 // PESTAÑAS CONTEXTUALES EDUCOKREA
@@ -43,86 +47,6 @@ document.querySelectorAll('.educokrea-extra').forEach(bloque => {
 });
 
 // =============================
-// MENU RESPONSIVE (EVENTOS)
-// =============================
-
-const navResponsive = document.getElementById('nav-responsive');
-const nav = document.getElementById('nav');
-
-if (navResponsive && nav) {
-    navResponsive.addEventListener('click', () => {
-        menuVisible = !menuVisible;
-        nav.classList.toggle('responsive', menuVisible);
-    });
-}
-
-// Cerrar menú al hacer click
-const navLinks = document.querySelectorAll('nav ul li a');
-
-navLinks.forEach(link => {
-    link.addEventListener('click', () => {
-        if (nav && nav.classList.contains('responsive')) {
-            nav.classList.remove('responsive');
-            menuVisible = false;
-        }
-    });
-});
-
-// =============================
-// FILTROS DE PROYECTOS
-// =============================
-
-const filtroBtns = document.querySelectorAll('.filtro-btn');
-const proyectosCards = document.querySelectorAll('.card-proyecto');
-const noProyectos = document.getElementById('no-proyectos');
-const gridProyectos = document.getElementById('grid-proyectos');
-const contadorProyectos = document.getElementById('contador-proyectos');
-
-function filtrarProyectos(categoria) {
-    let visibles = 0;
-
-    proyectosCards.forEach(card => {
-        const categorias = (card.getAttribute('data-categoria') || '').split(/\s+/);
-
-        if (categoria === 'todos' || categorias.includes(categoria)) {
-            card.style.display = 'flex';
-            card.style.transitionDelay = '0ms';
-            card.classList.add('is-visible');
-            visibles++;
-        } else {
-            card.style.display = 'none';
-        }
-    });
-
-    if (contadorProyectos) {
-        const total = proyectosCards.length;
-        contadorProyectos.textContent = categoria === 'todos'
-            ? `Mostrando ${visibles} proyectos (+ EducoKrea destacado)`
-            : `Mostrando ${visibles} de ${total} proyectos`;
-    }
-
-    if (noProyectos) {
-        if (visibles === 0) {
-            noProyectos.style.display = 'block';
-            if (gridProyectos) gridProyectos.style.minHeight = '300px';
-        } else {
-            noProyectos.style.display = 'none';
-            if (gridProyectos) gridProyectos.style.minHeight = 'auto';
-        }
-    }
-}
-
-filtroBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-        filtroBtns.forEach(b => b.classList.remove('activo'));
-        btn.classList.add('activo');
-
-        const filtro = btn.getAttribute('data-filter');
-        filtrarProyectos(filtro);
-    });
-});
-
-// =============================
 // SCROLL HEADER & SECCIÓN ACTIVA
 // =============================
 
@@ -131,6 +55,8 @@ const seccionesConId = Array.from(document.querySelectorAll('section[id]'));
 const navSectionLinks = Array.from(document.querySelectorAll('nav ul li a[href^="#"]'));
 
 function actualizarScrollUI() {
+    const recorrido = document.documentElement.scrollHeight - window.innerHeight;
+    headerEl?.style.setProperty('--avance', recorrido > 0 ? (window.scrollY / recorrido).toFixed(4) : 0);
     if (headerEl) {
         headerEl.classList.toggle('is-scrolled', window.scrollY > 40);
     }
@@ -167,6 +93,7 @@ const revealSelectores = [
     '.curriculum .curriculum-highlight',
     '.curriculum .item',
     '.portfolio h2',
+    '.avances',
     '.proyecto-destacado',
     '.contacto h2',
     '.contacto .col'
@@ -225,3 +152,20 @@ if ('IntersectionObserver' in window && !prefiereMenosMovimiento) {
 } else {
     todosAnimables.forEach(el => el.classList.add('is-visible'));
 }
+
+// =============================
+// COPIAR CORREO
+// =============================
+
+document.querySelectorAll('[data-copiar]').forEach(boton => {
+    boton.addEventListener('click', async () => {
+        const antes = boton.textContent;
+        try {
+            await navigator.clipboard.writeText(boton.dataset.copiar);
+            boton.textContent = 'Copiado';
+        } catch {
+            boton.textContent = 'No se pudo copiar';
+        }
+        setTimeout(() => { boton.textContent = antes; }, 1800);
+    });
+});

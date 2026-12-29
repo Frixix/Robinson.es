@@ -1,0 +1,134 @@
+/* =============================
+   PORTADA, AVANCES Y CATÁLOGO
+   Se carga después de estilo.css
+   ============================= */
+
+/* Botones */
+.boton {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px;
+    border: 1px solid rgba(173, 216, 230, 0.45); border-radius: 8px; background: transparent;
+    color: #fff; font: 600 16px/1.2 inherit; font-family: inherit; text-decoration: none; cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.boton:hover { background: rgba(173, 216, 230, 0.14); border-color: var(--color-accent-soft); }
+.boton--lleno { background: var(--color-primary); border-color: var(--color-primary); color: #03131d; }
+.boton--lleno:hover { background: #3fd0b3; border-color: #3fd0b3; }
+.boton[hidden] { display: none; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--color-accent-soft); outline-offset: 3px; }
+
+/* Encabezado: línea que muestra cuánto has recorrido */
+.contenedor-header::after {
+    content: ''; position: absolute; left: 0; bottom: -1px; width: 100%; height: 2px;
+    background: var(--color-primary); transform: scaleX(var(--avance, 0)); transform-origin: left;
+}
+button.nav-responsive { border: 0; min-width: 44px; min-height: 44px; font-size: 18px; }
+
+/* Portada */
+.inicio { position: relative; height: auto; min-height: 100svh; padding: 110px 24px 40px; background: #1b2227; overflow: hidden; isolation: isolate; }
+.inicio::before {
+    content: ''; position: absolute; inset: -6%; z-index: -1;
+    background: linear-gradient(rgba(21, 28, 33, 0.8), rgba(21, 28, 33, 0.92)), url(../img/Mun.jpg) center / cover;
+    animation: deriva 40s ease-in-out infinite alternate;
+}
+@keyframes deriva { to { transform: scale(1.06) translate(-1.6%, 1.4%); } }
+.portada { width: 100%; max-width: 1100px; margin: auto; display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 40px 72px; align-items: center; }
+.portada h1 { font-size: clamp(2.7rem, 6.2vw, 4.7rem); line-height: 1.02; letter-spacing: -0.025em; color: #fff; text-wrap: balance; }
+.portada__rol { margin-top: 18px; font-size: clamp(1.1rem, 2vw, 1.35rem); color: var(--color-accent-soft); }
+.portada__frase { margin-top: 14px; max-width: 54ch; font-size: 1.06rem; line-height: 1.65; color: #dbe6ec; }
+.portada__acciones { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 30px; }
+.portada .redes { display: flex; gap: 6px; }
+.portada .redes a { display: grid; text-decoration: none; place-items: center; width: 48px; height: 48px; font-size: 22px; color: #fff; border-radius: 50%; transition: background-color 0.2s ease; }
+.portada .redes a:hover { background: rgba(173, 216, 230, 0.18); }
+.portada__foto { position: relative; }
+.portada__foto img { display: block; width: 100%; height: auto; border-radius: 50%; border: 6px solid #0f3454; }
+.ahora {
+    grid-column: 1 / -1; display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 4px 18px; align-items: baseline;
+    padding: 18px 0 0; border-top: 1px solid rgba(173, 216, 230, 0.25); color: #dbe6ec; text-decoration: none; line-height: 1.5;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.ahora strong { color: #fff; }
+.ahora__fecha { color: var(--color-primary); font-variant-numeric: tabular-nums; }
+.ahora:hover span:last-child { text-decoration: underline; text-underline-offset: 4px; }
+.ahora.cambiando { opacity: 0; transform: translateY(6px); }
+
+/* Estado de cada proyecto */
+.estado { display: inline-block; padding: 5px 11px; border-radius: 6px; font-size: 13px; font-weight: 600; line-height: 1.2; background: #0b243b; color: #dbe6ec; }
+.estado-produccion, .estado-vivo { background: var(--color-primary); color: #03131d; }
+.estado-desarrollo { background: #f2c14e; color: #241a00; }
+
+/* Últimos avances */
+.portfolio .avances { max-width: 1200px; margin: 0 auto 48px; }
+.avances h3 { margin-bottom: 8px; font-size: 1.35rem; color: #fff; }
+.avances ol { list-style: none; }
+#lista-avances a {
+    display: grid; grid-template-columns: 120px 210px minmax(0, 1fr) 20px; gap: 4px 20px; align-items: baseline; padding: 15px 0;
+    border-top: 1px solid rgba(173, 216, 230, 0.2); color: #dbe6ec; text-decoration: none; line-height: 1.5;
+}
+#lista-avances li:last-child a { border-bottom: 1px solid rgba(173, 216, 230, 0.2); }
+.avances time { color: #7fe3cd; font-variant-numeric: tabular-nums; }
+#lista-avances strong { color: #fff; }
+#lista-avances i { color: var(--color-accent-soft); transition: transform 0.25s ease; }
+#lista-avances a:hover strong { color: #7fe3cd; }
+#lista-avances a:hover i { transform: translateX(5px); }
+.avances--detalle li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 4px 20px; padding: 10px 0; line-height: 1.55; border-top: 1px solid rgba(173, 216, 230, 0.16); }
+.avances--detalle .estado { margin-left: 10px; }
+
+/* Catálogo */
+.card-proyecto[hidden] { display: none; }
+.card-proyecto .card-img { display: block; position: relative; overflow: hidden; }
+.card-proyecto .card-img img { display: block; width: 100%; height: 215px; object-fit: cover; object-position: top; transform: none; transition: object-position 1.6s ease; }
+.card-proyecto:hover .card-img img, .card-proyecto:focus-within .card-img img { object-position: bottom; transform: none; }
+.card-img .estado { position: absolute; left: 14px; bottom: 14px; }
+.card-proyecto .card-content { display: flex; flex-direction: column; flex: 1; }
+.card-proyecto .card-content > p { font-size: 15px; line-height: 1.55; }
+.card-proyecto .ultimo { margin: 0 0 18px; padding-top: 13px; border-top: 1px solid rgba(173, 216, 230, 0.16); color: #dbe6ec; }
+.card-proyecto .tecnologias { margin-bottom: 14px; }
+.ultimo time { color: #7fe3cd; font-weight: 600; }
+.card-proyecto .acciones { margin-top: auto; }
+.card-proyecto .acciones a { min-height: 44px; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+.ver-mas { display: flex; margin: 34px auto 0; }
+.filtros button { min-height: 44px; }
+::view-transition-group(*) { animation-duration: 0.38s; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+
+/* Contacto */
+.contacto li a, .sobremi li a { color: inherit; text-underline-offset: 4px; }
+.copiar { min-height: 32px; margin-left: 8px; padding: 0 12px; border: 1px solid rgba(173, 216, 230, 0.4); border-radius: 6px; background: transparent; color: var(--color-accent-soft); font: inherit; font-size: 14px; cursor: pointer; }
+.copiar:hover { background: rgba(173, 216, 230, 0.14); }
+
+@media (max-width: 860px) {
+    .inicio { padding: 104px 20px 32px; }
+    .portada { grid-template-columns: 1fr; gap: 26px; }
+    .portada__foto { order: -1; width: 168px; }
+    .portada__acciones .boton { flex: 1 1 150px; }
+    .ahora { grid-template-columns: auto minmax(0, 1fr); min-height: 98px; align-content: start; }
+    .ahora span:last-child { grid-column: 1 / -1; }
+    #lista-avances a { grid-template-columns: minmax(0, 1fr) auto; }
+    #lista-avances time { grid-column: 2; grid-row: 1; }
+    #lista-avances strong { grid-column: 1; grid-row: 1; }
+    #lista-avances span { grid-column: 1 / -1; }
+    #lista-avances i { display: none; }
+    .avances--detalle li { grid-template-columns: 1fr; }
+}
+@media (max-width: 576px) {
+    /* Los filtros se deslizan en una sola fila */
+    .portfolio .filtros { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin-inline: -16px; padding: 4px 16px; scrollbar-width: none; }
+    .filtros button { flex: none; }
+    .card-proyecto .card-img img { height: 180px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .inicio::before { animation: none; }
+    .card-proyecto .card-img img, .ahora { transition: none; }
+}
+
+/* El correo del pie ya no ensancha la página */
+.pie-pagina .grupo-1 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+.pie-pagina .box { min-width: 0; }
+.pie-pagina .box a { overflow-wrap: anywhere; }
+
+@media (max-width: 768px) {
+    body { padding-top: 0; }
+    .detalle-page { padding-top: 100px; }
+    /* El encabezado ya se descuenta una vez en html */
+    section[id] { scroll-margin-top: 0; }
+    #nav.responsive ul li a { display: flex; align-items: center; min-height: 44px; }
+}

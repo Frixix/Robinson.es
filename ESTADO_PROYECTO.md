@@ -6,7 +6,21 @@ Documento de seguimiento del portafolio `Robinson.es`.
 
 Construir y mejorar un portafolio web personal que sirva para presentar el perfil profesional de Robinson Rodriguez de forma clara, visualmente atractiva y confiable para reclutadores, clientes o colaboradores.
 
+## Cómo actualizar el avance de un proyecto
+
+1. Abrir `doc_js/proyectos-data.js` y buscar `PROYECTOS_AVANCE`.
+2. Agregar una línea al comienzo de `avances` del proyecto: `{ fecha: "AAAA-MM-DD", texto: "Qué se hizo." }`.
+3. Subir el cambio. La portada, "Últimos avances", la tarjeta y la página del proyecto se actualizan solas.
+
 ## Lo que ya se ha hecho
+
+### Diciembre de 2026
+
+- Portada nueva con el avance más reciente, y sección "Últimos avances"
+- Catálogo generado desde `proyectos-data.js`, con estado y última mejora de cada proyecto
+- Filtros animados, menú móvil accesible e imágenes más livianas
+- Estilos nuevos en `styles/dinamico.css`; `html/proyectos.html` lleva a la página principal
+- Ficha de la ruleta reescrita y proyecto SIRCD agregado
 
 ### Base del sitio
 
