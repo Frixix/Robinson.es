@@ -1,6 +1,6 @@
 // =============================
 // ENTRADA DE LOS BLOQUES
-// Los bloques arrancan planos y se levantan una sola vez al entrar.
+// El muro arranca hundido y se arma bloque por bloque, una sola vez al entrar.
 // Si el video no se puede reproducir, queda la imagen final de siempre.
 // =============================
 
