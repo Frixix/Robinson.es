@@ -1,0 +1,244 @@
+/* =============================
+   PORTADA, PROYECTOS Y AVANCES
+   Se carga después de estilo.css
+   ============================= */
+
+/* Botones */
+.boton {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px;
+    border: 1px solid rgba(173, 216, 230, 0.45); border-radius: 8px; background: transparent;
+    color: #fff; font: 600 16px/1.2 inherit; font-family: inherit; text-decoration: none; cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.boton:hover { background: rgba(173, 216, 230, 0.14); border-color: var(--color-accent-soft); }
+.boton--lleno { background: var(--color-primary); border-color: var(--color-primary); color: #03131d; }
+.boton--lleno:hover { background: #3fd0b3; border-color: #3fd0b3; }
+.boton[hidden] { display: none; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--color-accent-soft); outline-offset: 3px; }
+
+/* Encabezado: línea que muestra cuánto has recorrido */
+.contenedor-header::after {
+    content: ''; position: absolute; left: 0; bottom: -1px; width: 100%; height: 2px;
+    background: var(--color-primary); transform: scaleX(var(--avance, 0)); transform-origin: left;
+}
+button.nav-responsive { background: #17496f; border: 0; min-width: 44px; min-height: 44px; font-size: 18px; }
+
+/* Portada */
+.inicio { position: relative; height: auto; min-height: 100svh; padding: 110px 24px 40px; background: #081d30 url(../img/textura/portada.webp) center / cover; }
+.portada { width: 100%; max-width: 1100px; margin: auto; display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 40px 72px; align-items: center; }
+.portada h1 { font-size: clamp(2.7rem, 6.2vw, 4.7rem); line-height: 1.02; letter-spacing: -0.025em; color: #fff; text-wrap: balance; }
+.portada__rol { margin-top: 18px; font-size: clamp(1.1rem, 2vw, 1.35rem); color: var(--color-accent-soft); }
+.portada__frase { margin-top: 14px; max-width: 54ch; font-size: 1.06rem; line-height: 1.65; color: #dbe6ec; }
+.portada__acciones { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 30px; }
+.portada .redes { display: flex; gap: 6px; }
+.portada .redes a { display: grid; text-decoration: none; place-items: center; width: 48px; height: 48px; font-size: 22px; color: #fff; border-radius: 50%; transition: background-color 0.2s ease; }
+.portada .redes a:hover { background: rgba(173, 216, 230, 0.18); }
+.portada__foto { position: relative; }
+.portada__foto img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.ahora {
+    grid-column: 1 / -1; display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 4px 18px; align-items: baseline;
+    padding: 18px 0 0; border-top: 1px solid rgba(173, 216, 230, 0.25); color: #dbe6ec; text-decoration: none; line-height: 1.5;
+}
+.ahora strong { color: #fff; }
+.ahora__fecha { color: var(--color-primary); font-variant-numeric: tabular-nums; }
+.ahora:hover span:last-child { text-decoration: underline; text-underline-offset: 4px; }
+.ahora > * { transition: opacity 0.25s ease; }
+.ahora.cambiando > * { opacity: 0; }
+
+/* Estado de cada proyecto */
+.estado { display: inline-block; padding: 5px 11px; border-radius: 6px; font-size: 13px; font-weight: 600; line-height: 1.2; background: #1b4b74; color: #dbe6ec; }
+.estado-produccion, .estado-vivo { background: var(--color-primary); color: #03131d; }
+.estado-desarrollo { background: #f2c14e; color: #241a00; }
+
+/* Últimos avances */
+.portfolio .avances { max-width: 1200px; margin: 0 auto 48px; }
+.avances h3 { margin-bottom: 8px; font-size: 1.35rem; color: #fff; }
+.avances ol { list-style: none; }
+#lista-avances a {
+    display: grid; grid-template-columns: 120px 210px minmax(0, 1fr) 20px; gap: 4px 20px; align-items: baseline; padding: 15px 0;
+    border-top: 1px solid rgba(173, 216, 230, 0.2); color: #dbe6ec; text-decoration: none; line-height: 1.5;
+}
+#lista-avances li:last-child a { border-bottom: 1px solid rgba(173, 216, 230, 0.2); }
+.avances time { color: #7fe3cd; font-variant-numeric: tabular-nums; }
+#lista-avances strong { color: #fff; }
+#lista-avances i { color: var(--color-accent-soft); transition: transform 0.25s ease; }
+#lista-avances a:hover strong { color: #7fe3cd; }
+#lista-avances a:hover i { transform: translateX(5px); }
+.avances--detalle li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 4px 20px; padding: 10px 0; line-height: 1.55; border-top: 1px solid rgba(173, 216, 230, 0.16); }
+.avances--detalle .estado { margin-left: 10px; }
+
+/* Proyectos */
+.portfolio h2 { margin-bottom: 14px; }
+.proyectos-intro { margin-bottom: 40px; text-align: center; font-size: 1.1rem; line-height: 1.5; color: var(--color-accent-soft); }
+.principal, .foco { overflow: hidden; text-align: left; background: var(--bloque); border: 1px solid rgba(173, 216, 230, 0.16); border-radius: 14px; }
+.principal { display: grid; grid-template-columns: 1.25fr 1fr; align-items: stretch; }
+.principal__img { overflow: hidden; background: #f8fafc; }
+.principal__img img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+.principal__info { padding: 36px; }
+.principal h3, .foco h3 { margin: 14px 0 10px; line-height: 1.15; color: #fff; }
+.principal h3 { font-size: 2.2rem; }
+.foco h3 { font-size: 1.45rem; }
+.principal h3 a, .foco h3 a { color: inherit; text-decoration: none; }
+.principal h3 a:hover, .foco h3 a:hover { color: #7fe3cd; }
+.principal p, .foco p { font-size: 1rem; line-height: 1.6; color: #dbe6ec; }
+.cifras { display: flex; flex-wrap: wrap; gap: 14px 28px; margin: 22px 0; list-style: none; }
+.cifras li { line-height: 1.35; color: #dbe6ec; }
+.cifras strong { display: block; font-size: 1.8rem; line-height: 1.1; color: #7fe3cd; }
+.principal .tecno, .foco .tecno { font-size: 0.94rem; color: var(--color-accent-soft); }
+.principal__acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+
+.focos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 24px 0 64px; }
+.foco { display: flex; flex-direction: column; }
+.foco__img { display: block; overflow: hidden; }
+.foco__img img { display: block; width: 100%; height: 270px; object-fit: cover; object-position: top; transition: object-position 1.6s ease; }
+.foco:hover .foco__img img, .foco:focus-within .foco__img img { object-position: bottom; }
+.foco__info { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 24px; }
+.foco ul { margin: 14px 0; padding-left: 20px; line-height: 1.65; color: #dbe6ec; }
+.foco li::marker { color: var(--color-primary); }
+.foco__acciones { display: flex; flex-wrap: wrap; gap: 10px; width: 100%; margin-top: auto; padding-top: 18px; }
+.foco__acciones a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid rgba(173, 216, 230, 0.3); border-radius: 8px; color: #fff; text-decoration: none; transition: background-color 0.2s ease; }
+.foco__acciones a:hover { background: rgba(173, 216, 230, 0.14); }
+.foco__acciones .foco__caso { border-color: var(--color-primary); color: #a6f2df; font-weight: 600; }
+
+/* Otros proyectos */
+.otros { text-align: left; }
+.otros h3 { margin-bottom: 8px; font-size: 1.35rem; color: #fff; }
+.otros ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; margin-bottom: 32px; list-style: none; }
+.otros li a { display: block; height: 100%; padding: 16px 0; border-top: 1px solid rgba(173, 216, 230, 0.2); line-height: 1.5; color: #dbe6ec; text-decoration: none; }
+.otros li strong { display: block; color: #fff; }
+.otros li a:hover strong { color: #7fe3cd; }
+
+/* Contacto */
+.contacto li a, .sobremi li a { color: inherit; text-underline-offset: 4px; }
+.copiar { min-height: 32px; margin-left: 8px; padding: 0 12px; border: 1px solid rgba(173, 216, 230, 0.4); border-radius: 6px; background: transparent; color: var(--color-accent-soft); font: inherit; font-size: 14px; cursor: pointer; }
+.copiar:hover { background: rgba(173, 216, 230, 0.14); }
+
+@media (max-width: 860px) {
+    .inicio { padding: 104px 20px 32px; }
+    .portada { grid-template-columns: 1fr; gap: 26px; }
+    .portada__foto { order: -1; width: 168px; }
+    .portada__acciones .boton { flex: 1 1 150px; }
+    .ahora { grid-template-columns: auto minmax(0, 1fr); min-height: 98px; align-content: start; }
+    .ahora span:last-child { grid-column: 1 / -1; }
+    #lista-avances a { grid-template-columns: minmax(0, 1fr) auto; }
+    #lista-avances time { grid-column: 2; grid-row: 1; }
+    #lista-avances strong { grid-column: 1; grid-row: 1; }
+    #lista-avances span { grid-column: 1 / -1; }
+    #lista-avances i { display: none; }
+    .avances--detalle li { grid-template-columns: 1fr; }
+    .principal, .focos, .otros ul { grid-template-columns: 1fr; }
+    .principal__img img { height: auto; }
+}
+@media (max-width: 576px) {
+    .principal__info { padding: 24px 20px; }
+    .foco__info { padding: 20px; }
+    .foco__img img { height: 200px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .foco__img img, .ahora { transition: none; }
+}
+
+/* El correo del pie ya no ensancha la página */
+.pie-pagina .grupo-1 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+.pie-pagina .box { min-width: 0; }
+.pie-pagina .box a { overflow-wrap: anywhere; }
+
+@media (max-width: 768px) {
+    body { padding-top: 0; }
+    .detalle-page { padding-top: 100px; }
+    /* El encabezado ya se descuenta una vez en html */
+    section[id] { scroll-margin-top: 0; }
+    #nav.responsive ul li a { display: flex; align-items: center; min-height: 44px; }
+}
+
+/* =============================
+   TEXTURA Y VOLUMEN
+   Todo en colores sólidos, sin degradados.
+   El relieve sale del canto de los bloques.
+   ============================= */
+:root {
+    --canto-s: 1px 1px 0 var(--bloque-canto), 2px 2px 0 var(--bloque-canto), 3px 3px 0 var(--bloque-canto), 4px 4px 0 var(--bloque-canto), 5px 5px 0 var(--bloque-canto), 6px 6px 0 var(--bloque-canto), 14px 18px 22px rgba(1, 8, 16, 0.45);
+    --canto: 1px 1px 0 var(--bloque-canto), 2px 2px 0 var(--bloque-canto), 3px 3px 0 var(--bloque-canto), 4px 4px 0 var(--bloque-canto), 5px 5px 0 var(--bloque-canto), 6px 6px 0 var(--bloque-canto), 7px 7px 0 var(--bloque-canto), 8px 8px 0 var(--bloque-canto), 9px 9px 0 var(--bloque-canto), 10px 10px 0 var(--bloque-canto), 11px 11px 0 var(--bloque-canto), 12px 12px 0 var(--bloque-canto), 26px 34px 40px rgba(1, 8, 16, 0.55);
+}
+.contenedor-header { background: #071828; border-bottom: 1px solid #1a4468; box-shadow: none; backdrop-filter: none; }
+.portfolio, .skills, .detalle-page { background: #0f3454 url(../img/textura/tejido.svg); }
+.sobremi, .curriculum { background: #081d30; }
+.contacto { background: #081d30 url(../img/textura/contacto.webp) center / cover; }
+.pie-pagina, footer { background: #051422; }
+
+.principal, .foco, .skill-card, .curriculum .fila .item, .curriculum .curriculum-highlight,
+.detalle-hero, .detalle-bloque, .detalle-galeria-wrap, .pag-card, .pie-pagina .grupo-1 .box {
+    background: var(--bloque); border: 1px solid var(--bloque-borde); border-radius: 4px; box-shadow: var(--canto); backdrop-filter: none;
+}
+.skill-card, .pag-card, .pie-pagina .grupo-1 .box { box-shadow: var(--canto-s); }
+.principal, .foco { overflow: visible; }
+
+/* La foto es un bloque más */
+.portada__foto { border-radius: 4px; box-shadow: 1px 1px 0 #0f3f60, 2px 2px 0 #0f3f60, 3px 3px 0 #0f3f60, 4px 4px 0 #0f3f60, 5px 5px 0 #0f3f60, 6px 6px 0 #0f3f60, 7px 7px 0 #0f3f60, 8px 8px 0 #0f3f60, 9px 9px 0 #0f3f60, 10px 10px 0 #0f3f60, 11px 11px 0 #0f3f60, 12px 12px 0 #0f3f60, 13px 13px 0 #0f3f60, 14px 14px 0 #0f3f60, 34px 42px 46px rgba(1, 6, 12, 0.7); }
+.portada__foto img { border: 5px solid #2476a4; }
+
+/* Capturas puestas sobre un muro de bloques */
+.principal__img, .foco__img { background: #16577c url(../img/textura/petroleo.webp) center / cover; overflow: hidden; }
+.principal__img { padding: 44px 0 0 44px; }
+.foco__img { padding: 34px 34px 0; }
+.principal__img img, .foco__img img { border-radius: 4px 4px 0 0; box-shadow: 0 0 0 1px #0a2740, 10px 10px 0 #06182a, 20px 14px 30px rgba(1, 8, 16, 0.6); }
+.principal__img img { border-radius: 4px 0 0 0; }
+.foco__img img { height: 250px; }
+
+/* Botones: color plano y canto; al presionar, se hunden */
+.boton, .foco__acciones a, .btn-cv, .destacado-btn-principal, .destacado-btn-secundario, .detalle-back, .detalle-share, .copiar {
+    border-radius: 4px; background-image: none; box-shadow: 0 4px 0 var(--bloque-canto);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.2s ease;
+}
+.boton, .foco__acciones a, .destacado-btn-secundario, .detalle-back, .detalle-share, .btn-cv { background-color: #17496f; border: 1px solid #3a78a3; color: #fff; }
+.boton:hover, .foco__acciones a:hover, .destacado-btn-secundario:hover, .detalle-back:hover, .detalle-share:hover { background-color: #1d5c89; border-color: #3a78a3; color: #fff; transform: none; }
+.boton--lleno, .foco__acciones .foco__caso, .destacado-btn-principal { background-color: var(--color-primary); border-color: var(--color-primary); color: #03131d; box-shadow: 0 4px 0 #0c5c4c; }
+.boton--lleno:hover, .foco__acciones .foco__caso:hover, .destacado-btn-principal:hover { background-color: #3fd0b3; border-color: #3fd0b3; color: #03131d; box-shadow: 0 4px 0 #0c5c4c; transform: none; }
+.boton:active, .foco__acciones a:active, .btn-cv:active, .destacado-btn-principal:active, .destacado-btn-secundario:active, .detalle-back:active, .detalle-share:active { transform: translateY(4px); box-shadow: 0 0 0 var(--bloque-canto); }
+
+@media (max-width: 860px) {
+    .inicio { background-image: url(../img/textura/portada_celular.webp); background-position: top right; }
+    .principal__img { padding: 22px 0 0 22px; }
+    .foco__img { padding: 22px 22px 0; }
+    .foco__img img { height: 180px; }
+}
+
+/* El texto siempre va sobre un bloque liso, no sobre la trama */
+.portfolio .avances, .otros { background: var(--bloque); border: 1px solid var(--bloque-borde); border-radius: 4px; box-shadow: var(--canto); padding: 28px 32px; }
+.portfolio .avances { margin-bottom: 40px; }
+#lista-avances li:last-child a { border-bottom: 0; padding-bottom: 0; }
+.ahora { padding: 18px 22px; background: var(--bloque); border: 1px solid var(--bloque-borde); border-radius: 4px; box-shadow: var(--canto-s); }
+.skills .col .skill-card { background: var(--bloque); border: 1px solid var(--bloque-borde); border-radius: 4px; box-shadow: var(--canto-s); }
+.curriculum .fila .item.item-actual { box-shadow: var(--canto); }
+.sobremi .fila .contenedor-intereses .interes { background: #16577c; border: 1px solid #2a78a6; border-radius: 4px; box-shadow: var(--canto-s); }
+
+/* Contacto: un bloque grande sobre el muro */
+.contacto .fila { background: var(--bloque); border: 1px solid var(--bloque-borde); border-radius: 4px; box-shadow: var(--canto); padding: 36px 24px; }
+.contacto .col input, .contacto .col textarea { background: #081d30; border: 1px solid #3a78a3; border-radius: 4px; color: #fff; backdrop-filter: none; }
+.contacto .copiar { display: inline-flex; align-items: center; width: auto; min-height: 36px; margin: 0 0 0 8px; padding: 0 12px; border: 1px solid #3a78a3; background: #17496f; font-size: 14px; }
+.contacto button[type="submit"] { background: var(--color-primary); border-color: var(--color-primary); border-radius: 4px; color: #03131d; box-shadow: 0 4px 0 #0c5c4c; }
+.contacto button[type="submit"] .overlay { display: none; }
+.pie-pagina .box a[href^="mailto"] { font-size: 0.88rem; }
+
+@media (max-width: 860px) {
+    .portfolio .avances, .otros { padding: 22px 18px; }
+    .contacto .fila { padding: 24px 6px; }
+    .contacto .copiar { margin: 10px 0 0; }
+}
+@media (max-width: 576px) {
+    .sobremi .fila .contenedor-intereses { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .sobremi .fila .contenedor-intereses .interes { width: auto; margin: 0; padding: 14px 4px; font-size: 13px; }
+}
+
+/* Entrada de los bloques: fondo plano mientras carga y el video encima */
+.anima .inicio { background-image: url(../img/textura/portada_plana.webp); }
+.inicio .portada { position: relative; z-index: 1; }
+.inicio__bloques { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; pointer-events: none; opacity: 0; }
+.inicio__bloques.lista { opacity: 1; }
+@media (max-width: 860px) {
+    .anima .inicio { background-image: url(../img/textura/portada_celular_plana.webp); }
+    .inicio__bloques { object-position: top right; }
+}
+
+/* La sombra de la foto cae sobre el muro, nunca sobre el texto */
+.portada__texto, .ahora { position: relative; z-index: 1; }

@@ -13,7 +13,14 @@
         integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
 
+    <script>
+        // Sin animación para quien la tiene desactivada o está ahorrando datos
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) {
+            document.documentElement.classList.add('anima');
+        }
+    </script>
     <link rel="stylesheet" href="./styles/estilo.css">
+    <link rel="stylesheet" href="./styles/dinamico.css">
     <link rel="icon" type="image/png" href="./img/logo.2.png">
     <title>Robinson Rodríguez | Portafolio Web</title>
 </head>
@@ -28,32 +35,80 @@
             <nav id="nav">
                 <ul>
                     <li><a href="#inicio" onclick="seleccionar()">Inicio</a></li>
+                    <li><a href="#portfolio" onclick="seleccionar()">Proyectos</a></li>
                     <li><a href="#sobremi" onclick="seleccionar()">Sobre mí</a></li>
                     <li><a href="#skills" onclick="seleccionar()">Skills</a></li>
                     <li><a href="#curriculum" onclick="seleccionar()">Currículum</a></li>
-                    <li><a href="#portfolio" onclick="seleccionar()">Proyectos</a></li>
                     <li><a href="#contacto" onclick="seleccionar()">Contacto</a></li>
                 </ul>
             </nav>
-            <div class="nav-responsive" onclick="mostrarOcultarMenu()" role="button" aria-label="Abrir menú de navegación" tabindex="0">
-                <i class="fa-solid fa-bars"></i>
-            </div>
+            <button type="button" class="nav-responsive" onclick="mostrarOcultarMenu()" aria-label="Menú" aria-controls="nav" aria-expanded="false">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
         </header>
     </div>
 
     <!-- Sección de inicio -->
     <section id="inicio" class="inicio">
-        <div class="contenido-banner">
-            <div class="contenedor-img">
-                <img src="img/perfil.jpg" alt="Robinson Rodríguez">
+        <div class="portada">
+            <div class="portada__texto">
+                <h1>Robinson Rodríguez</h1>
+                <p class="portada__rol">Estudiante de Ingeniería de Sistemas y desarrollador web</p>
+                <p class="portada__frase">Construyo aplicaciones que la gente usa, como la plataforma con la que hoy trabaja un colegio de Bogotá. Busco mis prácticas de nivel Tecnólogo en desarrollo de software.</p>
+                <div class="portada__acciones">
+                    <a class="boton boton--lleno" href="#portfolio">Ver proyectos</a>
+                    <a class="boton" href="./Hoja de vida/HV_ROBINSON_RODRIGUEZ_desarrollo.pdf" download>Descargar CV</a>
+                    <div class="redes">
+                        <a href="https://github.com/Frixix" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                        <a href="https://www.linkedin.com/in/robinson-estiben-rodriguez-albarracin-9b970530a/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="https://wa.me/573104932777" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
             </div>
-            <h1>Robinson Rodríguez</h1>
-            <h2>Estudiante de Ingeniería de Sistemas · Desarrollador Web</h2>
-            <div class="redes">
-                <a href="https://github.com/Frixix" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-                <a href="https://www.linkedin.com/in/robinson-estiben-rodriguez-albarracin-9b970530a/"
-                    target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-                <a href="https://wa.me/573104932777" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+            <div class="portada__foto"><img src="img/perfil.jpg" alt="Robinson Rodríguez" width="640" height="640"></div>
+            <a class="ahora" id="ahora" href="#portfolio"></a>
+        </div>
+    </section>
+
+    <!-- PROYECTOS -->
+    <section id="portfolio" class="portfolio">
+        <div class="contenido-section">
+            <h2>Proyectos</h2>
+            <p class="proyectos-intro">Estos cinco son los que mejor muestran cómo trabajo.</p>
+
+            <article class="principal">
+                <a class="principal__img" href="./proyecto.html?id=educokrea" tabindex="-1" aria-hidden="true">
+                    <img src="./img/proyectos/EducoKrea/inicio.jpg" alt="" width="1350" height="781">
+                </a>
+                <div class="principal__info">
+                    <span class="estado estado-produccion">En producción</span>
+                    <h3><a href="./proyecto.html?id=educokrea">EducoKrea</a></h3>
+                    <p>Los colegios privados llevan actas, observador, notas e inclusión en papeles y archivos sueltos. EducoKrea los reúne en una sola plataforma, y hoy la usa el <strong>Gimnasio Martín Galeano</strong>, en Bogotá.</p>
+                    <ul class="cifras">
+                        <li><strong>15</strong> módulos</li>
+                        <li><strong>171</strong> pruebas automáticas</li>
+                        <li><strong>1.361</strong> cambios desde octubre</li>
+                    </ul>
+                    <p class="tecno">React 19, Supabase con permisos por fila y Cloudflare R2</p>
+                    <div class="principal__acciones">
+                        <a class="boton boton--lleno" href="./proyecto.html?id=educokrea">Ver el caso</a>
+                        <a class="boton" href="https://www.educokrea.com/modulos" target="_blank" rel="noopener noreferrer">Ver los módulos</a>
+                    </div>
+                </div>
+            </article>
+
+            <div class="focos" id="focos"></div>
+            <noscript><p>Para ver los proyectos activa JavaScript, o entra a <a href="https://github.com/Frixix">github.com/Frixix</a>.</p></noscript>
+
+            <div class="avances">
+                <h3>Últimos avances</h3>
+                <ol id="lista-avances"></ol>
+            </div>
+
+            <div class="otros">
+                <h3>Otros proyectos</h3>
+                <ul id="lista-otros"></ul>
+                <a class="boton" href="https://github.com/Frixix" target="_blank" rel="noopener noreferrer">Ver todo en GitHub</a>
             </div>
         </div>
     </section>
@@ -70,8 +125,8 @@
                 <div class="col">
                     <h3>Datos personales</h3>
                     <ul>
-                        <li><strong>Teléfono:</strong> 3104932777</li>
-                        <li><strong>Email:</strong> robinsonestibenrodriguez1234@gmail.com</li>
+                        <li><strong>Teléfono:</strong> <a href="tel:+573104932777">310 493 2777</a></li>
+                        <li><strong>Email:</strong> <a href="mailto:robinsonestibenrodriguez1234@gmail.com">robinsonestibenrodriguez1234@gmail.com</a></li>
                         <li><strong>Ubicación:</strong> Bosa, Bogotá</li>
                     </ul>
                 </div>
@@ -217,7 +272,7 @@
     <!-- Seccion Curriculum-->
     <section id="curriculum" class="curriculum">
         <div class="contenido-section">
-            <h2>Curriculum</h2>
+            <h2>Currículum</h2>
             <p class="curriculum-intro">
                 Un recorrido que conecta formación técnica, experiencia en soporte TI, telecomunicaciones y docencia,
                 mientras consolido mi perfil en desarrollo de software como estudiante de 7° semestre de Ingeniería de Sistemas.
@@ -515,671 +570,6 @@
         </div>
     </section>
 
-    <!-- Section portfolio -->
-    <section id="portfolio" class="portfolio">
-        <div class="contenido-section">
-            <h2>Proyectos</h2>
-
-            <!-- PROYECTO DESTACADO: EDUCOKREA -->
-            <article class="proyecto-destacado">
-                <div class="destacado-media">
-                    <a class="destacado-img-wrap" href="./proyecto.html?id=educokrea" aria-label="Ver página de EducoKrea">
-                        <img
-                            src="./img/proyectos/EducoKrea/inicio.jpg"
-                            alt="EducoKrea — Plataforma Integral de Gestión Educativa SaaS Multi-Tenant"
-                        >
-                        <div class="card-overlay">
-                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                        </div>
-                    </a>
-                    <div class="destacado-thumbs">
-                        <a class="destacado-thumb" href="./proyecto.html?id=educokrea">
-                            <img src="./img/proyectos/EducoKrea/inicio.jpg" alt="Vista principal de EducoKrea">
-                        </a>
-                        <a class="destacado-thumb" href="./proyecto.html?id=educokrea">
-                            <img src="./img/proyectos/EducoKrea/modulos.jpg" alt="Módulos operativos de EducoKrea">
-                        </a>
-                    </div>
-                </div>
-
-                <div class="destacado-info">
-                    <div class="destacado-kicker">
-                        <span>Proyecto principal</span>
-                        <span class="kicker-sep">/</span>
-                        <span class="kicker-muted">En producción</span>
-                        <span class="kicker-sep">/</span>
-                        <span class="kicker-muted"><i class="fa-solid fa-lock"></i> Repositorio privado</span>
-                    </div>
-                    <h3><a class="card-title-link" href="./proyecto.html?id=educokrea">EducoKrea</a></h3>
-                    <div class="destacado-subtitulo">Plataforma web de gestión educativa para colegios privados en Colombia</div>
-                    <p>
-                        Plataforma web multi-colegio que hoy opera en producción en el <strong>Gimnasio Martín Galeano (Bogotá)</strong>.
-                        Está diseñada para desplegarse por institución —desde un entorno demo abierto hasta sedes independientes y su módulo de rutas escolares—
-                        reuniendo 15 módulos operativos: gestión documental, planeación, observador (Ley 1620), inclusión PIAR (Decreto 1421), bóveda 2FA y escala SIEE.
-                    </p>
-
-                    <div class="tecnologias">
-                        <span class="tech-pill tech-react"><i class="fa-brands fa-react"></i> React 19</span>
-                        <span class="tech-pill tech-css"><i class="fa-solid fa-bolt"></i> Vite</span>
-                        <span class="tech-pill tech-tailwind"><i class="fa-solid fa-wind"></i> Tailwind CSS</span>
-                        <span class="tech-pill tech-supabase"><i class="fa-solid fa-database"></i> Supabase (PostgreSQL RLS)</span>
-                    </div>
-
-                    <div class="destacado-acciones">
-                        <a href="https://www.educokrea.com/" class="destacado-btn-principal" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-globe"></i> Web oficial</a>
-                        <a href="https://demo.educokrea.com/" class="destacado-btn-secundario" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-play"></i> Probar demo</a>
-                        <a href="https://gimnasiomartingaleano.educokrea.com/" class="destacado-btn-secundario" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-school"></i> Colegio activo</a>
-                        <a href="./proyecto.html?id=educokrea" class="destacado-btn-secundario"><i class="fa-solid fa-arrow-up-right-from-square"></i> Ver ficha completa</a>
-                    </div>
-                </div>
-
-                <!-- PESTAÑAS CONTEXTUALES DE EDUCOKREA -->
-                <div class="educokrea-extra">
-                    <div class="educokrea-tabs" role="tablist" aria-label="Detalles de EducoKrea">
-                        <button type="button" class="educokrea-tab activo" role="tab" aria-selected="true" data-panel="implementaciones">
-                            <i class="fa-solid fa-layer-group"></i> Implementaciones del ecosistema
-                        </button>
-                        <button type="button" class="educokrea-tab" role="tab" aria-selected="false" data-panel="concepto-bd">
-                            <i class="fa-solid fa-database"></i> Concepto de Base de Datos &amp; RLS
-                        </button>
-                    </div>
-
-                    <!-- PANEL 1: IMPLEMENTACIONES -->
-                    <div class="educokrea-panel activo" data-panel="implementaciones">
-                        <div class="implementaciones-grid">
-                            <div class="impl-card">
-                                <div class="impl-head">
-                                    <span class="impl-tag">Producción</span>
-                                    <i class="fa-solid fa-school" style="color: var(--color-primary);"></i>
-                                </div>
-                                <h4>Gimnasio Martín Galeano</h4>
-                                <div class="impl-domain">gimnasiomartingaleano.educokrea.com</div>
-                                <p>Instancia institucional activa operando en su espacio aislado para rectoría, docentes y administración.</p>
-                                <a class="impl-link" href="https://gimnasiomartingaleano.educokrea.com/" target="_blank" rel="noopener noreferrer">Visitar colegio <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                            </div>
-
-                            <div class="impl-card">
-                                <div class="impl-head">
-                                    <span class="impl-tag tag-blue">Demo</span>
-                                    <i class="fa-solid fa-play" style="color: var(--color-accent-soft);"></i>
-                                </div>
-                                <h4>Entorno Demo</h4>
-                                <div class="impl-domain">demo.educokrea.com</div>
-                                <p>Versión pública con datos de prueba para recorrer los 15 módulos sin tocar información real.</p>
-                                <a class="impl-link" href="https://demo.educokrea.com/" target="_blank" rel="noopener noreferrer">Abrir demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                            </div>
-
-                            <div class="impl-card">
-                                <div class="impl-head">
-                                    <span class="impl-tag">Web</span>
-                                    <i class="fa-solid fa-globe" style="color: var(--color-primary);"></i>
-                                </div>
-                                <h4>Portal Institucional</h4>
-                                <div class="impl-domain">educokrea.com</div>
-                                <p>Sitio informativo en React 19 y Vite donde se presentan los módulos, la escala SIEE y la arquitectura.</p>
-                                <a class="impl-link" href="https://www.educokrea.com/" target="_blank" rel="noopener noreferrer">Ir al portal <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                            </div>
-
-                            <div class="impl-card">
-                                <div class="impl-head">
-                                    <span class="impl-tag tag-blue">Rutas</span>
-                                    <i class="fa-solid fa-bus" style="color: var(--color-accent-soft);"></i>
-                                </div>
-                                <h4>Ruvi-Kairu (Rutas Escolares)</h4>
-                                <div class="impl-domain">ruta.educokrea.com</div>
-                                <p>Aplicación de seguimiento en vivo de rutas escolares conectada al proyecto y lista para cada sede.</p>
-                                <a class="impl-link" href="https://ruvikairu.vercel.app" target="_blank" rel="noopener noreferrer">Ver Ruvi-Kairu <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- PANEL 2: CONCEPTO DE BASE DE DATOS -->
-                    <div class="educokrea-panel" data-panel="concepto-bd">
-                        <div class="db-concepto-wrap">
-                            <div class="db-capas">
-                                <div class="db-capa">
-                                    <h4><i class="fa-solid fa-building-shield"></i> 1. Aislamiento por colegio</h4>
-                                    <p>Cada institución trabaja bajo su propio <code>tenant_id</code> sobre la misma base, evitando cualquier mezcla de información.</p>
-                                </div>
-                                <div class="db-capa">
-                                    <h4><i class="fa-solid fa-user-lock"></i> 2. Reglas por fila (PostgreSQL RLS)</h4>
-                                    <p>Los permisos de rectoría, administración, docentes y acudientes se validan directo en PostgreSQL en cada consulta.</p>
-                                </div>
-                                <div class="db-capa">
-                                    <h4><i class="fa-solid fa-shield-halved"></i> 3. Trazabilidad documental</h4>
-                                    <p>Historial ordenado de radicaciones, actuaciones y verificación adicional para documentos sensibles.</p>
-                                </div>
-                            </div>
-
-                            <div class="db-dominios">
-                                <div class="db-dominio">
-                                    <strong>Colegios y perfiles</strong>
-                                    Roles, sesiones y alcance por sede.
-                                </div>
-                                <div class="db-dominio">
-                                    <strong>Académico y SIEE</strong>
-                                    Grados, áreas, ponderaciones y escala MEN.
-                                </div>
-                                <div class="db-dominio">
-                                    <strong>Convivencia y PIAR</strong>
-                                    Observador (Ley 1620) y ajustes razonables (Dec. 1421).
-                                </div>
-                                <div class="db-dominio">
-                                    <strong>Documental</strong>
-                                    Planeaciones, circulares, acuses y bóveda.
-                                </div>
-                                <div class="db-dominio">
-                                    <strong>Rutas escolares</strong>
-                                    Integración con seguimiento en vivo y avisos.
-                                </div>
-                            </div>
-
-                            <div class="privacidad-nota">
-                                <i class="fa-solid fa-lock"></i>
-                                <span><strong>Repositorio privado:</strong> solo se muestra el concepto general de la base de datos y los enlaces públicos, sin tablas internas ni información de la institución.</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </article>
-
-            <!-- CATÁLOGO COMPLETO EN PANTALLA PRINCIPAL -->
-            <div class="proyectos-header-bar">
-                <h3 class="proyectos-subtitulo" style="margin-bottom: 0;">Catálogo completo de proyectos</h3>
-                <span class="proyectos-contador" id="contador-proyectos">Mostrando 13 proyectos (+ EducoKrea destacado)</span>
-            </div>
-
-            <!-- FILTROS -->
-            <div class="filtros" id="filtros">
-                <button class="filtro-btn activo" data-filter="todos">Todos</button>
-                <button class="filtro-btn" data-filter="react">React</button>
-                <button class="filtro-btn" data-filter="fullstack">Full Stack</button>
-                <button class="filtro-btn" data-filter="web">Web</button>
-                <button class="filtro-btn" data-filter="javascript">JavaScript</button>
-                <button class="filtro-btn" data-filter="python">Python</button>
-            </div>
-
-            <div class="galeria" id="grid-proyectos">
-
-                    <!-- RUVI-KAIRU -->
-                    <div class="card-proyecto" data-categoria="react fullstack web">
-                        <div class="card-img"><a class="card-img-link" href="./proyecto.html?id=ruvikairu" aria-label="Ver detalles del proyecto">
-                            <img 
-                                src="./img/proyectos/RuviKairu/captura_vivo.png"
-                                alt="Ruvi-Kairu — Seguimiento de rutas escolares estilo app de movilidad"
-                            >
-                            <div class="card-overlay">
-                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                            </div>
-                        </a></div>
-                        <div class="card-content">
-                            <h3><a class="card-title-link" href="./proyecto.html?id=ruvikairu">Ruvi-Kairu</a></h3>
-                            <p>Seguimiento en vivo de rutas escolares pensado para celular: vista Familia con mapa a pantalla completa y ruta real por calles, modo Conductor/Monitora (Kairu) con GPS real, escáner QR con cámara y check-in en un toque.</p>
-
-                            <div class="tecnologias">
-                                <span class="tech-pill tech-react"><i class="fa-brands fa-react"></i> React + Vite</span>
-                                <span class="tech-pill tech-typescript"><i class="fa-solid fa-code"></i> TypeScript</span>
-                                <span class="tech-pill tech-flutter"><i class="fa-solid fa-mobile-screen"></i> Flutter</span>
-                                <span class="tech-pill tech-supabase"><i class="fa-solid fa-database"></i> Supabase RLS</span>
-                            </div>
-
-                            <div class="caracteristicas-proyecto">
-                                <span><i class="fa-solid fa-check-circle"></i> Mapa en vivo tipo Uber/DiDi</span>
-                                <span><i class="fa-solid fa-check-circle"></i> GPS real + Escáner QR</span>
-                                <span><i class="fa-solid fa-check-circle"></i> 100% móvil en SVG</span>
-                            </div>
-
-                            <div class="acciones">
-                                <a href="./proyecto.html?id=ruvikairu" class="btn-detalle"><i class="fa-solid fa-layer-group"></i> Detalle</a>
-                                <a href="https://ruvikairu.vercel.app" class="btn-demo" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> Demo</a>
-                                <a href="https://github.com/Frixix/Ruvi-Kairu" class="btn-code" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Código</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- EVALIX -->
-                    <div class="card-proyecto" data-categoria="react fullstack web javascript">
-                        <div class="card-img"><a class="card-img-link" href="./proyecto.html?id=evalix" aria-label="Ver detalles del proyecto">
-                            <img 
-                                src="./img/proyectos/Evalix/captura_vivo.png"
-                                alt="Evalix — Sistema de ingreso y gestión de notas educativas"
-                            >
-                            <div class="card-overlay">
-                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                            </div>
-                        </a></div>
-                        <div class="card-content">
-                            <h3><a class="card-title-link" href="./proyecto.html?id=evalix">Evalix</a></h3>
-                            <p>Sistema web de gestión académica para administrar estudiantes, actividades y registro de calificaciones bajo arquitectura modular con hooks, services y Supabase.</p>
-
-                            <div class="tecnologias">
-                                <span class="tech-pill tech-react"><i class="fa-brands fa-react"></i> React 19</span>
-                                <span class="tech-pill tech-css"><i class="fa-solid fa-bolt"></i> Vite</span>
-                                <span class="tech-pill tech-supabase"><i class="fa-solid fa-database"></i> Supabase</span>
-                            </div>
-
-                            <div class="caracteristicas-proyecto">
-                                <span><i class="fa-solid fa-check-circle"></i> Gestión de notas</span>
-                                <span><i class="fa-solid fa-check-circle"></i> Hooks &amp; Services</span>
-                                <span><i class="fa-solid fa-check-circle"></i> En vivo en Vercel</span>
-                            </div>
-
-                            <div class="acciones">
-                                <a href="./proyecto.html?id=evalix" class="btn-detalle"><i class="fa-solid fa-layer-group"></i> Detalle</a>
-                                <a href="https://evalix-iota.vercel.app/" class="btn-demo" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> Demo</a>
-                                <a href="https://github.com/Frixix/Evalix" class="btn-code" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Código</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- FOOTBALL PROBABILÍSTICO PRO -->
-                    <div class="card-proyecto" data-categoria="react python fullstack">
-                        <div class="card-img"><a class="card-img-link" href="./proyecto.html?id=football" aria-label="Ver detalles del proyecto">
-                            <img 
-                                src="./img/proyectos/FootballProbabilistico/portada.png"
-                                alt="Football Probabilístico PRO — Modelado estadístico Poisson y Dixon-Coles"
-                            >
-                            <div class="card-overlay">
-                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                            </div>
-                        </a></div>
-                        <div class="card-content">
-                            <h3><a class="card-title-link" href="./proyecto.html?id=football">Football Probabilístico PRO</a></h3>
-                            <p>Sistema cuantitativo de análisis de fútbol que combina modelos bivariados Poisson/Dixon-Coles, backtesting histórico con Pytest e interfaz interactiva en React.</p>
-
-                            <div class="tecnologias">
-                                <span class="tech-pill tech-python"><i class="fa-brands fa-python"></i> Python 3.12</span>
-                                <span class="tech-pill tech-react"><i class="fa-brands fa-react"></i> React 19</span>
-                                <span class="tech-pill tech-css"><i class="fa-solid fa-bolt"></i> Vite</span>
-                                <span class="tech-pill tech-tkinter"><i class="fa-solid fa-vial"></i> Pytest</span>
-                            </div>
-
-                            <div class="caracteristicas-proyecto">
-                                <span><i class="fa-solid fa-check-circle"></i> Poisson &amp; Dixon-Coles</span>
-                                <span><i class="fa-solid fa-check-circle"></i> Backtesting histórico</span>
-                                <span><i class="fa-solid fa-check-circle"></i> Simulador en vivo</span>
-                            </div>
-
-                            <div class="acciones">
-                                <a href="./proyecto.html?id=football" class="btn-detalle"><i class="fa-solid fa-layer-group"></i> Detalle</a>
-                                <a href="https://github.com/Frixix/football-probabilistico" class="btn-code" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Código</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- FACTURACIÓN ELECTRÓNICA (NUEVO) -->
-                    <div class="card-proyecto" data-categoria="web javascript">
-                        <div class="card-img"><a class="card-img-link" href="./proyecto.html?id=factura" aria-label="Ver detalles del proyecto">
-                            <img 
-                                src="./img/proyectos/Factura/captura_vivo.png"
-                                alt="Sistema de Facturación Electrónica — Generador de facturas PDF en COP"
-                            >
-                            <div class="card-overlay">
-                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                            </div>
-                        </a></div>
-                        <div class="card-content">
-                            <h3><a class="card-title-link" href="./proyecto.html?id=factura">Facturación Electrónica</a></h3>
-                            <p>Aplicación web para pequeños negocios y emprendedores que genera facturas descargables en PDF con datos de emisor/NIT, clientes, IVA 19% automático y pagos en COP.</p>
-
-                            <div class="tecnologias">
-                                <span class="tech-pill tech-html"><i class="fa-brands fa-html5"></i> HTML5</span>
-                                <span class="tech-pill tech-css"><i class="fa-brands fa-css3-alt"></i> CSS3</span>
-                                <span class="tech-pill tech-javascript"><i class="fa-brands fa-js"></i> JavaScript</span>
-                                <span class="tech-pill tech-sqlite"><i class="fa-solid fa-file-pdf"></i> jsPDF</span>
-                            </div>
-
-                            <div class="caracteristicas-proyecto">
-                                <span><i class="fa-solid fa-check-circle"></i> Facturas PDF en vivo</span>
-                                <span><i class="fa-solid fa-check-circle"></i> IVA 19% y formato COP</span>
-                                <span><i class="fa-solid fa-check-circle"></i> Nequi / Daviplata</span>
-                            </div>
-
-                            <div class="acciones">
-                                <a href="./proyecto.html?id=factura" class="btn-detalle"><i class="fa-solid fa-layer-group"></i> Detalle</a>
-                                <a href="https://frixix.github.io/Factura/" class="btn-demo" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> Demo</a>
-                                <a href="https://github.com/Frixix/Factura" class="btn-code" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Código</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- SOLVEN -->
-                    <div class="card-proyecto" data-categoria="web javascript fullstack">
-                        <div class="card-img"><a class="card-img-link" href="./proyecto.html?id=solven" aria-label="Ver detalles del proyecto">
-                            <img 
-                                src="./img/proyectos/Solven/solven.jpg"
-                                alt="Solven - App de finanzas personales"
-                            >
-                            <div class="card-overlay">
-                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                            </div>
-                        </a></div>
-                        <div class="card-content">
-                            <h3><a class="card-title-link" href="./proyecto.html?id=solven">Solven</a></h3>
-                            <p>
-                                Aplicación web de finanzas personales para llevar control de ingresos, gastos,
-                                balance histórico, categorías y metas mensuales en pesos colombianos (COP), con sincronización en la nube usando Supabase.
-                            </p>
-                            <div class="tecnologias">
-                                <span class="tech-pill tech-html"><i class="fa-brands fa-html5"></i> HTML5</span>
-                                <span class="tech-pill tech-css"><i class="fa-brands fa-css3-alt"></i> CSS3</span>
-                                <span class="tech-pill tech-javascript"><i class="fa-brands fa-js"></i> JavaScript</span>
-                                <span class="tech-pill tech-supabase"><i class="fa-solid fa-database"></i> Supabase</span>
-                            </div>
-                            
-                            <div class="caracteristicas-proyecto">
-                                <span><i class="fa-solid fa-check-circle"></i> Sincronización en la nube</span>
-                                <span><i class="fa-solid fa-check-circle"></i> Formato COP en vivo</span>
-                                <span><i class="fa-solid fa-check-circle"></i> Balance y meta mensual</span>
-                            </div>
-                            
-                            <div class="acciones">
-                                <a href="./proyecto.html?id=solven" class="btn-detalle"><i class="fa-solid fa-layer-group"></i> Detalle</a>
-                                <a href="https://frixix.github.io/Solven/" class="btn-demo" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> Demo</a>
-                                <a href="https://github.com/Frixix/Solven" class="btn-code" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Código</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- IPS ALMA VIDA -->
-                    <div class="card-proyecto" data-categoria="web fullstack">
-                        <div class="card-img"><a class="card-img-link" href="./proyecto.html?id=almavida" aria-label="Ver detalles del proyecto">
-                            <img 
-                                src="./img/proyectos/AlmaVida/portada.png"
-                                alt="IPS Alma Vida — Sistema de gestión de pacientes en PHP MVC y MySQL"
-                            >
-                            <div class="card-overlay">
-                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                            </div>
-                        </a></div>
-                        <div class="card-content">
-                            <h3><a class="card-title-link" href="./proyecto.html?id=almavida">IPS Alma Vida</a></h3>
-                            <p>Sistema web de gestión de pacientes y exámenes laborales construido en PHP nativo bajo patrón MVC, MySQL con PDO, autenticación de usuarios y validaciones AJAX.</p>
-
-                            <div class="tecnologias">
-                                <span class="tech-pill tech-php"><i class="fa-brands fa-php"></i> PHP (MVC)</span>
-                                <span class="tech-pill tech-sqlite"><i class="fa-solid fa-database"></i> MySQL (PDO)</span>
-                                <span class="tech-pill tech-javascript"><i class="fa-brands fa-js"></i> AJAX Fetch</span>
-                            </div>
-
-                            <div class="caracteristicas-proyecto">
-                                <span><i class="fa-solid fa-check-circle"></i> Arquitectura MVC</span>
-                                <span><i class="fa-solid fa-check-circle"></i> Sentencias preparadas PDO</span>
-                                <span><i class="fa-solid fa-check-circle"></i> Login y sesiones</span>
-                            </div>
-
-                            <div class="acciones">
-                                <a href="./proyecto.html?id=almavida" class="btn-detalle"><i class="fa-solid fa-layer-group"></i> Detalle</a>
-                                <a href="https://github.com/Frixix/Alma-Vida" class="btn-code" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Código</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- TASKQUEST -->
-                    <div class="card-proyecto" data-categoria="react web javascript">
-                        <div class="card-img"><a class="card-img-link" href="./proyecto.html?id=taskquest" aria-label="Ver detalles del proyecto">
-                            <img 
-                                src="./img/proyectos/TaskQuest/portada.png"
-                                alt="TaskQuest — Aplicación gamificada de tareas tipo RPG en React"
-                            >
-                            <div class="card-overlay">
-                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                            </div>
-                        </a></div>
-                        <div class="card-content">
-                            <h3><a class="card-title-link" href="./proyecto.html?id=taskquest">TaskQuest</a></h3>
-                            <p>Aplicación web tipo videojuego RPG desarrollada en React donde tus tareas diarias se convierten en misiones: gana XP, sube de nivel y desbloquea logros automáticos.</p>
-
-                            <div class="tecnologias">
-                                <span class="tech-pill tech-react"><i class="fa-brands fa-react"></i> React 19</span>
-                                <span class="tech-pill tech-css"><i class="fa-solid fa-bolt"></i> Vite</span>
-                                <span class="tech-pill tech-javascript"><i class="fa-brands fa-js"></i> JavaScript</span>
-                            </div>
-
-                            <div class="caracteristicas-proyecto">
-                                <span><i class="fa-solid fa-check-circle"></i> Sistema de XP y niveles</span>
-                                <span><i class="fa-solid fa-check-circle"></i> Logros desbloqueables</span>
-                                <span><i class="fa-solid fa-check-circle"></i> Sonido de level up</span>
-                            </div>
-
-                            <div class="acciones">
-                                <a href="./proyecto.html?id=taskquest" class="btn-detalle"><i class="fa-solid fa-layer-group"></i> Detalle</a>
-                                <a href="https://github.com/Frixix/TaskQuest" class="btn-code" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Código</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- MASTER-WASH (NUEVO) -->
-                    <div class="card-proyecto" data-categoria="web javascript">
-                        <div class="card-img"><a class="card-img-link" href="./proyecto.html?id=masterwash" aria-label="Ver detalles del proyecto">
-                            <img 
-                                src="./img/proyectos/MasterWash/captura_vivo.png"
-                                alt="Master-Wash — Sitio web para centro de lavado de autos y motos"
-                            >
-                            <div class="card-overlay">
-                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                            </div>
-                        </a></div>
-                        <div class="card-content">
-                            <h3><a class="card-title-link" href="./proyecto.html?id=masterwash">Master-Wash</a></h3>
-                            <p>Sitio web para centro de lavado de autos y motos con cambio de modo visual entre Autos (oscuro) y Motos (claro), galería de trabajos y formulario de reserva.</p>
-
-                            <div class="tecnologias">
-                                <span class="tech-pill tech-html"><i class="fa-brands fa-html5"></i> HTML5</span>
-                                <span class="tech-pill tech-css"><i class="fa-brands fa-css3-alt"></i> CSS3</span>
-                                <span class="tech-pill tech-javascript"><i class="fa-brands fa-js"></i> JavaScript</span>
-                            </div>
-
-                            <div class="caracteristicas-proyecto">
-                                <span><i class="fa-solid fa-check-circle"></i> Cambio Autos / Motos</span>
-                                <span><i class="fa-solid fa-check-circle"></i> Galería horizontal</span>
-                                <span><i class="fa-solid fa-check-circle"></i> Formulario de reserva</span>
-                            </div>
-
-                            <div class="acciones">
-                                <a href="./proyecto.html?id=masterwash" class="btn-detalle"><i class="fa-solid fa-layer-group"></i> Detalle</a>
-                                <a href="https://github.com/Frixix/Master-Wash" class="btn-code" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Código</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- TELEGRAM DEV AGENT (NUEVO) -->
-                    <div class="card-proyecto" data-categoria="web javascript">
-                        <div class="card-img"><a class="card-img-link" href="./proyecto.html?id=telegramdev" aria-label="Ver detalles del proyecto">
-                            <img 
-                                src="./img/proyectos/TelegramDev/portada.png"
-                                alt="Telegram Dev Agent — Automatización de desarrollo desde el celular"
-                            >
-                            <div class="card-overlay">
-                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                            </div>
-                        </a></div>
-                        <div class="card-content">
-                            <h3><a class="card-title-link" href="./proyecto.html?id=telegramdev">Telegram Dev Agent</a></h3>
-                            <p>Flujo pensado para enviar comandos desde Telegram y gestionar cambios, revisiones y despliegues de repositorios desde el celular sin depender de un PC encendido.</p>
-
-                            <div class="tecnologias">
-                                <span class="tech-pill tech-javascript"><i class="fa-brands fa-js"></i> JavaScript</span>
-                                <span class="tech-pill tech-css"><i class="fa-brands fa-telegram"></i> Telegram Bot</span>
-                                <span class="tech-pill tech-git"><i class="fa-brands fa-github"></i> GitHub Flow</span>
-                            </div>
-
-                            <div class="caracteristicas-proyecto">
-                                <span><i class="fa-solid fa-check-circle"></i> Flujo desde el celular</span>
-                                <span><i class="fa-solid fa-check-circle"></i> Arquitectura con IA</span>
-                                <span><i class="fa-solid fa-check-circle"></i> Integración GitHub</span>
-                            </div>
-
-                            <div class="acciones">
-                                <a href="./proyecto.html?id=telegramdev" class="btn-detalle"><i class="fa-solid fa-layer-group"></i> Detalle</a>
-                                <a href="https://github.com/Frixix/telegram-dev" class="btn-code" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Código</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- SISTEMA DE INVENTARIO 2.0 -->
-                    <div class="card-proyecto" data-categoria="python">
-                        <div class="card-img"><a class="card-img-link" href="./proyecto.html?id=inventario" aria-label="Ver detalles del proyecto">
-                            <img 
-                                src="img/proyectos/Inventario_2.0/inventario_inicio.jpg"
-                                alt="Sistema de inventario desarrollado en Python"
-                            >
-                            <div class="card-overlay">
-                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                            </div>
-                        </a></div>
-                        <div class="card-content">
-                            <h3><a class="card-title-link" href="./proyecto.html?id=inventario">Sistema de Inventario 2.0</a></h3>
-                            <p>Sistema completo de gestión de inventario desarrollado con Python, interfaz gráfica moderna con Tkinter y base de datos SQLite.</p>
-                            
-                            <div class="tecnologias">
-                                <span class="tech-pill tech-python"><i class="fa-brands fa-python"></i> Python</span>
-                                <span class="tech-pill tech-tkinter"><i class="fa-regular fa-window-maximize"></i> Tkinter</span>
-                                <span class="tech-pill tech-sqlite"><i class="fa-solid fa-database"></i> SQLite</span>
-                                <span class="tech-pill tech-python"><i class="fa-solid fa-chart-line"></i> Reportes</span>
-                            </div>
-                            
-                            <div class="caracteristicas-proyecto">
-                                <span><i class="fa-solid fa-check-circle"></i> CRUD completo</span>
-                                <span><i class="fa-solid fa-check-circle"></i> Exportar a Excel</span>
-                                <span><i class="fa-solid fa-check-circle"></i> Búsqueda avanzada</span>
-                            </div>
-                            
-                            <div class="acciones">
-                                <a href="./proyecto.html?id=inventario" class="btn-detalle"><i class="fa-solid fa-layer-group"></i> Detalle</a>
-                                <a href="https://github.com/Frixix/Inventario-2.0" class="btn-code" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Código</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- NOTESTACK -->
-                    <div class="card-proyecto" data-categoria="web javascript">
-                        <div class="card-img"><a class="card-img-link" href="./proyecto.html?id=notestack" aria-label="Ver detalles del proyecto">
-                            <img 
-                                src="./img/proyectos/Notestack/pantalla_principal.jpg"
-                                alt="Cuaderno virtual desarrollado con JavaScript, HTML y CSS"
-                            >
-                            <div class="card-overlay">
-                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                            </div>
-                        </a></div>
-                        <div class="card-content">
-                            <h3><a class="card-title-link" href="./proyecto.html?id=notestack">NoteStack</a></h3>
-                            <p>
-                                Aplicación web tipo SPA desarrollada con HTML, 
-                                CSS y JavaScript puro para organizar información mediante cuadernos y notas, 
-                                con búsqueda y guardado automático en LocalStorage bajo una arquitectura modular 
-                                (UI → Controller → Services → Storage).
-                            </p>
-                            <div class="tecnologias">
-                                <span class="tech-pill tech-html"><i class="fa-brands fa-html5"></i> HTML5</span>
-                                <span class="tech-pill tech-css"><i class="fa-brands fa-css3-alt"></i> CSS3</span>
-                                <span class="tech-pill tech-javascript"><i class="fa-brands fa-js"></i> JavaScript</span>
-                            </div>
-                            
-                            <div class="caracteristicas-proyecto">
-                                <span><i class="fa-solid fa-check-circle"></i> LocalStorage</span>
-                                <span><i class="fa-solid fa-check-circle"></i> Arquitectura modular</span>
-                                <span><i class="fa-solid fa-check-circle"></i> Responsive 100%</span>
-                            </div>
-                            
-                            <div class="acciones">
-                                <a href="./proyecto.html?id=notestack" class="btn-detalle"><i class="fa-solid fa-layer-group"></i> Detalle</a>
-                                <a href="https://frixix.github.io/NoteStack/" class="btn-demo" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> Demo</a>
-                                <a href="https://github.com/Frixix/NoteStack" class="btn-code" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Código</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- BLACKBLADE BARBERÍA -->
-                    <div class="card-proyecto" data-categoria="web javascript">
-                        <div class="card-img"><a class="card-img-link" href="./proyecto.html?id=blackblade" aria-label="Ver detalles del proyecto">
-                            <img
-                                src="./img/proyectos/blackblade/inicio.jpg"
-                                alt="BlackBlade Barbería — Página web profesional"
-                            >
-                            <div class="card-overlay">
-                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                            </div>
-                        </a></div>
-                        <div class="card-content">
-                            <h3><a class="card-title-link" href="./proyecto.html?id=blackblade">BlackBlade Barbería</a></h3>
-                            <p>Sitio web completo para barbería con sistema de reserva de citas vía WhatsApp, catálogo de servicios, galería de cortes, selección de barberos y Google Maps.</p>
-
-                            <div class="tecnologias">
-                                <span class="tech-pill tech-html"><i class="fa-brands fa-html5"></i> HTML5</span>
-                                <span class="tech-pill tech-css"><i class="fa-brands fa-css3-alt"></i> CSS3</span>
-                                <span class="tech-pill tech-javascript"><i class="fa-brands fa-js"></i> JavaScript</span>
-                            </div>
-
-                            <div class="caracteristicas-proyecto">
-                                <span><i class="fa-solid fa-check-circle"></i> Agendamiento WhatsApp</span>
-                                <span><i class="fa-solid fa-check-circle"></i> Galería de cortes</span>
-                                <span><i class="fa-solid fa-check-circle"></i> Google Maps</span>
-                            </div>
-
-                            <div class="acciones">
-                                <a href="./proyecto.html?id=blackblade" class="btn-detalle"><i class="fa-solid fa-layer-group"></i> Detalle</a>
-                                <a href="https://frixix.github.io/BlackBlade/" class="btn-demo" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> Demo</a>
-                                <a href="https://github.com/Frixix/BlackBlade" class="btn-code" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Código</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- PREDICTOR DE RULETA 2026 -->
-                    <div class="card-proyecto" data-categoria="web javascript">
-                        <div class="card-img"><a class="card-img-link" href="./proyecto.html?id=rullet-2026" aria-label="Ver detalles del proyecto">
-                            <img
-                                src="./img/proyectos/5_rullet-2026/Inicio_rulleta.jpg"
-                                alt="Predictor de ruleta 2026 — Aplicación web de análisis de patrones"
-                            >
-                            <div class="card-overlay">
-                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                            </div>
-                        </a></div>
-                        <div class="card-content">
-                            <h3><a class="card-title-link" href="./proyecto.html?id=rullet-2026">Predictor de Ruleta 2026</a></h3>
-                            <p>Aplicación web standalone que analiza patrones C-D-E, gestiona parámetros de martingala y lleva historial, estadísticas y bitácora 100% en el navegador.</p>
-
-                            <div class="tecnologias">
-                                <span class="tech-pill tech-html"><i class="fa-brands fa-html5"></i> HTML5</span>
-                                <span class="tech-pill tech-css"><i class="fa-brands fa-css3-alt"></i> CSS3</span>
-                                <span class="tech-pill tech-javascript"><i class="fa-brands fa-js"></i> JavaScript</span>
-                                <span class="tech-pill tech-sqlite"><i class="fa-solid fa-hard-drive"></i> LocalStorage</span>
-                            </div>
-
-                            <div class="caracteristicas-proyecto">
-                                <span><i class="fa-solid fa-check-circle"></i> Patrones C-D-E</span>
-                                <span><i class="fa-solid fa-check-circle"></i> Martingala configurable</span>
-                                <span><i class="fa-solid fa-check-circle"></i> Historial y bitácora</span>
-                            </div>
-
-                            <div class="acciones">
-                                <a href="./proyecto.html?id=rullet-2026" class="btn-detalle"><i class="fa-solid fa-layer-group"></i> Detalle</a>
-                                <a href="https://frixix.github.io/Rullet-2026/" class="btn-demo" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> Demo</a>
-                                <a href="https://github.com/Frixix/Rullet-2026" class="btn-code" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Código</a>
-                            </div>
-                        </div>
-                    </div>
-
-            </div>
-
-            <!-- MENSAJE CUANDO NO HAY PROYECTOS -->
-            <div class="no-proyectos" id="no-proyectos" style="display: none;">
-                <i class="fa-solid fa-folder-open"></i>
-                <p>No hay proyectos en esta categoría aún.</p>
-            </div>
-
-            <div class="proyectos-cta">
-                <a href="https://github.com/Frixix" target="_blank" rel="noopener noreferrer" class="btn-cv btn-cv--main">
-                    <i class="fa-brands fa-github"></i> Ver más repositorios en GitHub <i class="fa-solid fa-arrow-right"></i>
-                    <span class="overlay"></span>
-                </a>
-            </div>
-
-        </div>
-    </section>
-
     <!-- SECCIÓN CONTACTO -->
     <section id="contacto" class="contacto">
         <div class="contenido-seccion">
@@ -1213,12 +603,10 @@
                     <h3>Información de contacto</h3>
                     <ul>
                         <li>
-                            <strong>Teléfono:</strong>
-                            3104932777
+                            <strong>Teléfono:</strong> <a href="tel:+573104932777">310 493 2777</a>
                         </li>
                         <li>
-                            <strong>Email:</strong>
-                            robinsonestibenrodriguez1234@gmail.com
+                            <strong>Email:</strong> <a href="mailto:robinsonestibenrodriguez1234@gmail.com">robinsonestibenrodriguez1234@gmail.com</a> <button type="button" class="copiar" data-copiar="robinsonestibenrodriguez1234@gmail.com">Copiar</button>
                         </li>
                         <li>
                             <strong>Ubicación:</strong>
@@ -1260,10 +648,10 @@
                 <h2>Navegación</h2>
                 <ul class="footer-links">
                     <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#portfolio">Proyectos</a></li>
                     <li><a href="#sobremi">Sobre mí</a></li>
                     <li><a href="#skills">Skills</a></li>
                     <li><a href="#curriculum">Currículum</a></li>
-                    <li><a href="#portfolio">Proyectos</a></li>
                     <li><a href="#contacto">Contacto</a></li>
                 </ul>
             </div>
@@ -1289,6 +677,9 @@
 
 
 
+    <script src="./doc_js/portada.js"></script>
+    <script src="./doc_js/proyectos-data.js"></script>
+    <script src="./doc_js/catalogo.js"></script>
     <script src="./doc_js/script.js"></script>
 </body>
 
