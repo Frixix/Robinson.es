@@ -157,8 +157,8 @@ button.nav-responsive { background: #17496f; border: 0; min-width: 44px; min-hei
    El relieve sale del canto de los bloques.
    ============================= */
 :root {
-    --canto-s: 1px 1px 0 var(--bloque-canto), 2px 2px 0 var(--bloque-canto), 3px 3px 0 var(--bloque-canto), 4px 4px 0 var(--bloque-canto), 5px 5px 0 var(--bloque-canto), 6px 6px 0 var(--bloque-canto);
-    --canto: var(--canto-s), 7px 7px 0 var(--bloque-canto), 8px 8px 0 var(--bloque-canto), 9px 9px 0 var(--bloque-canto), 10px 10px 0 var(--bloque-canto), 11px 11px 0 var(--bloque-canto), 12px 12px 0 var(--bloque-canto);
+    --canto-s: 1px 1px 0 var(--bloque-canto), 2px 2px 0 var(--bloque-canto), 3px 3px 0 var(--bloque-canto), 4px 4px 0 var(--bloque-canto), 5px 5px 0 var(--bloque-canto), 6px 6px 0 var(--bloque-canto), 14px 18px 22px rgba(1, 8, 16, 0.45);
+    --canto: 1px 1px 0 var(--bloque-canto), 2px 2px 0 var(--bloque-canto), 3px 3px 0 var(--bloque-canto), 4px 4px 0 var(--bloque-canto), 5px 5px 0 var(--bloque-canto), 6px 6px 0 var(--bloque-canto), 7px 7px 0 var(--bloque-canto), 8px 8px 0 var(--bloque-canto), 9px 9px 0 var(--bloque-canto), 10px 10px 0 var(--bloque-canto), 11px 11px 0 var(--bloque-canto), 12px 12px 0 var(--bloque-canto), 26px 34px 40px rgba(1, 8, 16, 0.55);
 }
 .contenedor-header { background: #071828; border-bottom: 1px solid #1a4468; box-shadow: none; backdrop-filter: none; }
 .portfolio, .skills, .detalle-page { background: #0f3454 url(../img/textura/tejido.svg); }
@@ -174,14 +174,14 @@ button.nav-responsive { background: #17496f; border: 0; min-width: 44px; min-hei
 .principal, .foco { overflow: visible; }
 
 /* La foto es un bloque más */
-.portada__foto { border-radius: 4px; box-shadow: 1px 1px 0 #0f3f60, 2px 2px 0 #0f3f60, 3px 3px 0 #0f3f60, 4px 4px 0 #0f3f60, 5px 5px 0 #0f3f60, 6px 6px 0 #0f3f60, 7px 7px 0 #0f3f60, 8px 8px 0 #0f3f60, 9px 9px 0 #0f3f60, 10px 10px 0 #0f3f60, 11px 11px 0 #0f3f60, 12px 12px 0 #0f3f60, 13px 13px 0 #0f3f60, 14px 14px 0 #0f3f60; }
+.portada__foto { border-radius: 4px; box-shadow: 1px 1px 0 #0f3f60, 2px 2px 0 #0f3f60, 3px 3px 0 #0f3f60, 4px 4px 0 #0f3f60, 5px 5px 0 #0f3f60, 6px 6px 0 #0f3f60, 7px 7px 0 #0f3f60, 8px 8px 0 #0f3f60, 9px 9px 0 #0f3f60, 10px 10px 0 #0f3f60, 11px 11px 0 #0f3f60, 12px 12px 0 #0f3f60, 13px 13px 0 #0f3f60, 14px 14px 0 #0f3f60, 34px 42px 46px rgba(1, 6, 12, 0.7); }
 .portada__foto img { border: 5px solid #2476a4; }
 
 /* Capturas puestas sobre un muro de bloques */
 .principal__img, .foco__img { background: #16577c url(../img/textura/petroleo.webp) center / cover; overflow: hidden; }
 .principal__img { padding: 44px 0 0 44px; }
 .foco__img { padding: 34px 34px 0; }
-.principal__img img, .foco__img img { border-radius: 4px 4px 0 0; box-shadow: 0 0 0 1px #0a2740, 10px 10px 0 #06182a; }
+.principal__img img, .foco__img img { border-radius: 4px 4px 0 0; box-shadow: 0 0 0 1px #0a2740, 10px 10px 0 #06182a, 20px 14px 30px rgba(1, 8, 16, 0.6); }
 .principal__img img { border-radius: 4px 0 0 0; }
 .foco__img img { height: 250px; }
 
@@ -239,3 +239,6 @@ button.nav-responsive { background: #17496f; border: 0; min-width: 44px; min-hei
     .anima .inicio { background-image: url(../img/textura/portada_celular_plana.webp); }
     .inicio__bloques { object-position: top right; }
 }
+
+/* La sombra de la foto cae sobre el muro, nunca sobre el texto */
+.portada__texto, .ahora { position: relative; z-index: 1; }
