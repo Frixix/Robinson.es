@@ -12,14 +12,19 @@
 
 /* Define tokens de diseño reutilizables en todo el CSS mediante var(--nombre) */
 :root {
-    --color-bg-dark: #081d30;           /* Fondo oscuro principal */
-    --color-bg-mid: #0f3454;            /* Fondo azul intermedio */
+    --color-bg-dark: #0a1a24;           /* Fondo oscuro principal */
+    --color-bg-mid: #0d2230;            /* Fondo azul intermedio */
     --color-surface: #252A2E;           /* Superficie de tarjetas/paneles */
-    --color-surface-strong: #020020;    /* Superficie muy oscura (casi negra con tono azul) */
+    --color-surface-strong: #11293a;    /* Superficie muy oscura (casi negra con tono azul) */
 
     --color-primary: #1cb698;           /* Color principal (verde-turquesa) */
     --color-accent: #44a4c2;            /* Color de acento (azul claro) */
     --color-accent-soft: #add8e6;       /* Acento suave (azul muy claro) */
+
+    /* Bloques sólidos: cara, canto y borde */
+    --bloque: #11293a;
+    --bloque-canto: #050e14;
+    --bloque-borde: #26495c;
 
     --color-text: #ffffff;              /* Texto principal (blanco) */
     --color-text-muted: #ccc;           /* Texto secundario/atenuado (gris) */
@@ -188,7 +193,7 @@ section[id] {
 .inicio {
     min-height: calc(100vh - 75px); /* Altura mínima descontando el header */
     height: auto;
-    background: linear-gradient(to top, rgba(30, 35, 38, 0.8), rgba(30, 35, 38, 0.9)), url(../img/Mun.jpg);
+    background: #0a1a24;
     background-size: cover;
     background-repeat: no-repeat;
     height: 100vh;                  /* Ocupa toda la altura de la pantalla */
@@ -210,7 +215,7 @@ section[id] {
 /* Foto de perfil circular con borde */
 .inicio .contenido-banner img {
     margin-top: 40px;
-    border: 10px solid #030031;
+    border: 10px solid #1b7f97;
     display: block;
     width: 80%;
     margin: auto;
@@ -335,7 +340,7 @@ section[id] {
 .sobremi .fila .contenedor-intereses .interes {
     width: 100px;
     height: 100px;
-    background-color: #030031;
+    background-color: #1b7f97;
     border-radius: 10px;
     margin: 0 15px 15px 0;
     display: flex;
@@ -528,7 +533,7 @@ section[id] {
     padding: 18px 22px;
     border-radius: 22px;
     border: 1px solid rgba(68, 164, 194, 0.22);
-    background: linear-gradient(180deg, rgba(15, 52, 84, 0.82), rgba(8, 29, 48, 0.96));
+    background: var(--bloque);
     box-shadow: 0 18px 36px rgba(0, 0, 0, 0.16);
     display: flex;
     align-items: center;
@@ -606,7 +611,7 @@ section[id] {
 .curriculum .fila .item {
     padding: 24px;
     margin-bottom: 30px;
-    background: linear-gradient(180deg, rgba(10, 39, 61, 0.96), rgba(6, 23, 36, 0.98));
+    background: var(--bloque);
     border: 1px solid rgba(68, 164, 194, 0.18);
     border-radius: 20px;
     box-shadow: 0 16px 32px rgba(0, 0, 0, 0.18);
@@ -644,7 +649,7 @@ section[id] {
     align-items: center;
     justify-content: center;
     flex-shrink: 0;                 /* No se encoge si el contenido es largo */
-    background: linear-gradient(180deg, rgba(68, 164, 194, 0.22), rgba(28, 182, 152, 0.18));
+    background: #17566a;
     color: var(--color-accent-soft);
     border: 1px solid rgba(173, 216, 230, 0.18);
     font-size: 20px;
@@ -882,11 +887,11 @@ section[id] {
 }
 
 /* Overlay que aparece encima de la imagen al hacer hover:
-   gradiente de arriba a abajo (transparente → negro) para legibilidad del texto */
+   fondo oscuro sólido para legibilidad del texto */
 .portfolio .proyecto .overlay {
     position: absolute;
     inset: 0;                       /* Cubre todo el elemento padre */
-    background: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.9));
+    background: rgba(4, 16, 26, 0.85);
     display: flex;
     flex-direction: column;
     justify-content: flex-end;      /* Texto pegado a la parte inferior */
@@ -936,7 +941,7 @@ section[id] {
 
 /* Al hover del enlace: degradado oscuro y texto negro */
 .portfolio .overlay a:hover {
-    background: linear-gradient(120deg, var(--color-primary), var(--color-surface-strong));
+    background: var(--color-primary);
     color: #000;
 }
 
@@ -1373,7 +1378,7 @@ section[id] {
 
 /* Página independiente de proyectos con degradado de fondo y padding amplio */
 .proyectos-page {
-    background: linear-gradient(135deg, var(--color-bg-mid) 0%, var(--color-bg-dark) 100%);
+    background: var(--color-bg-dark);
     color: var(--color-text);
     padding: 120px 20px 80px;       /* Padding superior grande por el header fijo */
     min-height: 100vh;
@@ -1389,7 +1394,7 @@ section[id] {
     left: 0;
     right: 0;
     height: 400px;
-    background: radial-gradient(circle at 20% 50%, rgba(28, 182, 152, 0.1), transparent 70%);
+    background: none;
     pointer-events: none;           /* No bloquea los clics del usuario */
 }
 
@@ -1406,10 +1411,10 @@ section[id] {
 .proyectos-page h1 {
     font-size: 56px;
     margin-bottom: 20px;
-    background: linear-gradient(135deg, #fff, var(--color-accent-soft));
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent; /* Hace visible el degradado en el texto */
+    background: none;
+    
+    
+     /* Hace visible el degradado en el texto */
     animation: fadeInUp 0.8s ease;
 }
 
@@ -1460,7 +1465,7 @@ section[id] {
 
 /* Botón activo: degradado sólido verde-azul con sombra */
 .filtros .activo {
-    background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+    background: var(--color-primary);
     border-color: transparent;
     color: #000;
     box-shadow: 0 4px 15px rgba(28, 182, 152, 0.3);
@@ -1488,7 +1493,7 @@ section[id] {
 
 /* Tarjeta de proyecto: degradado oscuro, esquinas redondeadas y border sutil */
 .card-proyecto {
-    background: linear-gradient(180deg, rgba(15, 52, 84, 0.95), rgba(8, 29, 48, 0.98));
+    background: var(--bloque);
     border-radius: 20px;
     overflow: hidden;
     transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease, border-color 0.4s ease, opacity 0.55s ease;
@@ -1507,7 +1512,7 @@ section[id] {
     left: 0;
     right: 0;
     height: 4px;
-    background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+    background: none;
     transform: scaleX(0);           /* Escalada a 0 horizontalmente = invisible */
     transition: transform 0.4s ease;
 }
@@ -1636,7 +1641,7 @@ section[id] {
     left: -100%;
     width: 100%;
     height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    background: none;
     transition: left 0.5s ease;
 }
 
@@ -1647,7 +1652,7 @@ section[id] {
 
 /* Al hover: fondo degradado verde-azul y texto negro */
 .acciones a:hover {
-    background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+    background: var(--color-primary);
     border-color: transparent;
     color: #000;
     transform: translateY(-2px);
@@ -1784,7 +1789,7 @@ button:focus-visible,
 
 /* Sección con imagen de fondo (igual al inicio) y overlay oscuro */
 .contacto {
-    background: linear-gradient(to top, rgba(30, 35, 38, 0.85), rgba(30, 35, 38, 0.95)), url(../img/Mun.jpg);
+    background: #0a1a24;
     background-size: cover;
     background-repeat: no-repeat;
     min-height: 100vh;
@@ -1933,7 +1938,7 @@ button:focus-visible,
 
 /* Footer con degradado oscuro y borde superior sutil */
 footer {
-    background: linear-gradient(180deg, #07111a 0%, #081d30 55%, #0a1724 100%);
+    background: #071319;
     color: var(--color-text);
     padding: 50px 0 30px 0;
     text-align: center;
@@ -1989,7 +1994,7 @@ footer .arriba {
 /* Contenedor del pie de página con degradado igual al footer */
 .pie-pagina {
     width: 100%;
-    background: linear-gradient(180deg, #07111a 0%, #081d30 55%, #0a1724 100%);
+    background: #071319;
 }
 
 /* Grid de tres columnas para el pie de página */
@@ -2006,7 +2011,7 @@ footer .arriba {
 
 /* Tarjeta de cada columna del footer: oscura con borde y sombra */
 .pie-pagina .grupo-1 .box {
-    background: linear-gradient(180deg, rgba(6, 28, 44, 0.92), rgba(5, 20, 32, 0.96));
+    background: var(--bloque);
     border: 1px solid rgba(68, 164, 194, 0.16);
     box-shadow: 0 14px 32px rgba(0, 0, 0, 0.24);
     border-radius: 20px;
@@ -2017,7 +2022,7 @@ footer .arriba {
 
 /* Variante de la tarjeta de marca: fondo y borde más oscuros/verdes */
 .pie-pagina .grupo-1 .box-brand {
-    background: linear-gradient(180deg, rgba(15, 52, 84, 0.98), rgba(5, 20, 32, 0.98));
+    background: var(--bloque);
     border-color: rgba(28, 182, 152, 0.24);
 }
 
@@ -2371,7 +2376,7 @@ footer .arriba {
         position: static;
         opacity: 1;
         min-height: 180px;
-        background: linear-gradient(180deg, rgba(4, 16, 26, 0.08), rgba(4, 16, 26, 0.96));
+        background: rgba(4, 16, 26, 0.85);
     }
 
     /* El enlace ocupa todo el ancho para facilitar el toque */
@@ -2644,7 +2649,7 @@ nav ul li a.active {
     align-items: center;
     gap: 12px;
     padding: 14px 32px;
-    background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+    background: var(--color-primary);
     color: #000;
     text-decoration: none;
     border-radius: 50px;
@@ -2728,7 +2733,7 @@ body {
 /* ============================= */
 
 .proyecto-destacado {
-    background: linear-gradient(135deg, rgba(15, 52, 84, 0.96) 0%, rgba(8, 29, 48, 0.98) 100%);
+    background: var(--bloque);
     border: 1px solid rgba(28, 182, 152, 0.36);
     border-radius: 22px;
     padding: 28px;
@@ -2750,7 +2755,7 @@ body {
     left: 0;
     right: 0;
     height: 4px;
-    background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+    background: none;
 }
 
 .destacado-media {
@@ -2916,7 +2921,7 @@ body {
 }
 
 .destacado-btn-principal {
-    background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+    background: var(--color-primary);
     color: #03131d;
     border: 1px solid transparent;
 }
@@ -3017,7 +3022,7 @@ body {
 }
 
 .educokrea-tab.activo {
-    background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+    background: var(--color-primary);
     color: #03131d;
     border-color: transparent;
 }
@@ -3261,7 +3266,7 @@ body {
     bottom: -2px;
     width: 100%;
     height: 2px;
-    background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+    background: var(--color-primary);
     border-radius: 999px;
     transform: scaleX(0);
     transform-origin: left;
@@ -3452,7 +3457,7 @@ footer .arriba:hover {
 /* ============================= */
 
 .detalle-page {
-    background: linear-gradient(180deg, var(--color-bg-dark) 0%, var(--color-bg-mid) 45%, var(--color-bg-dark) 100%);
+    background: var(--color-bg-dark);
     color: var(--color-text);
     min-height: calc(100vh - 75px);
     padding: 36px 20px 80px;
@@ -3502,7 +3507,7 @@ footer .arriba:hover {
 }
 
 .detalle-hero {
-    background: linear-gradient(135deg, rgba(15, 52, 84, 0.94) 0%, rgba(8, 29, 48, 0.98) 100%);
+    background: var(--bloque);
     border: 1px solid rgba(28, 182, 152, 0.32);
     border-radius: 22px;
     padding: 32px;
@@ -3519,7 +3524,7 @@ footer .arriba:hover {
     left: 0;
     right: 0;
     height: 4px;
-    background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+    background: none;
 }
 
 .detalle-hero h1 {
@@ -3545,7 +3550,7 @@ footer .arriba:hover {
 
 /* Galería principal interactiva */
 .detalle-galeria-wrap {
-    background: linear-gradient(180deg, rgba(10, 36, 58, 0.92), rgba(6, 22, 36, 0.98));
+    background: var(--bloque);
     border: 1px solid rgba(173, 216, 230, 0.18);
     border-radius: 22px;
     padding: 20px;
@@ -3670,7 +3675,7 @@ footer .arriba:hover {
 }
 
 .detalle-bloque {
-    background: linear-gradient(180deg, rgba(11, 41, 66, 0.92), rgba(7, 25, 42, 0.97));
+    background: var(--bloque);
     border: 1px solid rgba(68, 164, 194, 0.2);
     border-radius: 20px;
     padding: 26px;
@@ -3854,7 +3859,7 @@ footer .arriba:hover {
 }
 
 .btn-detalle:hover {
-    background: linear-gradient(135deg, var(--color-primary), var(--color-accent)) !important;
+    background: var(--color-primary) !important;
     border-color: transparent !important;
     color: #03131d !important;
 }
@@ -3923,7 +3928,7 @@ footer .arriba:hover {
 
 /* Superficies sobrias fieles a la paleta original (#081d30 / #0f3454) */
 .proyecto-destacado {
-    background: #0b243b;
+    background: var(--bloque);
     border: 1px solid rgba(173, 216, 230, 0.16);
     border-radius: 16px;
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
@@ -4064,7 +4069,7 @@ footer .arriba:hover {
 
 /* Tarjetas del catálogo más fieles a tu diseño original */
 .card-proyecto {
-    background: #0b243b;
+    background: var(--bloque);
     border-radius: 14px;
     border: 1px solid rgba(173, 216, 230, 0.14);
     box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
@@ -4108,7 +4113,7 @@ footer .arriba:hover {
 
 /* Página individual proyecto.html: mismo lenguaje sobrio y limpio */
 .detalle-hero {
-    background: #0b243b;
+    background: var(--bloque);
     border: 1px solid rgba(173, 216, 230, 0.16);
     border-radius: 16px;
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
@@ -4116,14 +4121,14 @@ footer .arriba:hover {
 
 .detalle-galeria-wrap,
 .detalle-bloque {
-    background: #0b243b;
+    background: var(--bloque);
     border: 1px solid rgba(173, 216, 230, 0.14);
     border-radius: 16px;
     box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
 }
 
 .pag-card {
-    background: #0b243b;
+    background: var(--bloque);
     border: 1px solid rgba(173, 216, 230, 0.16);
     border-radius: 12px;
 }

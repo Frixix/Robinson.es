@@ -22,6 +22,7 @@ Para cambiar cuáles proyectos llevan tarjeta grande, editar `PROYECTOS_FOCO` en
 - Proyectos de primero, con foco en cinco y los demás en una lista corta
 - Capturas reales: se quitaron cuatro imágenes que eran montajes
 - Menú móvil accesible e imágenes más livianas
+- Textura de bloques en `img/textura/`, tarjetas y botones con canto. Regla de estilo: colores sólidos, sin degradados
 - Estilos nuevos en `styles/dinamico.css`; `html/proyectos.html` lleva a la página principal
 - Ficha de la ruleta reescrita y proyecto SIRCD agregado
 
