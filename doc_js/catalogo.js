@@ -1,5 +1,5 @@
 // =============================
-// AVANCES Y CATÁLOGO DE LA PORTADA
+// PROYECTOS Y AVANCES DE LA PORTADA
 // Se dibujan con los datos de proyectos-data.js
 // =============================
 
@@ -8,7 +8,6 @@
     const avance = window.PROYECTOS_AVANCE || {};
     const orden = (window.PROYECTOS_ORDEN || []).filter(id => catalogo[id]);
     const sinMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const VISIBLES = 6;
 
     const ESTADOS = {
         produccion: 'En producción',
@@ -19,7 +18,6 @@
 
     const esc = (t) => String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     const fecha = (f, opciones) => new Date(`${f}T12:00:00`).toLocaleDateString('es-CO', opciones).replace(/ de /g, ' ').replace('.', '');
-    const mes = (f) => fecha(f, { month: 'short', year: 'numeric' });
     const dia = (f) => fecha(f, { day: 'numeric', month: 'short', year: 'numeric' });
     const enlace = (id) => `./proyecto.html?id=${encodeURIComponent(id)}`;
     const estado = (id) => {
@@ -74,69 +72,44 @@
             </a></li>`).join('');
     }
 
-    // ── Catálogo ──
-    const grid = document.getElementById('grid-proyectos');
-    if (!grid) return;
-    const ids = orden.filter(id => id !== 'educokrea');
+    // ── Proyectos con más trabajo ──
+    const foco = window.PROYECTOS_FOCO || {};
+    const demoDe = (p) => (p.enlaces || []).find(e => !e.url.includes('github.com/'));
+    const codigoDe = (p) => (p.enlaces || []).find(e => e.url.includes('github.com/'));
+    const externo = (e, texto, titulo, clase = '') => e ? `<a class="${clase}" href="${esc(e.url)}" target="_blank" rel="noopener noreferrer" aria-label="${texto}: ${esc(titulo)}">${texto}</a>` : '';
 
-    grid.innerHTML = ids.map(id => {
-        const p = catalogo[id];
-        const a = avance[id] || {};
-        const ultimo = a.avances?.[0];
-        const demo = (p.enlaces || []).find(e => !e.url.includes('github.com/'));
-        const codigo = (p.enlaces || []).find(e => e.url.includes('github.com/'));
-        return `
-        <article class="card-proyecto" data-id="${esc(id)}" data-categoria="${esc(a.filtros)}" style="view-transition-name: p-${esc(id)}">
-            <a class="card-img" href="${enlace(id)}" tabindex="-1" aria-hidden="true">
-                <img src="./${esc(p.imagenes[0].src)}" alt="" loading="lazy" decoding="async">
-                ${estado(id)}
-            </a>
-            <div class="card-content">
-                <h3><a class="card-title-link" href="${enlace(id)}">${esc(p.titulo)}</a></h3>
-                <p>${esc(a.corto || p.subtitulo)}</p>
-                <div class="tecnologias">${p.tecnologias.slice(0, 4).map(t => `<span class="tech-pill ${esc(t.clase)}"><i class="${esc(t.icono)}" aria-hidden="true"></i> ${esc(t.nombre)}</span>`).join('')}</div>
-                ${ultimo ? `<p class="ultimo"><time datetime="${esc(ultimo.fecha)}">${esc(mes(ultimo.fecha))}</time> ${esc(ultimo.texto)}</p>` : ''}
-                <div class="acciones">
-                    <a href="${enlace(id)}" class="btn-detalle" aria-label="Detalle de ${esc(p.titulo)}">Detalle</a>
-                    ${demo ? `<a href="${esc(demo.url)}" class="btn-demo" target="_blank" rel="noopener noreferrer" aria-label="Abrir ${esc(p.titulo)}">Abrir</a>` : ''}
-                    ${codigo ? `<a href="${esc(codigo.url)}" class="btn-code" target="_blank" rel="noopener noreferrer" aria-label="Código de ${esc(p.titulo)}">Código</a>` : ''}
+    const focos = document.getElementById('focos');
+    if (focos) {
+        focos.innerHTML = Object.keys(foco).filter(id => catalogo[id]).map(id => {
+            const p = catalogo[id];
+            return `
+            <article class="foco">
+                <a class="foco__img" href="${enlace(id)}" tabindex="-1" aria-hidden="true">
+                    <img src="./${esc(p.imagenes[0].src)}" alt="" width="1280" height="800" loading="lazy" decoding="async">
+                </a>
+                <div class="foco__info">
+                    ${estado(id)}
+                    <h3><a href="${enlace(id)}">${esc(p.titulo)}</a></h3>
+                    <p>${esc(foco[id].problema)}</p>
+                    <ul>${foco[id].datos.map(d => `<li>${esc(d)}</li>`).join('')}</ul>
+                    <p class="tecno">${p.tecnologias.slice(0, 3).map(t => esc(t.nombre)).join(', ')}</p>
+                    <div class="foco__acciones">
+                        <a href="${enlace(id)}" class="foco__caso" aria-label="Ver el caso: ${esc(p.titulo)}">Ver el caso</a>
+                        ${externo(demoDe(p), 'Abrir', p.titulo)}
+                        ${externo(codigoDe(p), 'Código', p.titulo)}
+                    </div>
                 </div>
-            </div>
-        </article>`;
-    }).join('');
+            </article>`;
+        }).join('');
+    }
 
-    const cards = [...grid.children];
-    const botones = [...document.querySelectorAll('.filtro-btn')];
-    const contador = document.getElementById('contador-proyectos');
-    const verMas = document.getElementById('ver-mas');
-    let filtro = 'todos';
-    let todos = false;
-
-    const aplicar = () => {
-        const cumplen = cards.filter(c => filtro === 'todos' || c.dataset.categoria.split(' ').includes(filtro));
-        const ver = todos || filtro !== 'todos' ? cumplen : cumplen.slice(0, VISIBLES);
-        cards.forEach(c => { c.hidden = !ver.includes(c); });
-        contador.textContent = ver.length === cards.length ? `${cards.length} proyectos` : `${ver.length} de ${cards.length} proyectos`;
-        verMas.hidden = ver.length === cumplen.length;
-        verMas.textContent = `Ver los otros ${cumplen.length - ver.length}`;
-        botones.forEach(b => {
-            const activo = b.dataset.filter === filtro;
-            b.classList.toggle('activo', activo);
-            b.setAttribute('aria-pressed', String(activo));
-        });
-    };
-
-    const cambiar = () => {
-        cards.forEach(c => { c.style.transitionDelay = '0ms'; c.classList.add('is-visible'); });
-        if (document.startViewTransition && !sinMovimiento) document.startViewTransition(aplicar);
-        else aplicar();
-    };
-
-    botones.forEach(b => b.addEventListener('click', () => { filtro = b.dataset.filter; cambiar(); }));
-    verMas.addEventListener('click', () => {
-        todos = true;
-        cambiar();
-        cards[VISIBLES]?.querySelector('.card-title-link').focus({ preventScroll: true });
-    });
-    aplicar();
+    // ── Los demás, en lista corta ──
+    const otros = document.getElementById('lista-otros');
+    if (otros) {
+        otros.innerHTML = orden.filter(id => id !== 'educokrea' && !foco[id]).map(id => `
+            <li><a href="${enlace(id)}">
+                <strong>${esc(catalogo[id].titulo)}</strong>
+                <span>${esc(avance[id]?.corto || catalogo[id].subtitulo)}</span>
+            </a></li>`).join('');
+    }
 })();

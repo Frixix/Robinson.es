@@ -23,11 +23,12 @@ window.PROYECTOS_CATALOGO = {
             "15 módulos en uso real: gestión documental, recursos de aula, observador estudiantil (Ley 1620), inclusión PIAR (Decreto 1421), bóveda con doble factor y escala SIEE.",
             "Arquitectura multi-tenant con roles para rectoría, administración y docentes protegida con seguridad a nivel de fila (RLS) en PostgreSQL.",
             "Portal institucional construido en React 19, Vite, Tailwind CSS y React Router con diseño responsive.",
+            "171 pruebas automáticas que revisan actas, notas, permisos y documentos.",
             "Mantenimiento directo y mejoras continuas junto al equipo administrativo y docente del colegio."
         ],
         enlaces: [
             { label: "Web oficial", url: "https://www.educokrea.com/", icono: "fa-solid fa-globe", tipo: "principal" },
-            { label: "Probar demo", url: "https://demo.educokrea.com/", icono: "fa-solid fa-play", tipo: "secundario" },
+            { label: "Ver los 15 módulos", url: "https://www.educokrea.com/modulos", icono: "fa-solid fa-table-cells-large", tipo: "secundario" },
             { label: "Colegio en producción", url: "https://gimnasiomartingaleano.educokrea.com/", icono: "fa-solid fa-school", tipo: "secundario" }
         ],
         imagenes: [
@@ -57,7 +58,7 @@ window.PROYECTOS_CATALOGO = {
                 icono: "fa-solid fa-play",
                 titulo: "Entorno Demo",
                 dominio: "demo.educokrea.com",
-                descripcion: "Versión pública con datos de prueba para recorrer los 15 módulos sin tocar información real.",
+                descripcion: "Colegio de prueba, sin información real. Se entra con clave: escríbeme y te la comparto.",
                 url: "https://demo.educokrea.com/",
                 cta: "Abrir demo"
             },
@@ -212,8 +213,8 @@ supabase/migrations/ → 18 tablas + 60 políticas RLS (PostgreSQL 16)
         ],
         imagenes: [
             {
-                src: "img/proyectos/FootballProbabilistico/portada.png",
-                descripcion: "Vista del simulador probabilístico con probabilidades 1X2 y marcadores más probables."
+                src: "img/proyectos/FootballProbabilistico/interfaz.jpg",
+                descripcion: "Interfaz real en React, con equipos inventados y probabilidades calculadas por el modelo."
             }
         ],
         arquitecturaTitulo: "Arquitectura del sistema",
@@ -314,12 +315,7 @@ frontend/ (React 19 + Vite)     → Cartelera de ligas y simulador`
         enlaces: [
             { label: "Ver código en GitHub", url: "https://github.com/Frixix/Alma-Vida", icono: "fa-brands fa-github", tipo: "principal" }
         ],
-        imagenes: [
-            {
-                src: "img/proyectos/AlmaVida/portada.png",
-                descripcion: "Vista del módulo de registro y seguimiento de pacientes de IPS Alma Vida."
-            }
-        ],
+        imagenes: [],
         arquitecturaTitulo: "Estructura MVC",
         arquitecturaCodigo:
 `config/database.php     → Conexión PDO a MySQL
@@ -353,12 +349,7 @@ index.php               → Front Controller (enrutador único)`
         enlaces: [
             { label: "Ver código en GitHub", url: "https://github.com/Frixix/TaskQuest", icono: "fa-brands fa-github", tipo: "principal" }
         ],
-        imagenes: [
-            {
-                src: "img/proyectos/TaskQuest/portada.png",
-                descripcion: "Vista de misiones, barra de experiencia y progreso por nivel en TaskQuest."
-            }
-        ]
+        imagenes: []
     },
 
     masterwash: {
@@ -411,12 +402,7 @@ index.php               → Front Controller (enrutador único)`
         enlaces: [
             { label: "Ver código en GitHub", url: "https://github.com/Frixix/telegram-dev", icono: "fa-brands fa-github", tipo: "principal" }
         ],
-        imagenes: [
-            {
-                src: "img/proyectos/TelegramDev/portada.png",
-                descripcion: "Telegram Dev Agent — Automatización de desarrollo y despliegue desde el celular."
-            }
-        ],
+        imagenes: [],
         arquitecturaTitulo: "Flujo del sistema",
         arquitecturaCodigo:
 `Telegram (Celular)
@@ -584,21 +570,23 @@ fecha`
         titulo: "SIRCD",
         subtitulo: "Reserva de canchas deportivas en web, celular y escritorio",
         badge: "Trabajo en equipo · CUN",
-        fecha: "Nov. 2026 – Actualidad",
+        fecha: "Nov. – Dic. 2026",
         resumen:
-            "Sistema de reserva de canchas deportivas para la clase de Arquitectura de Software. El equipo lo construye en tres aplicaciones que comparten la misma base de datos MySQL: web en PHP, móvil en Kotlin y escritorio en Python. Yo desarrollo la aplicación de escritorio.",
+            "Sistema de reserva de canchas deportivas para la clase de Arquitectura de Software, hecho entre cuatro personas. Son tres aplicaciones que comparten una sola base de datos en Supabase: web en PHP, móvil en Kotlin y escritorio en Python. Yo desarrollé la aplicación de escritorio y los scripts de la base en Supabase.",
         tecnologias: [
             { nombre: "Python", clase: "tech-python", icono: "fa-brands fa-python" },
             { nombre: "CustomTkinter", clase: "tech-tkinter", icono: "fa-regular fa-window-maximize" },
-            { nombre: "MySQL", clase: "tech-sqlite", icono: "fa-solid fa-database" }
+            { nombre: "PostgreSQL (Supabase)", clase: "tech-supabase", icono: "fa-solid fa-database" }
         ],
         caracteristicas: [
-            "Aplicación de escritorio con ingreso, escenarios, reservas, tarifas y reportes.",
-            "Vistas distintas para usuarios y administradores, y exportación de reportes a CSV.",
-            "Arquitectura compartida con las aplicaciones web y móvil del equipo."
+            "Aplicación de escritorio con ingreso, escenarios, reservas, tarifas y reportes, entregada como ejecutable de Windows.",
+            "Reintentos de conexión y modo local cuando no hay base de datos.",
+            "Bloqueo de horas pasadas al reservar.",
+            "Una sola base de datos para las tres aplicaciones, con diagramas de contexto, contenedores, capas y despliegue."
         ],
         enlaces: [
-            { label: "Ver código en GitHub", url: "https://github.com/Frixix/Entregable_Arquitectura_De_Software", icono: "fa-brands fa-github", tipo: "principal" }
+            { label: "Abrir la web del equipo", url: "https://sircd-canchas.vercel.app", icono: "fa-solid fa-eye", tipo: "principal" },
+            { label: "Ver código en GitHub", url: "https://github.com/Frixix/Entregable_Arquitectura_De_Software", icono: "fa-brands fa-github", tipo: "secundario" }
         ],
         imagenes: [
             { src: "img/proyectos/SIRCD/escritorio.jpg", descripcion: "Escenarios deportivos en la aplicación de escritorio, con datos de demostración." },
@@ -607,28 +595,50 @@ fecha`
     }
 };
 
-// Orden del catálogo. EducoKrea va aparte, como proyecto principal.
+// Orden general. EducoKrea va aparte, como proyecto principal.
 window.PROYECTOS_ORDEN = [
-    "educokrea", "ruvikairu", "rullet-2026", "sircd", "football", "evalix", "solven", "almavida",
-    "factura", "notestack", "taskquest", "blackblade", "inventario", "masterwash", "telegramdev"
+    "educokrea", "ruvikairu", "rullet-2026", "sircd", "football", "solven", "evalix", "almavida",
+    "notestack", "factura", "inventario", "blackblade", "taskquest", "masterwash", "telegramdev"
 ];
+
+// Los que llevan tarjeta grande en la portada. Los datos salen de cada repositorio.
+window.PROYECTOS_FOCO = {
+    ruvikairu: {
+        problema: "Las familias no saben dónde va la ruta del colegio ni cuándo llega.",
+        datos: ["18 tablas y 60 reglas de acceso", "Web y app móvil en Flutter", "Demo abierta, sin registro"]
+    },
+    "rullet-2026": {
+        problema: "Saber si una ruleta está desviada de verdad o si solo es suerte.",
+        datos: ["16 ruletas en vivo analizadas", "Unas 800.000 tiradas públicas", "Calibrado con simulaciones"]
+    },
+    sircd: {
+        problema: "Reservar una cancha desde la web, el celular o el computador, sin cruces.",
+        datos: ["3 apps, una sola base de datos", "Equipo de 4 personas", "Yo hice la app de escritorio"]
+    },
+    football: {
+        problema: "Estimar un partido con un modelo que se pueda revisar, no con corazonadas.",
+        datos: ["Poisson con ajuste Dixon-Coles", "22 pruebas en Python", "Mide sus propios aciertos"]
+    }
+};
 
 // =============================
 // ESTADO Y AVANCES
 // Para actualizar un proyecto, agrega su avance aquí (fecha AAAA-MM-DD).
-// Aparece solo en la portada, en su tarjeta y en su página.
+// Aparece solo en la portada, en Últimos avances y en su página.
 // estado: "produccion" | "vivo" | "desarrollo" | "codigo"
 // =============================
 window.PROYECTOS_AVANCE = {
     educokrea: {
-        estado: "produccion", filtros: "react fullstack web",
+        estado: "produccion",
         avances: [
+            { fecha: "2026-12-30", texto: "Al exportar el archivo del Decreto 1075 ya no se repiten documentos." },
+            { fecha: "2026-12-29", texto: "Botones más fáciles de tocar en el celular." },
             { fecha: "2026-12-26", texto: "Los documentos salen en formato APA y se leen completos en el celular." },
-            { fecha: "2026-12-25", texto: "La agenda del colegio se puede ver en Google Calendar." }
+            { fecha: "2026-12-26", texto: "La agenda del colegio se puede ver en Google Calendar." }
         ]
     },
     ruvikairu: {
-        estado: "vivo", filtros: "react fullstack web",
+        estado: "vivo",
         corto: "Rutas escolares en vivo para el celular: mapa para la familia y modo conductor con GPS real y lector QR.",
         avances: [
             { fecha: "2026-12-28", texto: "Modo conductor con GPS real, lector QR y registro en un toque." },
@@ -637,7 +647,7 @@ window.PROYECTOS_AVANCE = {
         ]
     },
     "rullet-2026": {
-        estado: "vivo", filtros: "web javascript",
+        estado: "vivo",
         corto: "Estadística para saber si una ruleta física está desviada, con un radar que analiza 16 ruletas en vivo.",
         avances: [
             { fecha: "2026-12-28", texto: "Registro de tiradas de un solo toque, con opción de deshacer." },
@@ -646,12 +656,15 @@ window.PROYECTOS_AVANCE = {
         ]
     },
     sircd: {
-        estado: "desarrollo", filtros: "python fullstack",
+        estado: "vivo",
         corto: "Reserva de canchas en web, celular y escritorio, hecha en equipo. Yo desarrollo la app de escritorio.",
-        avances: [{ fecha: "2026-12-14", texto: "App de escritorio compilada y conectada con la base de datos." }]
+        avances: [
+            { fecha: "2026-12-29", texto: "Web y API publicadas; las tres apps usan la misma base en Supabase." },
+            { fecha: "2026-12-14", texto: "Interfaz gráfica de la app de escritorio y conexión con la base de datos." }
+        ]
     },
     football: {
-        estado: "codigo", filtros: "react python fullstack",
+        estado: "codigo",
         corto: "Probabilidades de partidos con modelos Poisson y Dixon-Coles, pruebas en Pytest e interfaz en React.",
         avances: [
             { fecha: "2026-10-15", texto: "Búsqueda global de equipos y soporte para varios grupos." },
@@ -659,12 +672,12 @@ window.PROYECTOS_AVANCE = {
         ]
     },
     evalix: {
-        estado: "vivo", filtros: "react fullstack web javascript",
+        estado: "vivo",
         corto: "Registro de estudiantes, actividades y notas, con promedios automáticos e importación desde CSV.",
         avances: [{ fecha: "2026-05-08", texto: "Sincronización de las notas con Supabase." }]
     },
     solven: {
-        estado: "vivo", filtros: "web javascript fullstack",
+        estado: "vivo",
         corto: "Finanzas personales en pesos colombianos: ingresos, gastos, metas del mes y sincronización en la nube.",
         avances: [
             { fecha: "2026-05-30", texto: "Ingreso con cuenta de Google." },
@@ -672,42 +685,42 @@ window.PROYECTOS_AVANCE = {
         ]
     },
     almavida: {
-        estado: "codigo", filtros: "web fullstack",
+        estado: "codigo",
         corto: "Gestión de pacientes para una IPS en PHP con patrón MVC, MySQL y consultas preparadas.",
         avances: [{ fecha: "2026-09-13", texto: "Primera versión publicada." }]
     },
     factura: {
-        estado: "vivo", filtros: "web javascript",
+        estado: "vivo",
         corto: "Facturas en PDF desde el navegador, con IVA del 19 %, datos del cliente y pagos en COP.",
         avances: [{ fecha: "2026-01-25", texto: "Fecha automática y datos para facturación electrónica." }]
     },
     notestack: {
-        estado: "vivo", filtros: "web javascript",
+        estado: "vivo",
         corto: "Cuadernos y notas con búsqueda y guardado automático, en JavaScript puro y por capas.",
         avances: [{ fecha: "2026-04-10", texto: "El panel de notas se puede ocultar o mostrar." }]
     },
     taskquest: {
-        estado: "codigo", filtros: "react web javascript",
+        estado: "codigo",
         corto: "Tus tareas como misiones de un RPG: ganas experiencia, subes de nivel y desbloqueas logros.",
         avances: [{ fecha: "2026-04-21", texto: "Logros y sonido al subir de nivel." }]
     },
     blackblade: {
-        estado: "vivo", filtros: "web javascript",
+        estado: "vivo",
         corto: "Sitio para barberías con servicios, galería, mapa y citas por WhatsApp.",
         avances: [{ fecha: "2026-03-31", texto: "Versión 1 terminada." }]
     },
     inventario: {
-        estado: "codigo", filtros: "python",
+        estado: "codigo",
         corto: "Inventario de escritorio en Python y SQLite: entradas, salidas, historial y reportes en Excel.",
         avances: [{ fecha: "2026-03-03", texto: "Nueva interfaz gráfica y corrección del arranque." }]
     },
     masterwash: {
-        estado: "codigo", filtros: "web javascript",
+        estado: "codigo",
         corto: "Sitio para un lavadero de autos y motos, con un tema visual para cada uno.",
         avances: [{ fecha: "2026-04-02", texto: "Primera versión del sitio." }]
     },
     telegramdev: {
-        estado: "codigo", filtros: "web javascript",
+        estado: "codigo",
         corto: "Prototipo para manejar repositorios y despliegues desde Telegram, con el celular.",
         avances: [{ fecha: "2026-05-21", texto: "Se definió el trabajo de cada agente." }]
     }

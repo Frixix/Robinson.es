@@ -24,29 +24,6 @@ function seleccionar() {
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") seleccionar(); });
 
 // =============================
-// PESTAÑAS CONTEXTUALES EDUCOKREA
-// =============================
-
-document.querySelectorAll('.educokrea-extra').forEach(bloque => {
-    const tabs = bloque.querySelectorAll('.educokrea-tab');
-    const panels = bloque.querySelectorAll('.educokrea-panel');
-
-    tabs.forEach(tab => {
-        tab.addEventListener('click', () => {
-            const target = tab.getAttribute('data-panel');
-            tabs.forEach(t => {
-                const active = t === tab;
-                t.classList.toggle('activo', active);
-                t.setAttribute('aria-selected', String(active));
-            });
-            panels.forEach(panel => {
-                panel.classList.toggle('activo', panel.getAttribute('data-panel') === target);
-            });
-        });
-    });
-});
-
-// =============================
 // SCROLL HEADER & SECCIÓN ACTIVA
 // =============================
 
@@ -94,7 +71,9 @@ const revealSelectores = [
     '.curriculum .item',
     '.portfolio h2',
     '.avances',
-    '.proyecto-destacado',
+    '.principal',
+    '.foco',
+    '.otros',
     '.contacto h2',
     '.contacto .col'
 ];

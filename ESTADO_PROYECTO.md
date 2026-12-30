@@ -10,15 +10,18 @@ Construir y mejorar un portafolio web personal que sirva para presentar el perfi
 
 1. Abrir `doc_js/proyectos-data.js` y buscar `PROYECTOS_AVANCE`.
 2. Agregar una línea al comienzo de `avances` del proyecto: `{ fecha: "AAAA-MM-DD", texto: "Qué se hizo." }`.
-3. Subir el cambio. La portada, "Últimos avances", la tarjeta y la página del proyecto se actualizan solas.
+3. Subir el cambio. La portada, "Últimos avances" y la página del proyecto se actualizan solas.
+
+Para cambiar cuáles proyectos llevan tarjeta grande, editar `PROYECTOS_FOCO` en el mismo archivo.
 
 ## Lo que ya se ha hecho
 
 ### Diciembre de 2026
 
 - Portada nueva con el avance más reciente, y sección "Últimos avances"
-- Catálogo generado desde `proyectos-data.js`, con estado y última mejora de cada proyecto
-- Filtros animados, menú móvil accesible e imágenes más livianas
+- Proyectos de primero, con foco en cinco y los demás en una lista corta
+- Capturas reales: se quitaron cuatro imágenes que eran montajes
+- Menú móvil accesible e imágenes más livianas
 - Estilos nuevos en `styles/dinamico.css`; `html/proyectos.html` lleva a la página principal
 - Ficha de la ruleta reescrita y proyecto SIRCD agregado
 

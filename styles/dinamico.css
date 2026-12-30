@@ -1,5 +1,5 @@
 /* =============================
-   PORTADA, AVANCES Y CATÁLOGO
+   PORTADA, PROYECTOS Y AVANCES
    Se carga después de estilo.css
    ============================= */
 
@@ -52,7 +52,7 @@ button.nav-responsive { border: 0; min-width: 44px; min-height: 44px; font-size:
 .ahora.cambiando { opacity: 0; transform: translateY(6px); }
 
 /* Estado de cada proyecto */
-.estado { display: inline-block; padding: 5px 11px; border-radius: 6px; font-size: 13px; font-weight: 600; line-height: 1.2; background: #0b243b; color: #dbe6ec; }
+.estado { display: inline-block; padding: 5px 11px; border-radius: 6px; font-size: 13px; font-weight: 600; line-height: 1.2; background: #1d4263; color: #dbe6ec; }
 .estado-produccion, .estado-vivo { background: var(--color-primary); color: #03131d; }
 .estado-desarrollo { background: #f2c14e; color: #241a00; }
 
@@ -73,22 +73,46 @@ button.nav-responsive { border: 0; min-width: 44px; min-height: 44px; font-size:
 .avances--detalle li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 4px 20px; padding: 10px 0; line-height: 1.55; border-top: 1px solid rgba(173, 216, 230, 0.16); }
 .avances--detalle .estado { margin-left: 10px; }
 
-/* Catálogo */
-.card-proyecto[hidden] { display: none; }
-.card-proyecto .card-img { display: block; position: relative; overflow: hidden; }
-.card-proyecto .card-img img { display: block; width: 100%; height: 215px; object-fit: cover; object-position: top; transform: none; transition: object-position 1.6s ease; }
-.card-proyecto:hover .card-img img, .card-proyecto:focus-within .card-img img { object-position: bottom; transform: none; }
-.card-img .estado { position: absolute; left: 14px; bottom: 14px; }
-.card-proyecto .card-content { display: flex; flex-direction: column; flex: 1; }
-.card-proyecto .card-content > p { font-size: 15px; line-height: 1.55; }
-.card-proyecto .ultimo { margin: 0 0 18px; padding-top: 13px; border-top: 1px solid rgba(173, 216, 230, 0.16); color: #dbe6ec; }
-.card-proyecto .tecnologias { margin-bottom: 14px; }
-.ultimo time { color: #7fe3cd; font-weight: 600; }
-.card-proyecto .acciones { margin-top: auto; }
-.card-proyecto .acciones a { min-height: 44px; display: flex; align-items: center; justify-content: center; font-size: 14px; }
-.ver-mas { display: flex; margin: 34px auto 0; }
-.filtros button { min-height: 44px; }
-::view-transition-group(*) { animation-duration: 0.38s; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+/* Proyectos */
+.portfolio h2 { margin-bottom: 14px; }
+.proyectos-intro { margin-bottom: 40px; text-align: center; font-size: 1.1rem; line-height: 1.5; color: var(--color-accent-soft); }
+.principal, .foco { overflow: hidden; text-align: left; background: #0b243b; border: 1px solid rgba(173, 216, 230, 0.16); border-radius: 14px; }
+.principal { display: grid; grid-template-columns: 1.25fr 1fr; align-items: stretch; }
+.principal__img { overflow: hidden; background: #f8fafc; }
+.principal__img img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+.principal__info { padding: 36px; }
+.principal h3, .foco h3 { margin: 14px 0 10px; line-height: 1.15; color: #fff; }
+.principal h3 { font-size: 2.2rem; }
+.foco h3 { font-size: 1.45rem; }
+.principal h3 a, .foco h3 a { color: inherit; text-decoration: none; }
+.principal h3 a:hover, .foco h3 a:hover { color: #7fe3cd; }
+.principal p, .foco p { font-size: 1rem; line-height: 1.6; color: #dbe6ec; }
+.cifras { display: flex; flex-wrap: wrap; gap: 14px 28px; margin: 22px 0; list-style: none; }
+.cifras li { line-height: 1.35; color: #dbe6ec; }
+.cifras strong { display: block; font-size: 1.8rem; line-height: 1.1; color: #7fe3cd; }
+.principal .tecno, .foco .tecno { font-size: 0.94rem; color: var(--color-accent-soft); }
+.principal__acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+
+.focos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 24px 0 64px; }
+.foco { display: flex; flex-direction: column; }
+.foco__img { display: block; overflow: hidden; }
+.foco__img img { display: block; width: 100%; height: 270px; object-fit: cover; object-position: top; transition: object-position 1.6s ease; }
+.foco:hover .foco__img img, .foco:focus-within .foco__img img { object-position: bottom; }
+.foco__info { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 24px; }
+.foco ul { margin: 14px 0; padding-left: 20px; line-height: 1.65; color: #dbe6ec; }
+.foco li::marker { color: var(--color-primary); }
+.foco__acciones { display: flex; flex-wrap: wrap; gap: 10px; width: 100%; margin-top: auto; padding-top: 18px; }
+.foco__acciones a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid rgba(173, 216, 230, 0.3); border-radius: 8px; color: #fff; text-decoration: none; transition: background-color 0.2s ease; }
+.foco__acciones a:hover { background: rgba(173, 216, 230, 0.14); }
+.foco__acciones .foco__caso { border-color: var(--color-primary); color: #a6f2df; font-weight: 600; }
+
+/* Otros proyectos */
+.otros { text-align: left; }
+.otros h3 { margin-bottom: 8px; font-size: 1.35rem; color: #fff; }
+.otros ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; margin-bottom: 32px; list-style: none; }
+.otros li a { display: block; height: 100%; padding: 16px 0; border-top: 1px solid rgba(173, 216, 230, 0.2); line-height: 1.5; color: #dbe6ec; text-decoration: none; }
+.otros li strong { display: block; color: #fff; }
+.otros li a:hover strong { color: #7fe3cd; }
 
 /* Contacto */
 .contacto li a, .sobremi li a { color: inherit; text-underline-offset: 4px; }
@@ -108,16 +132,17 @@ button.nav-responsive { border: 0; min-width: 44px; min-height: 44px; font-size:
     #lista-avances span { grid-column: 1 / -1; }
     #lista-avances i { display: none; }
     .avances--detalle li { grid-template-columns: 1fr; }
+    .principal, .focos, .otros ul { grid-template-columns: 1fr; }
+    .principal__img img { height: auto; }
 }
 @media (max-width: 576px) {
-    /* Los filtros se deslizan en una sola fila */
-    .portfolio .filtros { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin-inline: -16px; padding: 4px 16px; scrollbar-width: none; }
-    .filtros button { flex: none; }
-    .card-proyecto .card-img img { height: 180px; }
+    .principal__info { padding: 24px 20px; }
+    .foco__info { padding: 20px; }
+    .foco__img img { height: 200px; }
 }
 @media (prefers-reduced-motion: reduce) {
     .inicio::before { animation: none; }
-    .card-proyecto .card-img img, .ahora { transition: none; }
+    .foco__img img, .ahora { transition: none; }
 }
 
 /* El correo del pie ya no ensancha la página */
