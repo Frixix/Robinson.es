@@ -23,6 +23,7 @@ Para cambiar cuáles proyectos llevan tarjeta grande, editar `PROYECTOS_FOCO` en
 - Capturas reales: se quitaron cuatro imágenes que eran montajes
 - Menú móvil accesible e imágenes más livianas
 - Textura de bloques en `img/textura/`, tarjetas y botones con canto. Regla de estilo: colores sólidos, sin degradados. Azul petróleo y franjas blancas, inspirados en el tanque de la NKD Classic
+- Entrada animada de los bloques de la portada (`doc_js/portada.js`), una vez por visita a la página
 - Estilos nuevos en `styles/dinamico.css`; `html/proyectos.html` lleva a la página principal
 - Ficha de la ruleta reescrita y proyecto SIRCD agregado
 
